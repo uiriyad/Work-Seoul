@@ -23,7 +23,7 @@ Staff log in at `/admin` (also linked as "Staff login" in the footer). It has:
 
 ### One-time setup in Vercel
 
-1. **Database**: Vercel project → Storage → Create → Upstash Redis (free plan) → connect it to this project. This adds `KV_REST_API_URL` and `KV_REST_API_TOKEN`.
+1. **Database**: Vercel project → Storage → Create → Upstash Redis (free plan, pick the Mumbai region, next to the functions in bom1) → connect it to this project. This adds `KV_REST_API_URL` and `KV_REST_API_TOKEN`.
 2. **Password**: Vercel project → Settings → Environment Variables → add `ADMIN_PASSWORD` (mark it Sensitive).
 3. **SMS (optional)**: open an account at bulksmsbd.net and add `SMS_API_KEY` and `SMS_SENDER_ID`.
 4. Redeploy.

@@ -51,5 +51,8 @@
       "includeFiles": "index.html",
       "maxDuration": 30
     }
-  }
+  },
+  "regions": [
+    "bom1"
+  ]
 }
