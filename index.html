@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#D92D20">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Wok & Seoul">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Wok & Seoul restaurant</title>
+<meta name="claude:search" content="A bilingual English and Bangla website for a Korean and Chinese restaurant, with a digital menu, add-to-cart ordering and per-table QR menus. Guests browse dishes by category, add them to a cart and send the order with their table number. App-like on phones with a bottom tab bar, installable and offline-ready, with a shareable menu QR code. Bold red and cream design with a full-width hero, a kitchens showcase, detailed dish pages with ingredient callouts and add-ons, plus a printable table QR code generator for the owner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Outfit:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#FFF4E0,#170E0B);--ink:light-dark(#1E1411,#FFF1DC);--mute:light-dark(#6d5a4c,#c9b29a);
+--red:#D92D20;--red2:light-dark(#B8221A,#F0483A);--yolk:#FFC233;--card:light-dark(#fff,#24170f);
+--soft:light-dark(#FBE7C6,#2c1c14);--line:light-dark(#EBD5B3,#3b2a20);--onred:#FFF4E0;
+--disp:"Dela Gothic One","Hind Siliguri",Impact,sans-serif;--body:"Outfit","Hind Siliguri",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html[lang=bn]{--disp:"Hind Siliguri","Dela Gothic One",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:130px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--body);overflow-x:clip}
+html[lang=bn] body{font-size:17px}
+img,svg{max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--yolk);outline-offset:2px}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.05;margin:0}
+html[lang=bn] h1,html[lang=bn] h2,html[lang=bn] h3{font-weight:700;line-height:1.2}
+.band{padding-block:clamp(36px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:99px;border:2px solid var(--ink);background:transparent;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.yolk{background:var(--yolk);border-color:var(--yolk);color:#1E1411}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:2px solid var(--ink);padding-top:env(safe-area-inset-top)}
+.hd{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);max-width:1340px;margin:auto}
+.logo{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font-family:"Dela Gothic One",sans-serif;font-size:20px;line-height:.95;color:var(--red);text-align:left}
+.logo svg{width:42px;height:42px;flex:none}
+nav{display:flex;gap:4px;margin-inline:auto}
+nav button{background:none;border:0;padding:10px 12px;font-weight:600;border-radius:99px}
+nav button:hover{background:var(--soft)}
+.lang{display:flex;border:2px solid var(--ink);border-radius:99px;overflow:hidden;flex:none}
+.lang button{border:0;background:none;min-height:40px;padding:0 12px;font-weight:700}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.cartbtn{position:relative;min-height:44px;padding:0 16px;flex:none}
+.cartbtn b{position:absolute;top:-6px;right:-6px;background:var(--yolk);color:#1E1411;border-radius:99px;min-width:22px;height:22px;font-size:13px;display:grid;place-items:center;padding:0 5px}
+@media(max-width:860px){nav{display:none}.logo{margin-right:auto}.cartbtn span{display:none}}
+
+/* table banner */
+.tbar{display:none;background:var(--yolk);color:#1E1411;padding:12px max(5vw,16px);border-bottom:2px solid #1E1411}
+.tbar .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tbar strong{font-family:"Dela Gothic One",sans-serif;font-size:22px;background:#1E1411;color:var(--yolk);padding:4px 14px;border-radius:12px;font-weight:400}
+body.tbl .tbar{display:block}
+body.tbl .hero,body.tbl .strip,body.tbl .kit,body.tbl .sig,body.tbl .about{display:none}
+
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:min(86vh,760px);display:grid;align-items:center;background:#1E1411;color:#FFF4E0;border-bottom:2px solid var(--ink)}
+.hbg{position:absolute;inset:0}
+.hbg svg,.hbg img{width:100%;height:100%;display:block;object-fit:cover}
+.hbg img{filter:saturate(1.12) contrast(1.06) sepia(.12)}
+.hshade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,11,7,.94) 0%,rgba(22,11,7,.82) 36%,rgba(22,11,7,.3) 66%,rgba(22,11,7,.05) 100%),linear-gradient(0deg,rgba(22,11,7,.5),transparent 30%)}
+.hin{position:relative;padding:clamp(48px,8vw,110px) max(5vw,16px);max-width:1340px;margin:0 auto;width:100%}
+.hin h1{font-size:clamp(42px,6.6vw,88px);max-width:11ch;color:#FFF4E0;text-shadow:0 3px 0 rgba(0,0,0,.35)}
+html[lang=bn] .hin h1{max-width:15ch}
+.hin p{font-size:clamp(17px,1.6vw,20px);max-width:44ch;margin:20px 0 30px;color:#F3E2C7}
+.hin .row{display:flex;gap:12px;flex-wrap:wrap}
+.hin .btn{min-height:54px;padding:0 28px;font-size:17px}
+.stk{display:inline-block;background:var(--yolk);color:#1E1411;border-radius:99px;padding:6px 16px;font-weight:700;margin-bottom:20px;transform:rotate(-3deg)}
+@media(max-width:760px){.hero{align-items:end;min-height:680px}.hshade{background:linear-gradient(0deg,rgba(22,11,7,.96) 0%,rgba(22,11,7,.86) 48%,rgba(22,11,7,.2) 82%)}.hin{padding-bottom:40px}}
+.strip{background:var(--red);color:#FFF4E0;overflow:hidden;border-bottom:2px solid var(--ink);padding:14px 0}
+.strip div{white-space:nowrap;width:max-content;font-family:"Dela Gothic One","Hind Siliguri",sans-serif;font-size:clamp(24px,3.2vw,38px);line-height:1.15;animation:mq 45s linear infinite}
+html[lang=bn] .strip div{font-weight:700}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* signatures */
+.sig{background:var(--red);color:var(--onred);border-bottom:2px solid var(--ink)}
+.sig h2{font-size:clamp(32px,5vw,52px)}
+.shead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--onred);background:transparent;color:var(--onred);font-size:22px;display:grid;place-items:center}
+.arrows button:hover{background:var(--onred);color:var(--red)}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.scard{flex:0 0 clamp(250px,30%,360px);scroll-snap-align:start;text-align:center;background:none;border:0;color:inherit;padding:0}
+.scard .art{background:#fff4e0;border-radius:50%;border:2px solid #1E1411;aspect-ratio:1;display:grid;place-items:center;transition:transform .3s}
+.scard:hover .art{transform:rotate(-6deg) scale(1.03)}
+.scard .art svg{width:86%;height:86%}
+.scard h3{font-size:24px;margin:14px 0 4px}
+.scard p{margin:0 0 12px;opacity:.9;font-size:15px}
+.scard .btn{border-color:var(--onred);color:var(--onred)}
+.scard .btn:hover{background:var(--onred);color:var(--red)}
+
+/* menu */
+.mhead{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.mhead h2{font-size:clamp(34px,5vw,52px)}
+.mhead p{margin:8px 0 0;color:var(--mute)}
+.search{position:relative;flex:1 1 260px;max-width:380px}
+.search input{width:100%;min-height:48px;border-radius:99px;border:2px solid var(--ink);background:var(--card);padding:0 18px 0 44px;font-size:16px}
+.search svg{position:absolute;left:15px;top:14px;width:20px;height:20px}
+.cats{position:sticky;top:64px;z-index:20;background:var(--bg);padding-block:12px;margin-top:18px;border-bottom:2px solid var(--line)}
+.cats .scroll{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.cats .scroll::-webkit-scrollbar{display:none}
+.pill{flex:none;display:flex;align-items:center;gap:8px;min-height:46px;padding:4px 16px 4px 5px;border-radius:99px;border:2px solid var(--ink);background:var(--card);font-weight:600}
+.pill i{width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;overflow:hidden}
+.pill i svg{width:34px;height:34px}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sec{margin-top:34px}
+.sec h3{font-size:clamp(24px,3vw,32px);display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.sec h3 small{font-family:var(--body);font-size:15px;color:var(--mute);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.item{display:flex;flex-direction:column;background:var(--card);border:2px solid var(--ink);border-radius:22px;overflow:hidden;transition:transform .2s,box-shadow .2s;position:relative}
+.item:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--ink)}
+.item .pic{background:var(--soft);aspect-ratio:4/3;display:grid;place-items:center;border:0;padding:0;border-bottom:2px solid var(--ink);width:100%}
+.item .pic svg{width:72%;height:92%}
+.item .pic img{width:100%;height:100%;object-fit:cover}
+.item .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.item h4{margin:0;font-size:19px;line-height:1.2;font-weight:700}
+.item .d{margin:0;color:var(--mute);font-size:15px;line-height:1.4;flex:1}
+.tags{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-height:22px}
+.tag{font-size:13px;font-weight:600;border-radius:99px;padding:1px 9px;background:var(--soft);display:inline-flex;align-items:center;gap:4px}
+.tag.hot{background:var(--red);color:#fff}
+.tag svg{width:14px;height:14px}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+.price{font-family:"Dela Gothic One","Hind Siliguri",sans-serif;font-size:21px;color:var(--red2)}
+html[lang=bn] .price{font-weight:700}
+.add{min-height:44px;min-width:44px;border-radius:99px;border:2px solid var(--ink);background:var(--yolk);color:#1E1411;font-weight:700;padding:0 16px;display:inline-flex;align-items:center;gap:6px}
+.step{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:var(--card)}
+.step button{width:42px;height:42px;border:0;background:none;font-size:20px;font-weight:700}
+.step span{min-width:26px;text-align:center;font-weight:700}
+.empty{padding:40px;text-align:center;color:var(--mute);border:2px dashed var(--line);border-radius:22px}
+@media(max-width:640px){
+ .grid{grid-template-columns:1fr;gap:12px}
+ .item{flex-direction:row;border-radius:18px}
+ .item .pic{width:112px;flex:none;aspect-ratio:auto;border-bottom:0;border-right:2px solid var(--ink)}
+ .item .pic svg{width:96px;height:96px}
+ .item .tx{padding:12px}
+ .item h4{font-size:17px}.item .d{font-size:14px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+ .price{font-size:18px}
+}
+
+/* kitchens showcase */
+.kit{position:relative;overflow:hidden;border-bottom:2px solid var(--ink)}
+.kit h2{font-size:clamp(32px,5vw,52px)}
+.kit .sub{color:var(--mute);margin:10px 0 0;max-width:52ch;font-size:18px}
+.kgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:clamp(16px,3vw,40px);align-items:center;margin-top:28px}
+.sketch svg{width:100%;height:auto;display:block;color:var(--ink)}
+.krows{display:grid;gap:clamp(4px,1vw,12px)}
+.krow{display:grid;grid-template-columns:clamp(110px,15vw,210px) minmax(24px,1fr) minmax(0,260px);align-items:center;gap:16px;background:none;border:0;padding:0;text-align:left;color:inherit}
+.krow:nth-child(2){margin-left:12%}.krow:nth-child(3){margin-left:3%}.krow:nth-child(4){margin-left:16%}
+.kimg{aspect-ratio:1;transition:transform .35s;filter:drop-shadow(0 12px 14px rgba(40,20,10,.22))}
+.kimg svg,.kimg img{width:100%;height:100%;object-fit:contain;display:block}
+.krow:hover .kimg{transform:rotate(-7deg) scale(1.05)}
+.kln{height:2px;background:var(--ink);position:relative}
+.kln::after{content:"";position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.kt h3{font-size:clamp(22px,2.4vw,30px)}
+.kt p{margin:4px 0 0;color:var(--mute);font-size:16px}
+.kt span{display:inline-block;margin-top:8px;font-weight:700;color:var(--red2)}
+@media(max-width:820px){.kgrid{grid-template-columns:1fr}.sketch{display:none}.krow,.krow:nth-child(n){margin-left:0;grid-template-columns:104px 20px minmax(0,1fr)}}
+
+/* dish detail package */
+.dlg{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;pointer-events:none;opacity:0;transition:opacity .25s}
+.dlg.on{opacity:1;pointer-events:auto}
+.dbox{position:relative;width:min(1060px,100%);max-height:calc(100dvh - 48px);background:var(--bg);border:2px solid var(--ink);border-radius:28px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);overflow:hidden;transform:translateY(24px) scale(.98);transition:transform .3s cubic-bezier(.2,.9,.3,1);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.dlg.on .dbox{transform:none}
+.stage{position:relative;background:#F3EADB;color:#1E1411;display:grid;place-items:center;border-right:2px solid var(--ink)}
+.sq{position:relative;width:100%;aspect-ratio:1}
+.pimg{position:absolute;inset:17%;filter:drop-shadow(0 16px 18px rgba(40,20,10,.25))}
+.pimg svg,.pimg img{width:100%;height:100%;object-fit:contain;display:block}
+.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.co{position:absolute;max-width:38%;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #1E1411;border-radius:14px;padding:6px 12px;font-weight:600;font-size:14px;line-height:1.25;box-shadow:3px 3px 0 #1E1411}
+.co i{flex:none;width:10px;height:10px;border-radius:50%;background:#D92D20}
+.co.tl{left:4%;top:5%}.co.tr{right:4%;top:5%}.co.bl{left:4%;bottom:5%}.co.br{right:4%;bottom:5%}
+.stage .x{position:absolute;top:auto;bottom:auto}
+.dinfo{display:flex;flex-direction:column;min-height:0}
+.dscroll{overflow-y:auto;padding:26px 26px 12px;flex:1}
+.dscroll h2{font-size:clamp(28px,3.4vw,40px);margin:8px 0 6px}
+.dprice{font-family:"Dela Gothic One","Hind Siliguri",sans-serif;font-size:26px;color:var(--red2)}
+html[lang=bn] .dprice{font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.facts div{border:2px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--card)}
+.facts small{display:block;color:var(--mute);font-size:13px}
+.facts b{font-size:17px}
+.alg{font-size:14px;color:var(--mute);margin:0 0 16px}
+.addon{display:flex;align-items:center;gap:12px;min-height:48px;border:2px solid var(--line);border-radius:14px;padding:6px 14px;margin-bottom:8px;background:var(--card);cursor:pointer}
+.fld .addon input{width:22px;height:22px;min-height:0;flex:none;padding:0;accent-color:#D92D20}
+.addon span{flex:1;font-weight:600}
+.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pair button{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:8px;text-align:center;font-size:14px;font-weight:600;line-height:1.25}
+.pair .pi{aspect-ratio:1;display:grid;place-items:center}
+.pair svg,.pair img{width:80%;height:80%;object-fit:contain}
+.dfoot{display:flex;gap:10px;align-items:center;padding:14px 26px calc(14px + env(safe-area-inset-bottom));border-top:2px solid var(--line);background:var(--bg)}
+.dfoot .btn{flex:1;min-height:52px;font-size:17px}
+.dx{position:absolute;right:14px;top:14px;z-index:2}
+@media(max-width:780px){.dlg{padding:0}.dbox{grid-template-columns:1fr;max-height:100dvh;height:100dvh;border-radius:0;border:0;overflow-y:auto;display:block}.stage{border-right:0;border-bottom:2px solid var(--ink)}.sq{max-width:520px;margin:auto}.dinfo{display:block}.dscroll{overflow:visible;padding:20px 16px}.dfoot{position:sticky;bottom:0;padding-inline:16px}.co{font-size:13px;padding:5px 9px}}
+
+/* how + about */
+.about{background:var(--ink);color:var(--bg)}
+.about h2{font-size:clamp(32px,5vw,52px);max-width:16ch}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:start}
+.ab p{font-size:18px;opacity:.85;max-width:52ch}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:6px}
+.how div{background:var(--bg);color:var(--ink);border-radius:22px;padding:20px;border:2px solid var(--bg)}
+.how b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--red);color:#fff;font-family:"Dela Gothic One",sans-serif;font-weight:400;font-size:20px;margin-bottom:12px}
+.how h4{margin:0 0 4px;font-size:19px}
+.how p{margin:0;font-size:15px;opacity:1;color:var(--mute)}
+@media(max-width:820px){.ab{grid-template-columns:1fr}}
+@media(max-width:560px){.how{grid-template-columns:1fr}}
+
+.pat{height:110px;background-color:var(--red);border-block:2px solid var(--ink)}
+.pat svg{width:100%;height:100%;display:block}
+
+.visit .vg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.visit h2{font-size:clamp(32px,5vw,52px)}
+.vc{border:2px solid var(--ink);border-radius:22px;padding:22px;background:var(--card)}
+.vc h4{margin:0 0 8px;font-size:15px;color:var(--mute);font-weight:600}
+.vc p{margin:0;font-size:18px;font-weight:600}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+@media(max-width:760px){.visit .vg{grid-template-columns:1fr}}
+
+footer{background:var(--red);color:var(--onred);padding:40px max(5vw,16px) 110px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:start}
+footer .logo{color:var(--onred);font-size:28px}
+footer .links{display:flex;flex-direction:column;gap:4px}
+footer .links button{background:none;border:0;color:inherit;padding:4px 0;text-align:left;font-weight:600}
+footer .btn{border-color:var(--onred);color:var(--onred)}
+footer small{display:block;width:100%;opacity:.8;border-top:1px solid rgba(255,244,224,.35);padding-top:16px}
+
+/* app feel: bottom tab bar, tap feedback */
+html{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+button:active,.btn:active,a.btn:active{transform:scale(.96)}
+.btn,.add,.pill,.tabs button{transition:transform .12s,background .2s,color .2s}
+.tabs{display:none}
+@media(max-width:860px){
+ .tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:45;background:var(--bg);border-top:2px solid var(--ink);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .tabs button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;font-weight:600;padding:6px 0;border-radius:14px;color:var(--mute);position:relative;min-height:52px}
+ .tabs button svg{width:24px;height:24px}
+ .tabs button[aria-current=true]{color:var(--red2)}
+ .tabs button[aria-current=true] svg{transform:translateY(-1px)}
+ .tabs .scan{color:#fff}
+ .tabs .scan span.ic{width:50px;height:50px;margin-top:-22px;border-radius:50%;background:var(--red);display:grid;place-items:center;border:3px solid var(--bg);box-shadow:0 6px 16px rgba(217,45,32,.4)}
+ .tabs .scan em{color:var(--mute);font-style:normal}
+ .tabs b{position:absolute;top:2px;left:calc(50% + 6px);background:var(--yolk);color:#1E1411;border-radius:99px;min-width:18px;height:18px;font-size:11px;display:grid;place-items:center;padding:0 4px}
+ .tabs b[hidden]{display:none}
+ body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+ .cbar{bottom:calc(80px + env(safe-area-inset-bottom))}
+ footer{padding-bottom:40px}
+ .cartbtn{display:none}
+ .hd{padding-block:8px}
+ .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
+}
+@media(max-width:640px){.sheet{max-height:calc(92dvh - env(safe-area-inset-top))}}
+.mqr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-top:16px;border:2px solid var(--ink);border-radius:22px;padding:18px;background:var(--card)}
+.mqr .qbox{width:150px;background:#fff;border-radius:14px;padding:8px;border:2px solid var(--ink)}
+.mqr .qbox svg{width:100%;height:auto;display:block}
+.mqr h4{margin:0 0 4px;font-size:20px}
+.mqr p{margin:0 0 12px;color:var(--mute)}
+.mqr .row{display:flex;gap:8px;flex-wrap:wrap}
+.mqr .btn{min-height:42px;padding:0 16px;font-size:15px}
+@media(max-width:520px){.mqr{grid-template-columns:1fr;text-align:center}.mqr .qbox{margin:auto;width:200px}.mqr .row{justify-content:center}}
+.bigqr{background:#fff;border-radius:22px;padding:14px;border:2px solid var(--ink);max-width:300px;margin:6px auto 14px}
+.bigqr svg{width:100%;height:auto;display:block}
+.inst{display:none}
+body.caninstall .inst{display:inline-flex}
+
+/* floating cart bar */
+.cbar{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,140%);z-index:40;width:min(560px,calc(100% - 28px));display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--ink);color:var(--bg);border-radius:99px;padding:8px 8px 8px 22px;border:0;font-weight:600;transition:transform .35s cubic-bezier(.2,1.4,.4,1);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.cbar.on{transform:translate(-50%,0)}
+.cbar em{font-style:normal;background:var(--red);color:#fff;border-radius:99px;padding:10px 18px}
+
+/* sheet */
+.scrim{position:fixed;inset:0;background:rgba(20,10,6,.55);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:60;background:var(--bg);color:var(--ink);border:2px solid var(--ink);display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.2,.9,.3,1);
+ right:0;top:0;bottom:0;width:min(460px,100%);transform:translateX(105%);border-radius:24px 0 0 24px}
+.sheet.on{transform:none}
+@media(max-width:640px){.sheet{left:0;right:0;top:auto;width:100%;max-height:92vh;max-height:92dvh;border-radius:24px 24px 0 0;transform:translateY(105%)}}
+.sh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:2px solid var(--line)}
+.sh h3{font-size:24px}
+.x{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:var(--card);font-size:20px;line-height:1}
+.sb{overflow-y:auto;padding:18px 20px;flex:1}
+.sf{padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-top:2px solid var(--line);display:grid;gap:10px}
+.line{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .thumb{width:56px;height:56px;border-radius:14px;background:var(--soft);display:grid;place-items:center}
+.line .thumb svg{width:50px;height:50px}
+.line h5{margin:0;font-size:16px}
+.line small{color:var(--mute);display:block}
+.line .step button{width:36px;height:36px}
+.sum{display:flex;justify-content:space-between;font-size:16px}
+.sum.tot{font-size:20px;font-weight:700}
+.big{min-height:54px;width:100%;font-size:17px}
+.fld{display:grid;gap:6px;margin-bottom:14px}
+.fld label{font-weight:600;font-size:15px}
+.fld input,.fld textarea,.fld select{width:100%;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);padding:10px 14px;font-size:16px}
+.fld textarea{min-height:76px;resize:vertical}
+.fld input:focus,.fld textarea:focus{border-color:var(--ink);outline:none}
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.seg button{min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:600;padding:4px}
+.seg button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.dart{background:var(--soft);border-radius:22px;display:grid;place-items:center;aspect-ratio:16/11;margin-bottom:16px}
+.dart svg{width:62%;height:90%}
+.err{color:var(--red2);font-size:14px;font-weight:600;min-height:1em}
+.done{text-align:center;padding-top:10px}
+.done .tick{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:var(--yolk);display:grid;place-items:center;border:2px solid var(--ink)}
+.done h3{font-size:28px}
+.code{font-family:"Dela Gothic One",sans-serif;font-size:30px;color:var(--red2);margin:8px 0}
+.wa{background:#1FA855;border-color:#1FA855;color:#fff}
+.toast{position:fixed;bottom:90px;left:50%;transform:translate(-50%,30px);opacity:0;z-index:70;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;transition:.3s;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* badge */
+.badge{position:fixed;right:22px;bottom:22px;z-index:35;width:104px;height:104px;border-radius:50%;border:0;background:none;padding:0}
+.badge svg{width:100%;height:100%}
+.badge .ring{animation:spin 14s linear infinite;transform-origin:50% 50%}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:860px){.badge{display:none}}
+body.hascart .badge{display:none}
+
+/* QR tool */
+#qrv{display:none}
+body.qr #qrv{display:block}
+body.qr main,body.qr .tbar,body.qr .badge,body.qr .cbar,body.qr .tabs{display:none}
+.qform{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr)) auto;gap:12px;align-items:end;margin:22px 0}
+.qform .fld{margin:0}
+@media(max-width:760px){.qform{grid-template-columns:1fr 1fr}.qform .fld:first-child{grid-column:1/-1}}
+.qgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.qc{border:2px solid var(--ink);border-radius:22px;overflow:hidden;background:#fff;color:#1E1411;text-align:center}
+.qc .top{background:var(--red);color:#FFF4E0;padding:12px;font-family:"Dela Gothic One",sans-serif;font-size:18px}
+.qc .tn{font-family:"Dela Gothic One",sans-serif;font-size:30px;margin-top:10px}
+.qc .q{padding:10px 26px 4px}
+.qc .q svg{width:100%;height:auto;display:block}
+.qc p{margin:4px 0 2px;font-weight:600;font-size:15px}
+.qc p+p{font-family:"Hind Siliguri",sans-serif;margin-bottom:10px}
+.qc .act{display:flex;gap:6px;padding:0 10px 12px;justify-content:center;flex-wrap:wrap}
+.qc .act .btn{min-height:40px;padding:0 14px;font-size:14px;border-color:#1E1411;color:#1E1411}
+.qc .act .btn.red{color:#fff;border-color:var(--red)}
+.qc small{display:block;color:#6d5a4c;font-size:13px;padding:0 10px 10px;overflow-wrap:anywhere}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+ <div class="hd">
+  <button class="logo" data-go="top" aria-label="Wok & Seoul home"><svg viewBox="0 0 48 48" id="logomark"></svg><span>Wok &amp;<br>Seoul</span></button>
+  <nav>
+   <button data-go="sig" data-t="navSig">Signatures</button>
+   <button data-go="menu" data-t="navMenu">Menu</button>
+   <button data-go="about" data-t="navAbout">How to order</button>
+   <button data-go="visit" data-t="navVisit">Visit</button>
+  </nav>
+  <div class="lang" role="group" aria-label="Language">
+   <button id="l-en" aria-pressed="true">EN</button><button id="l-bn" aria-pressed="false" lang="bn">বাং</button>
+  </div>
+  <button class="btn red cartbtn" id="cartbtn" aria-label="Open cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17.5" cy="20.5" r="1.3"/></svg><span data-t="cart">Cart</span><b id="ccount">0</b></button>
+ </div>
+</header>
+
+<div class="tbar"><div class="wrap"><strong id="tlabel">Table 5</strong><span data-t="tableMsg">You're ordering from your table. Pick your dishes and we'll bring them to you.</span></div></div>
+
+<main>
+<section class="hero" id="top">
+ <div class="hbg" id="hbg" aria-hidden="true"></div><div class="hshade"></div>
+ <div class="hin">
+  <h1 data-t="h1">Korean &amp; Chinese, cooked fresh to order</h1>
+  <p data-t="lead">Bibimbap, ramyeon, dumplings and kung pao. Dine in, take away or get it delivered.</p>
+  <div class="row">
+   <button class="btn red" data-go="menu" data-t="ctaMenu">See the menu</button>
+   <button class="btn yolk" data-go="sig" data-t="ctaSig">Chef's picks</button>
+  </div>
+ </div>
+</section>
+<div class="strip" aria-hidden="true"><div id="marq"></div></div>
+
+<section class="kit band" id="kitchens">
+ <div class="wrap">
+  <h2 data-t="kitTitle">Two kitchens, one table</h2>
+  <p class="sub" data-t="kitSub">Pick a kitchen to jump straight to its dishes.</p>
+  <div class="kgrid">
+   <div class="sketch" aria-hidden="true"><svg viewBox="0 0 300 420" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 92 60 30h180l40 62"/><path d="M20 92q16 18 32 0q16 18 32 0q16 18 32 0q16 18 32 0q16 18 32 0q16 18 32 0q16 18 32 0q16 18 32 0"/>
+    <path d="M100 30 92 92M140 30v62M180 30l8 62M220 30l8 62M60 30 52 92" stroke-width="1.4"/>
+    <rect x="112" y="40" width="76" height="24" rx="4" fill="var(--bg)"/><path d="M128 52h44M150 46v12" stroke-width="1.6"/>
+    <path d="M36 104v276M264 104v276"/>
+    <path d="M90 104v12M210 104v12"/><ellipse cx="90" cy="134" rx="14" ry="18"/><ellipse cx="210" cy="134" rx="14" ry="18"/><path d="M77 126h26M77 142h26M197 126h26M197 142h26M90 152v8M210 152v8" stroke-width="1.4"/>
+    <path d="M40 252h220"/><rect x="50" y="252" width="200" height="128" rx="3"/>
+    <path d="M70 258v116M90 258v116M110 258v116M130 258v116M150 258v116M170 258v116M190 258v116M210 258v116M230 258v116" stroke-width="1"/>
+    <path d="M78 252v-36h70v36"/><path d="M72 216h82M72 224h-8M154 224h8"/>
+    <path d="M92 206q-8-14 0-26q8-12 0-26M113 206q-8-14 0-26q8-12 0-26M134 206q-8-14 0-26q8-12 0-26" stroke-width="1.6"/>
+    <path d="M168 238q32 24 64 0z"/><path d="M232 238l24-8"/><path d="M182 236q18 8 36 0" stroke-width="1.2"/>
+    <path d="M190 226l10-28M200 226l12-26" stroke-width="1.6"/>
+    <path d="M4 382h292"/><path d="M8 382v-30h34v30M14 352v-6h22v6"/><path d="M262 382v-30h32v30M268 352v-6h20v6"/>
+   </svg></div>
+   <div class="krows" id="krows"></div>
+  </div>
+ </div>
+</section>
+
+<section class="sig band" id="sig">
+ <div class="wrap">
+  <div class="shead">
+   <h2 data-t="sigTitle">Chef's picks</h2>
+   <div class="arrows"><button id="prev" aria-label="Previous">&#8592;</button><button id="next" aria-label="Next">&#8594;</button></div>
+  </div>
+  <div class="track" id="track" tabindex="0"></div>
+ </div>
+</section>
+
+<section class="band" id="menu">
+ <div class="wrap">
+  <div class="mhead">
+   <div><h2 data-t="menuTitle">Menu</h2><p data-t="menuSub">Tap a dish for details, spice level and notes.</p></div>
+   <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" autocomplete="off" placeholder="Search dishes"></label>
+  </div>
+  <div class="cats"><div class="scroll" id="cats"></div></div>
+  <div id="list"></div>
+ </div>
+</section>
+
+<section class="about band" id="about">
+ <div class="wrap ab">
+  <div>
+   <h2 data-t="aboutTitle">From Seoul street stalls to Sichuan woks</h2>
+   <p data-t="aboutText">We cook two kitchens under one roof: slow-simmered Korean broths and gochujang sauces, and fast, smoky Chinese wok cooking. Every dish is made when you order it.</p>
+  </div>
+  <div class="how">
+   <div><b>1</b><h4 data-t="s1">Scan the table QR</h4><p data-t="s1d">The menu opens on your phone with your table number already filled in.</p></div>
+   <div><b>2</b><h4 data-t="s2">Add to cart</h4><p data-t="s2d">Choose dishes, spice level and notes. Change anything before you send.</p></div>
+   <div><b>3</b><h4 data-t="s3">We bring it over</h4><p data-t="s3d">Your order goes straight to the kitchen. Pay at the table with cash, bKash or card.</p></div>
+  </div>
+ </div>
+</section>
+
+<div class="pat" aria-hidden="true" id="pat"></div>
+
+<section class="visit band" id="visit">
+ <div class="wrap">
+  <h2 data-t="visitTitle">Come hungry</h2>
+  <div class="vg">
+   <div class="vc"><h4 data-t="addrL">Address</h4><p data-t="addr">House 12, Road 5, Dhanmondi, Dhaka</p></div>
+   <div class="vc"><h4 data-t="hoursL">Open every day</h4><p data-t="hours">12:00 pm – 11:00 pm</p></div>
+   <div class="vc"><h4 data-t="phoneL">Call or WhatsApp</h4><p id="phoneTxt">+880 1XXX-XXXXXX</p></div>
+  </div>
+  <p class="note" data-t="sample">Sample address, hours and phone. Replace them with your own.</p>
+  <div class="mqr"><div class="qbox" id="mqrBox"></div><div><h4 data-t="mqrT">Scan our menu</h4><p data-t="mqrD">Anyone can scan this code to open the menu on their phone. Share it with friends or print it for your door.</p>
+   <div class="row"><button class="btn red" id="mqrShare" data-t="share">Share link</button><button class="btn" id="mqrCopy" data-t="copy">Copy link</button><button class="btn" data-dl="0" data-t="dlQr">Download QR</button><button class="btn yolk inst" id="instBtn" data-t="install">Install app</button></div></div></div>
+ </div>
+</section>
+</main>
+
+<section class="band" id="qrv">
+ <div class="wrap">
+  <h2 style="font-size:clamp(30px,5vw,48px)" data-t="qrTitle">Table QR codes</h2>
+  <p style="color:var(--mute);max-width:70ch" data-t="qrSub">Each code opens the menu with that table's number filled in, so every order arrives tagged with its table. Put your website's address below, then download and print a card for each table.</p>
+  <form class="qform" id="qform">
+   <div class="fld"><label for="qurl" data-t="qUrl">Your website address</label><input id="qurl" type="url" value="https://wok-and-seoul.vercel.app/" required></div>
+   <div class="fld"><label for="qfrom" data-t="qFrom">First table</label><input id="qfrom" type="number" min="1" max="200" value="1"></div>
+   <div class="fld"><label for="qto" data-t="qTo">Last table</label><input id="qto" type="number" min="1" max="200" value="12"></div>
+   <button class="btn red" type="submit" style="min-height:48px" data-t="qMake">Make codes</button>
+  </form>
+  <div class="qgrid" id="qgrid"></div>
+  <p class="note"><button class="btn" id="qback" data-t="qBack">Back to the website</button></p>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <div><button class="logo" data-go="top"><span>Wok &amp; Seoul</span></button><p style="max-width:36ch;opacity:.9" data-t="footTag">Korean and Chinese kitchen. Dine in, take away or delivery.</p></div>
+  <div class="links">
+   <button data-go="menu" data-t="navMenu">Menu</button>
+   <button data-go="about" data-t="navAbout">How to order</button>
+   <button data-go="visit" data-t="navVisit">Visit</button>
+   <button id="toqr" data-t="ownerQr">Table QR codes (owner)</button>
+  </div>
+  <div style="display:grid;gap:10px">
+   <a class="btn" id="waLink" href="#" target="_blank" rel="noopener" data-t="waUs">Order on WhatsApp</a>
+  </div>
+  <small>© <span id="yr"></span> Wok &amp; Seoul</small>
+ </div>
+</footer>
+
+<nav class="tabs" id="tabs" aria-label="App navigation">
+ <button data-go="top" data-tab="top" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-t="tHome">Home</span></button>
+ <button data-go="menu" data-tab="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13h16a8 6 0 0 1-16 0zM9 21h6M14 3l3 7M18 3l2 7"/></svg><span data-t="navMenu">Menu</span></button>
+ <button class="scan" id="tabScan" aria-label="Menu QR code"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M8 12h8"/></svg></span><em data-t="tScan">QR</em></button>
+ <button id="tabCart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17.5" cy="20.5" r="1.3"/></svg><span data-t="cart">Cart</span><b id="tcount" hidden>0</b></button>
+ <button data-go="visit" data-tab="visit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-t="navVisit">Visit</span></button>
+</nav>
+<button class="cbar" id="cbar"><span id="cbarTxt">0 items</span><em data-t="viewCart">View cart</em></button>
+<button class="badge" id="badge" aria-label="Open cart"></button>
+<div class="scrim" id="scrim"></div>
+<aside class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+ <div class="sh"><h3 id="shTitle">Cart</h3><button class="x" id="shClose" aria-label="Close">&#10005;</button></div>
+ <div class="sb" id="shBody"></div>
+ <div class="sf" id="shFoot"></div>
+</aside>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dName"><div class="dbox" id="dbox"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="qrcode.js"></script>
+<script>
+{
+/* ====== EDIT YOUR RESTAURANT DETAILS HERE ====== */
+const CONFIG={
+ name:"Wok & Seoul",
+ whatsapp:"8801000000000",      // sample number: your WhatsApp number with country code, digits only
+ phoneShown:"+880 1XXX-XXXXXX",
+ vatRate:0,                      // e.g. 0.05 for 5% VAT; 0 hides the line
+ deliveryFee:60,
+ siteUrl:"https://wok-and-seoul.vercel.app/", // your live website address (used for QR codes)
+ heroImg:""                      // e.g. "hero.jpg" to use your own photo in the hero
+};
+
+/* ====== TEXT ====== */
+const T={
+en:{navSig:"Signatures",navMenu:"Menu",navAbout:"How to order",navVisit:"Visit",cart:"Cart",
+tableMsg:"You're ordering from your table. Pick your dishes and we'll bring them to you.",table:"Table",
+h1:"Korean & Chinese, cooked fresh to order",lead:"Bibimbap, ramyeon, dumplings and kung pao. Dine in, take away or get it delivered.",
+ctaMenu:"See the menu",ctaSig:"Chef's picks",sticker:"Scan · order · eat",sigTitle:"Chef's picks",menuTitle:"Menu",menuSub:"Tap a dish for details, spice level and notes.",
+search:"Search dishes",all:"All",add:"Add",noRes:"No dishes match your search.",veg:"Veg",popular:"Popular",
+aboutTitle:"From Seoul street stalls to Sichuan woks",aboutText:"We cook two kitchens under one roof: slow-simmered Korean broths and gochujang sauces, and fast, smoky Chinese wok cooking. Every dish is made when you order it.",
+s1:"Scan the table QR",s1d:"The menu opens on your phone with your table number already filled in.",s2:"Add to cart",s2d:"Choose dishes, spice level and notes. Change anything before you send.",s3:"We bring it over",s3d:"Your order goes straight to the kitchen. Pay at the table with cash, bKash or card.",
+visitTitle:"Come hungry",addrL:"Address",addr:"House 12, Road 5, Dhanmondi, Dhaka",hoursL:"Open every day",hours:"12:00 pm – 11:00 pm",phoneL:"Call or WhatsApp",sample:"Sample address, hours and phone. Replace them with your own.",
+footTag:"Korean and Chinese kitchen. Dine in, take away or delivery.",ownerQr:"Table QR codes (owner)",waUs:"Order on WhatsApp",
+viewCart:"View cart",items:n=>n+(n===1?" item":" items"),added:"Added to cart",
+cartTitle:"Your order",empty:"Your cart is empty. Add something tasty from the menu.",browse:"Browse the menu",subtotal:"Subtotal",vat:"VAT",delivery:"Delivery",total:"Total",checkout:"Continue",
+spice:"Spice level",mild:"Mild",regular:"Regular",xhot:"Extra hot",note:"Note for the kitchen",notePh:"No onion, extra sauce…",qty:"Quantity",addFor:"Add",
+details:"Your details",otype:"Order type",dine:"Dine-in",take:"Takeaway",deliv:"Delivery",tableNo:"Table number",name:"Your name",phone:"Phone",address:"Delivery address",pay:"Payment",cash:"Cash",bkash:"bKash",card:"Card",
+place:"Place order",back:"Back",needTable:"Please enter your table number.",needName:"Please enter your name.",needPhone:"Please enter a phone number.",needAddr:"Please enter the delivery address.",
+doneTitle:"Order ready to send",doneText:"Tap the button to send it to our kitchen on WhatsApp. We'll confirm right away.",send:"Send order on WhatsApp",more:"Order more",orderNo:"Order",
+qrTitle:"Table QR codes",qrSub:"Each code opens the menu with that table's number filled in, so every order arrives tagged with its table. Put your website's address below, then download and print a card for each table.",
+qUrl:"Your website address",qFrom:"First table",qTo:"Last table",qMake:"Make codes",qBack:"Back to the website",dl:"Download",test:"Test",scan:"Scan to see the menu and order",
+pcs:"pcs",kitTitle:"Two kitchens, one table",kitSub:"Pick a kitchen to jump straight to its dishes.",seeDishes:"See dishes",
+serves:"Serves",ready:"Ready in",min:"min",heat:"Heat",none:"None",allergens:"Contains",addons:"Add extras",pairs:"Goes well with",sampleNote:"Sample menu details. Edit them to match your kitchen.",tHome:"Home",tScan:"QR",mqrT:"Scan our menu",mqrD:"Anyone can scan this code to open the menu on their phone. Share it with friends or print it for your door.",share:"Share link",copy:"Copy link",copied:"Link copied",dlQr:"Download QR",install:"Install app",qrSheet:"Menu QR code",qrSheetD:"Let anyone scan this to open our menu on their phone.",menuCard:"Menu"},
+bn:{navSig:"সিগনেচার",navMenu:"মেনু",navAbout:"কীভাবে অর্ডার",navVisit:"ঠিকানা",cart:"কার্ট",
+tableMsg:"আপনি টেবিল থেকে অর্ডার করছেন। খাবার বেছে নিন, আমরা টেবিলে পৌঁছে দেব।",table:"টেবিল",
+h1:"কোরিয়ান ও চাইনিজ, অর্ডার করলেই টাটকা রান্না",lead:"বিবিমবাপ, রামিয়ন, ডাম্পলিং আর কুং পাও। ডাইন-ইন, টেকঅ্যাওয়ে বা হোম ডেলিভারি।",
+ctaMenu:"মেনু দেখুন",ctaSig:"শেফের পছন্দ",sticker:"স্ক্যান · অর্ডার · খাওয়া",sigTitle:"শেফের পছন্দ",menuTitle:"মেনু",menuSub:"বিস্তারিত, ঝালের মাত্রা ও নোটের জন্য খাবারে ট্যাপ করুন।",
+search:"খাবার খুঁজুন",all:"সব",add:"যোগ",noRes:"এই নামে কোনো খাবার পাওয়া যায়নি।",veg:"নিরামিষ",popular:"জনপ্রিয়",
+aboutTitle:"সিউলের স্ট্রিট ফুড থেকে সিচুয়ানের ওক",aboutText:"এক ছাদের নিচে দুই রান্নাঘর: ধীরে রান্না কোরিয়ান ঝোল ও গোচুজাং সস, আর আগুনে ঝটপট চাইনিজ ওক রান্না। অর্ডার পেলেই প্রতিটি খাবার রান্না হয়।",
+s1:"টেবিলের QR স্ক্যান করুন",s1d:"আপনার ফোনে মেনু খুলবে, টেবিল নম্বর আগে থেকেই বসানো থাকবে।",s2:"কার্টে যোগ করুন",s2d:"খাবার, ঝালের মাত্রা ও নোট বেছে নিন। পাঠানোর আগে যেকোনো কিছু বদলাতে পারবেন।",s3:"আমরা পৌঁছে দেব",s3d:"অর্ডার সরাসরি রান্নাঘরে যায়। টেবিলেই ক্যাশ, বিকাশ বা কার্ডে পেমেন্ট করুন।",
+visitTitle:"খিদে নিয়ে চলে আসুন",addrL:"ঠিকানা",addr:"বাড়ি ১২, রোড ৫, ধানমন্ডি, ঢাকা",hoursL:"প্রতিদিন খোলা",hours:"দুপুর ১২টা – রাত ১১টা",phoneL:"ফোন বা হোয়াটসঅ্যাপ",sample:"নমুনা ঠিকানা, সময় ও ফোন। নিজের তথ্য দিয়ে বদলে নিন।",
+footTag:"কোরিয়ান ও চাইনিজ রান্নাঘর। ডাইন-ইন, টেকঅ্যাওয়ে বা ডেলিভারি।",ownerQr:"টেবিল QR কোড (মালিক)",waUs:"হোয়াটসঅ্যাপে অর্ডার",
+viewCart:"কার্ট দেখুন",items:n=>bnNum(n)+" টি আইটেম",added:"কার্টে যোগ হয়েছে",
+cartTitle:"আপনার অর্ডার",empty:"কার্ট খালি। মেনু থেকে মজার কিছু যোগ করুন।",browse:"মেনু দেখুন",subtotal:"সাবটোটাল",vat:"ভ্যাট",delivery:"ডেলিভারি",total:"মোট",checkout:"এগিয়ে যান",
+spice:"ঝালের মাত্রা",mild:"কম ঝাল",regular:"স্বাভাবিক",xhot:"বেশি ঝাল",note:"রান্নাঘরের জন্য নোট",notePh:"পেঁয়াজ ছাড়া, বেশি সস…",qty:"পরিমাণ",addFor:"যোগ করুন",
+details:"আপনার তথ্য",otype:"অর্ডারের ধরন",dine:"ডাইন-ইন",take:"টেকঅ্যাওয়ে",deliv:"ডেলিভারি",tableNo:"টেবিল নম্বর",name:"আপনার নাম",phone:"ফোন",address:"ডেলিভারির ঠিকানা",pay:"পেমেন্ট",cash:"ক্যাশ",bkash:"বিকাশ",card:"কার্ড",
+place:"অর্ডার দিন",back:"পেছনে",needTable:"টেবিল নম্বর লিখুন।",needName:"আপনার নাম লিখুন।",needPhone:"ফোন নম্বর লিখুন।",needAddr:"ডেলিভারির ঠিকানা লিখুন।",
+doneTitle:"অর্ডার পাঠানোর জন্য প্রস্তুত",doneText:"বাটনে ট্যাপ করে হোয়াটসঅ্যাপে আমাদের রান্নাঘরে পাঠান। আমরা সাথে সাথে নিশ্চিত করব।",send:"হোয়াটসঅ্যাপে অর্ডার পাঠান",more:"আরও অর্ডার",orderNo:"অর্ডার",
+qrTitle:"টেবিল QR কোড",qrSub:"প্রতিটি কোড সেই টেবিলের নম্বরসহ মেনু খোলে, তাই প্রতিটি অর্ডার টেবিল নম্বরসহ আসে। নিচে ওয়েবসাইটের ঠিকানা দিন, তারপর প্রতিটি টেবিলের কার্ড ডাউনলোড করে প্রিন্ট করুন।",
+qUrl:"আপনার ওয়েবসাইটের ঠিকানা",qFrom:"প্রথম টেবিল",qTo:"শেষ টেবিল",qMake:"কোড বানান",qBack:"ওয়েবসাইটে ফিরুন",dl:"ডাউনলোড",test:"টেস্ট",scan:"মেনু দেখতে ও অর্ডার করতে স্ক্যান করুন",
+pcs:"পিস",kitTitle:"দুই রান্নাঘর, এক টেবিল",kitSub:"যেকোনো রান্নাঘর বেছে নিন, সরাসরি সেই খাবারগুলো দেখুন।",seeDishes:"খাবার দেখুন",
+serves:"পরিবেশন",ready:"তৈরি হতে",min:"মিনিট",heat:"ঝাল",none:"নেই",allergens:"এতে আছে",addons:"বাড়তি যোগ করুন",pairs:"সাথে ভালো লাগবে",sampleNote:"নমুনা তথ্য। নিজের রান্নাঘর অনুযায়ী বদলে নিন।",tHome:"হোম",tScan:"QR",mqrT:"আমাদের মেনু স্ক্যান করুন",mqrD:"যে কেউ এই কোড স্ক্যান করে ফোনে মেনু দেখতে পারবেন। বন্ধুদের সাথে শেয়ার করুন বা দরজায় প্রিন্ট করে লাগান।",share:"লিংক শেয়ার",copy:"লিংক কপি",copied:"লিংক কপি হয়েছে",dlQr:"QR ডাউনলোড",install:"অ্যাপ ইনস্টল",qrSheet:"মেনুর QR কোড",qrSheetD:"যে কেউ স্ক্যান করে ফোনে আমাদের মেনু দেখতে পারবেন।",menuCard:"মেনু"}
+};
+const MARQ={en:["Bibimbap","Dumplings","Ramyeon","Kung pao","Kimbap","Mapo tofu","Tteokbokki","Chow mein"],
+bn:["বিবিমবাপ","ডাম্পলিং","রামিয়ন","কুং পাও","কিমবাপ","মাপো টোফু","তোকবোকি","চাউমিন"]};
+
+const CATS=[
+ {id:"korean",en:"Korean",bn:"কোরিয়ান",art:"bibimbap"},
+ {id:"chinese",en:"Chinese wok",bn:"চাইনিজ ওক",art:"kungpao"},
+ {id:"noodles",en:"Noodles & soup",bn:"নুডলস ও স্যুপ",art:"ramyeon"},
+ {id:"starters",en:"Dumplings & starters",bn:"ডাম্পলিং ও স্টার্টার",art:"dumpling"},
+ {id:"sweet",en:"Desserts & drinks",bn:"ডেজার্ট ও পানীয়",art:"bubbletea"}];
+
+/* price in BDT, spice 0-3. img: optional photo file path to replace the illustration */
+const MENU=[
+ {id:"bibimbap",cat:"korean",p:650,s:1,pop:1,en:"Bibimbap",bn:"বিবিমবাপ",de:"Rice bowl with seasoned beef, five vegetables, a fried egg and gochujang sauce.",db:"ভাতের ওপর মশলাদার গরুর মাংস, পাঁচ রকম সবজি, ডিম ভাজা ও গোচুজাং সস।"},
+ {id:"kfc",cat:"korean",p:780,s:2,pop:1,en:"Korean fried chicken",bn:"কোরিয়ান ফ্রাইড চিকেন",de:"Twice-fried crispy chicken tossed in sweet and spicy yangnyeom glaze. 8 pieces.",db:"দুবার ভাজা মুচমুচে চিকেন, মিষ্টি-ঝাল ইয়াংনিয়ম সসে মাখানো। ৮ পিস।"},
+ {id:"bulgogi",cat:"korean",p:820,s:0,en:"Beef bulgogi",bn:"বিফ বুলগোগি",de:"Thin-sliced beef in a sweet soy and pear marinade, seared with onion. Served with rice.",db:"মিষ্টি সয়া ও নাশপাতির মেরিনেডে পাতলা গরুর মাংস, পেঁয়াজসহ ভাজা। ভাতসহ পরিবেশিত।"},
+ {id:"kimbap",cat:"korean",p:450,s:0,en:"Kimbap",bn:"কিমবাপ",de:"Seaweed rice roll with egg, carrot, cucumber, pickled radish and beef. 10 slices.",db:"সামুদ্রিক শৈবালে মোড়ানো ভাত, ডিম, গাজর, শসা, মুলার আচার ও মাংস। ১০ টুকরো।"},
+ {id:"kimchirice",cat:"korean",p:550,s:2,en:"Kimchi fried rice",bn:"কিমচি ফ্রাইড রাইস",de:"Rice wok-fried with aged kimchi and chicken, topped with a runny egg and seaweed.",db:"পুরোনো কিমচি ও চিকেন দিয়ে ভাজা ভাত, ওপরে ডিম পোচ ও সামুদ্রিক শৈবাল।"},
+ {id:"tteok",cat:"korean",p:480,s:3,pop:1,en:"Tteokbokki",bn:"তোকবোকি",de:"Chewy rice cakes and fish cake simmered in a sticky gochujang sauce, with boiled egg.",db:"গোচুজাং সসে রান্না নরম রাইস কেক ও ফিশ কেক, সেদ্ধ ডিমসহ।"},
+ {id:"kungpao",cat:"chinese",p:620,s:2,pop:1,en:"Kung pao chicken",bn:"কুং পাও চিকেন",de:"Chicken with roasted peanuts, dried chillies and capsicum in a glossy sweet-sour sauce.",db:"ভাজা চিনাবাদাম, শুকনো মরিচ ও ক্যাপসিকামসহ মিষ্টি-টক সসে চিকেন।"},
+ {id:"mapo",cat:"chinese",p:540,s:3,en:"Mapo tofu",bn:"মাপো টোফু",de:"Silken tofu and minced beef in a fiery Sichuan chilli bean sauce with numbing pepper.",db:"সিচুয়ান মরিচ ও বিন সসে নরম টোফু ও গরুর কিমা, ঝাঁঝালো সিচুয়ান গোলমরিচসহ।"},
+ {id:"sweetsour",cat:"chinese",p:600,s:0,en:"Sweet & sour chicken",bn:"সুইট অ্যান্ড সাওয়ার চিকেন",de:"Crispy chicken with pineapple, onion and peppers in a bright sweet and sour sauce.",db:"আনারস, পেঁয়াজ ও ক্যাপসিকামসহ টক-মিষ্টি সসে মুচমুচে চিকেন।"},
+ {id:"friedrice",cat:"chinese",p:480,s:0,en:"Yangzhou fried rice",bn:"ইয়াংঝৌ ফ্রাইড রাইস",de:"Egg fried rice with prawns, chicken, peas, carrot and spring onion.",db:"ডিম, চিংড়ি, চিকেন, মটরশুঁটি, গাজর ও পেঁয়াজপাতা দিয়ে ভাজা ভাত।"},
+ {id:"ramyeon",cat:"noodles",p:520,s:3,pop:1,en:"Spicy ramyeon",bn:"স্পাইসি রামিয়ন",de:"Korean chilli broth with springy noodles, soft egg, spring onion and kimchi.",db:"ঝাল কোরিয়ান ঝোলে নুডলস, আধসেদ্ধ ডিম, পেঁয়াজপাতা ও কিমচি।"},
+ {id:"chowmein",cat:"noodles",p:480,s:1,en:"Chicken chow mein",bn:"চিকেন চাউমিন",de:"Wok-tossed egg noodles with chicken, cabbage, carrot and dark soy.",db:"চিকেন, বাঁধাকপি, গাজর ও ডার্ক সয়া দিয়ে ওকে ভাজা নুডলস।"},
+ {id:"soup",cat:"noodles",p:360,s:2,v:1,en:"Hot & sour soup",bn:"হট অ্যান্ড সাওয়ার স্যুপ",de:"Peppery, tangy broth with tofu, mushroom, bamboo shoot and egg ribbons.",db:"টোফু, মাশরুম, বাঁশের কোঁড় ও ডিমসহ ঝাল-টক স্যুপ।"},
+ {id:"dumpling",cat:"starters",p:420,s:0,pop:1,en:"Chicken dumplings",bn:"চিকেন ডাম্পলিং",de:"Hand-folded, pan-crisped dumplings with chilli oil and black vinegar dip. 8 pieces.",db:"হাতে মোড়ানো, তাওয়ায় মুচমুচে ডাম্পলিং, চিলি অয়েল ও কালো ভিনেগার ডিপসহ। ৮ পিস।"},
+ {id:"springroll",cat:"starters",p:320,s:0,v:1,en:"Vegetable spring rolls",bn:"ভেজিটেবল স্প্রিং রোল",de:"Crisp rolls filled with cabbage, carrot and glass noodles, with sweet chilli sauce. 4 pieces.",db:"বাঁধাকপি, গাজর ও গ্লাস নুডলসের পুর দেওয়া মুচমুচে রোল, সুইট চিলি সসসহ। ৪ পিস।"},
+ {id:"bingsu",cat:"sweet",p:450,s:0,v:1,en:"Mango bingsu",bn:"ম্যাংগো বিংসু",de:"Snowy shaved milk ice with fresh mango and condensed milk.",db:"তুষারের মতো দুধ-বরফ, তাজা আম ও কনডেন্সড মিল্ক।"},
+ {id:"bubbletea",cat:"sweet",p:320,s:0,v:1,en:"Brown sugar bubble tea",bn:"ব্রাউন সুগার বাবল টি",de:"Milk tea with brown sugar syrup and chewy tapioca pearls.",db:"ব্রাউন সুগার সিরাপ ও টাপিওকা মুক্তাসহ দুধ চা।"},
+ {id:"lemontea",cat:"sweet",p:220,s:0,v:1,en:"Iced lemon tea",bn:"আইসড লেমন টি",de:"Fresh-brewed black tea with lemon and a touch of honey, over ice.",db:"তাজা লিকার চা, লেবু ও একটু মধু, বরফসহ।"}
+];
+
+/* ingredients (4 callouts), serves, minutes, allergens. Sample details: edit to match your kitchen. */
+const DET={
+ bibimbap:[["Fried egg","ডিম ভাজা"],["Seasoned beef","মশলাদার গরুর মাংস"],["Five vegetables","পাঁচ রকম সবজি"],["Gochujang sauce","গোচুজাং সস"],1,12,"egg soy sesame wheat"],
+ kfc:[["Twice-fried chicken","দুবার ভাজা চিকেন"],["Yangnyeom glaze","ইয়াংনিয়ম সস"],["Toasted sesame","ভাজা তিল"],["Spring onion","পেঁয়াজপাতা"],2,15,"wheat soy sesame"],
+ bulgogi:[["Sliced beef","পাতলা গরুর মাংস"],["Soy-pear marinade","সয়া-নাশপাতি মেরিনেড"],["Onion & scallion","পেঁয়াজ ও পেঁয়াজপাতা"],["Steamed rice","ভাত"],1,15,"soy sesame wheat"],
+ kimbap:[["Seaweed wrap","সামুদ্রিক শৈবাল"],["Rolled egg","ডিম"],["Pickled radish","মুলার আচার"],["Beef & vegetables","মাংস ও সবজি"],1,8,"egg soy sesame"],
+ kimchirice:[["Aged kimchi","পুরোনো কিমচি"],["Chicken","চিকেন"],["Runny egg","ডিম পোচ"],["Seaweed strips","সামুদ্রিক শৈবাল"],1,10,"egg soy fish"],
+ tteok:[["Rice cakes","রাইস কেক"],["Fish cake","ফিশ কেক"],["Boiled egg","সেদ্ধ ডিম"],["Gochujang sauce","গোচুজাং সস"],1,12,"egg fish wheat soy"],
+ kungpao:[["Chicken","চিকেন"],["Roasted peanuts","ভাজা চিনাবাদাম"],["Dried chillies","শুকনো মরিচ"],["Capsicum","ক্যাপসিকাম"],2,12,"peanut soy wheat"],
+ mapo:[["Silken tofu","নরম টোফু"],["Minced beef","গরুর কিমা"],["Chilli bean sauce","চিলি বিন সস"],["Sichuan pepper","সিচুয়ান গোলমরিচ"],2,12,"soy wheat"],
+ sweetsour:[["Crispy chicken","মুচমুচে চিকেন"],["Pineapple","আনারস"],["Peppers & onion","ক্যাপসিকাম ও পেঁয়াজ"],["Sweet & sour sauce","টক-মিষ্টি সস"],2,12,"wheat egg"],
+ friedrice:[["Prawns","চিংড়ি"],["Egg","ডিম"],["Peas & carrot","মটরশুঁটি ও গাজর"],["Spring onion","পেঁয়াজপাতা"],1,10,"shellfish egg soy"],
+ ramyeon:[["Springy noodles","নুডলস"],["Chilli broth","ঝাল ঝোল"],["Soft egg","আধসেদ্ধ ডিম"],["Kimchi","কিমচি"],1,10,"wheat egg soy fish"],
+ chowmein:[["Egg noodles","ডিম নুডলস"],["Chicken","চিকেন"],["Cabbage & carrot","বাঁধাকপি ও গাজর"],["Dark soy","ডার্ক সয়া"],1,10,"wheat egg soy"],
+ soup:[["Tofu","টোফু"],["Mushroom","মাশরুম"],["Bamboo shoot","বাঁশের কোঁড়"],["Egg ribbons","ডিম"],1,8,"soy egg wheat"],
+ dumpling:[["Chicken filling","চিকেনের পুর"],["Crisp base","মুচমুচে তলা"],["Chilli oil","চিলি অয়েল"],["Black vinegar dip","কালো ভিনেগার ডিপ"],2,14,"wheat soy sesame"],
+ springroll:[["Cabbage","বাঁধাকপি"],["Carrot","গাজর"],["Glass noodles","গ্লাস নুডলস"],["Sweet chilli sauce","সুইট চিলি সস"],2,10,"wheat"],
+ bingsu:[["Shaved milk ice","দুধ-বরফ"],["Fresh mango","তাজা আম"],["Condensed milk","কনডেন্সড মিল্ক"],["Mint","পুদিনা"],2,6,"dairy"],
+ bubbletea:[["Black tea","কালো চা"],["Milk","দুধ"],["Brown sugar","ব্রাউন সুগার"],["Tapioca pearls","টাপিওকা মুক্তা"],1,4,"dairy"],
+ lemontea:[["Black tea","কালো চা"],["Fresh lemon","তাজা লেবু"],["Honey","মধু"],["Ice","বরফ"],1,3,""]
+};
+const ALG={egg:["Egg","ডিম"],soy:["Soy","সয়া"],sesame:["Sesame","তিল"],wheat:["Wheat","গম"],fish:["Fish","মাছ"],peanut:["Peanut","চিনাবাদাম"],shellfish:["Shellfish","চিংড়ি"],dairy:["Milk","দুধ"]};
+const ADD={korean:[["egg","Extra egg","বাড়তি ডিম",40],["rice","Extra rice","বাড়তি ভাত",80]],chinese:[["egg","Extra egg","বাড়তি ডিম",40],["rice","Extra rice","বাড়তি ভাত",80]],
+ noodles:[["egg","Extra egg","বাড়তি ডিম",40],["noodle","Extra noodles","বাড়তি নুডলস",90]],starters:[["dip","Extra dip","বাড়তি ডিপ",30]],sweet:[["top","Extra topping","বাড়তি টপিং",50]]};
+const KIT=[["korean","bibimbap","Korean bowls","কোরিয়ান বোল","Bibimbap, bulgogi and kimbap","বিবিমবাপ, বুলগোগি আর কিমবাপ"],
+ ["chinese","kungpao","Chinese wok","চাইনিজ ওক","Smoky, fast and fiery","ধোঁয়াটে, ঝটপট আর ঝাল"],
+ ["noodles","ramyeon","Noodles & soup","নুডলস ও স্যুপ","Rich broths, springy noodles","ঘন ঝোল, নরম নুডলস"],
+ ["starters","dumpling","Dumplings","ডাম্পলিং","Folded by hand every morning","প্রতিদিন সকালে হাতে বানানো"]];
+
+/* ====== helpers ====== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const BND="০১২৩৪৫৬৭৮৯";
+function bnNum(n){return String(n).replace(/\d/g,d=>BND[d])}
+let lang="en";
+try{lang=localStorage.getItem("ws-lang")||"en"}catch(e){}
+const t=k=>{const v=T[lang][k];return v===undefined?T.en[k]:v};
+const num=n=>lang==="bn"?bnNum(n.toLocaleString("en-IN")):n.toLocaleString("en-IN");
+const tk=n=>"৳"+num(n);
+const nm=i=>i[lang]||i.en;
+
+/* ====== illustrations ====== */
+function rng(seed){let s=seed%2147483646+1;return()=>(s=s*16807%2147483647)/2147483647}
+const f=p=>p[0].toFixed(1)+","+p[1].toFixed(1);
+function blob(r,cx,cy,rad,j,fill,extra){const n=8,pts=[];for(let i=0;i<n;i++){const a=i/n*Math.PI*2,rr=rad*(1-j+r()*j*2);pts.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr])}
+ const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let d="M"+f(mid(pts[n-1],pts[0]));for(let i=0;i<n;i++)d+="Q"+f(pts[i])+" "+f(mid(pts[i],pts[(i+1)%n]));
+ return `<path d="${d}Z" fill="${fill}" ${extra||""}/>`}
+const gloss=(cx,cy,rad)=>`<ellipse cx="${cx-rad*.3}" cy="${cy-rad*.35}" rx="${rad*.38}" ry="${rad*.2}" fill="#fff" opacity=".35" transform="rotate(-30 ${cx-rad*.3} ${cy-rad*.35})"/>`;
+function shadow(r=94,dy=7){return `<circle cx="100" cy="${100+dy}" r="${r}" fill="#000" opacity=".16"/>`}
+function bowl(fill,rim,inner=80){return shadow()+`<circle cx="100" cy="100" r="94" fill="${rim}"/><circle cx="100" cy="100" r="${inner}" fill="${fill}"/><path d="M30 64a80 80 0 0 1 60-50" stroke="#fff" stroke-width="5" fill="none" opacity=".18" stroke-linecap="round"/>`}
+function plate(fill="#fffaf0",rim="#f0e2cb"){return shadow()+`<circle cx="100" cy="100" r="94" fill="${rim}"/><circle cx="100" cy="100" r="78" fill="${fill}"/><circle cx="100" cy="100" r="78" fill="none" stroke="#000" opacity=".05" stroke-width="3"/>`}
+function grains(r,cx,cy,rad,n,col="#fff",st="#e7dcc6"){let s="";for(let i=0;i<n;i++){const a=r()*6.283,d=Math.sqrt(r())*rad;s+=`<ellipse cx="${(cx+Math.cos(a)*d).toFixed(1)}" cy="${(cy+Math.sin(a)*d).toFixed(1)}" rx="3.4" ry="1.7" fill="${col}" stroke="${st}" stroke-width=".6" transform="rotate(${(r()*180)|0} ${(cx+Math.cos(a)*d).toFixed(1)} ${(cy+Math.sin(a)*d).toFixed(1)})"/>`}return s}
+function egg(r,cx,cy,s=1){return blob(r,cx,cy,24*s,.12,"#fffdf6",'stroke="#efe3cc" stroke-width="1.2"')+`<circle cx="${cx+2*s}" cy="${cy+1*s}" r="${11*s}" fill="#FFB21E"/><circle cx="${cx-1*s}" cy="${cy-3*s}" r="${4*s}" fill="#FFE08A"/>`}
+function sticks(r,cx,cy,ang,n,col,len=26,w=3.2,spread=16){let s="";for(let i=0;i<n;i++){const x=cx+(r()-.5)*spread,y=cy+(r()-.5)*spread,a=ang+(r()-.5)*24;s+=`<rect x="${(x-len/2).toFixed(1)}" y="${(y-w/2).toFixed(1)}" width="${len}" height="${w}" rx="${w/2}" fill="${col}" transform="rotate(${a.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}return s}
+function leaves(r,cx,cy,n,cols,sz=7,spread=18){let s="";for(let i=0;i<n;i++){const x=cx+(r()-.5)*spread*2,y=cy+(r()-.5)*spread*2;s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="${sz}" ry="${sz*.45}" fill="${cols[i%cols.length]}" transform="rotate(${(r()*180)|0} ${x.toFixed(1)} ${y.toFixed(1)})"/>`}return s}
+function dots(r,cx,cy,rad,n,col,sz=1.2){let s="";for(let i=0;i<n;i++){const a=r()*6.283,d=Math.sqrt(r())*rad;s+=`<ellipse cx="${(cx+Math.cos(a)*d).toFixed(1)}" cy="${(cy+Math.sin(a)*d).toFixed(1)}" rx="${sz*1.6}" ry="${sz}" fill="${col}" transform="rotate(${(r()*180)|0} ${(cx+Math.cos(a)*d).toFixed(1)} ${(cy+Math.sin(a)*d).toFixed(1)})"/>`}return s}
+function rings(r,cx,cy,rad,n,col="#4caf50"){let s="";for(let i=0;i<n;i++){const a=r()*6.283,d=Math.sqrt(r())*rad;s+=`<circle cx="${(cx+Math.cos(a)*d).toFixed(1)}" cy="${(cy+Math.sin(a)*d).toFixed(1)}" r="3.2" fill="#d8f0b0" stroke="${col}" stroke-width="1.8"/>`}return s}
+function noodles(r,cx,cy,rad,n,col,dark,w=4){let a="",b="";for(let i=0;i<n;i++){let x=cx+(r()-.5)*rad*1.4,y=cy+(r()-.5)*rad*1.4,d=`M${x.toFixed(1)} ${y.toFixed(1)}`;for(let k=0;k<4;k++){const nx=cx+(r()-.5)*rad*1.6,ny=cy+(r()-.5)*rad*1.6,qx=cx+(r()-.5)*rad*2,qy=cy+(r()-.5)*rad*2;d+=`Q${qx.toFixed(1)} ${qy.toFixed(1)} ${nx.toFixed(1)} ${ny.toFixed(1)}`}
+ a+=`<path d="${d}" stroke="${dark}" stroke-width="${w+2}" fill="none" stroke-linecap="round"/>`;b+=`<path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`}
+ return `<clipPath id="nc${cx|0}${cy|0}${n}"><circle cx="${cx}" cy="${cy}" r="${rad}"/></clipPath><g clip-path="url(#nc${cx|0}${cy|0}${n})">${a}${b}</g>`}
+function pieces(r,pts,rad,fill,j=.25){return pts.map(([x,y])=>blob(r,x,y,rad*(.85+r()*.3),j,fill)+gloss(x,y,rad)).join("")}
+function scatter(r,cx,cy,rad,n){const a=[];for(let i=0;i<n;i++){const ang=r()*6.283,d=Math.sqrt(r())*rad;a.push([cx+Math.cos(ang)*d,cy+Math.sin(ang)*d])}return a}
+function cube(r,x,y,s,fill,shade){const a=(r()-.5)*40;return `<g transform="rotate(${a.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})"><rect x="${(x-s/2).toFixed(1)}" y="${(y-s/2).toFixed(1)}" width="${s}" height="${s}" rx="${s*.22}" fill="${shade}"/><rect x="${(x-s/2).toFixed(1)}" y="${(y-s/2).toFixed(1)}" width="${s*.86}" height="${s*.86}" rx="${s*.2}" fill="${fill}"/></g>`}
+function dumplingShape(x,y,a,s=1,fill="#f7ecd6",crisp){return `<g transform="translate(${x} ${y}) rotate(${a}) scale(${s})"><path d="M-22 4C-22-14 22-14 22 4Q0 14-22 4Z" fill="${crisp||"#e2c79a"}" transform="translate(0 3)"/><path d="M-22 4C-22-14 22-14 22 4Q0 14-22 4Z" fill="${fill}"/><path d="M-14-4q3-6 6 0M-5-7q3-6 6 0M4-6q3-6 6 0M12-3q2-5 5 0" stroke="#d9c49c" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="-6" cy="-2" rx="8" ry="2.4" fill="#fff" opacity=".5"/></g>`}
+
+const ART={
+bibimbap(){const r=rng(11);return bowl("#fbf6ea","#2b2320",80)+grains(r,100,100,74,70)+
+ sticks(r,62,66,40,12,"#F07A1A",28)+leaves(r,135,64,16,["#2f7a2c","#3d9638","#25652a"],8,13)+
+ sticks(r,148,108,90,14,"#f3ecc9",26,2.6,18)+dots(r,148,108,16,10,"#f2d45c",2)+
+ pieces(r,scatter(r,120,148,14,7),8,"#6b331d",.3)+sticks(r,72,140,-30,10,"#7cc36b",22,4.5,16)+
+ [[54,104],[62,92],[50,118]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="10" ry="7" fill="#8b5a36"/><ellipse cx="${x}" cy="${y}" rx="6" ry="3.6" fill="#c89b6d"/>`).join("")+
+ egg(r,100,100,1.15)+blob(r,124,80,8,.2,"#D3281C")+gloss(124,80,8)+dots(r,100,100,60,30,"#fff8dc",1)},
+kfc(){const r=rng(22);const pts=[[70,72],[110,64],[140,90],[64,112],[100,104],[132,128],[84,142],[118,150]];return plate("#1E1411","#2e211b")+pieces(r,pts,19,"#C2361B",.28)+pts.map(([x,y])=>blob(r,x+2,y+2,10,.3,"#9b2412",'opacity=".5"')).join("")+pieces(r,pts.map(([x,y])=>[x-3,y-3]),9,"#E0582D",.3)+dots(r,100,105,64,60,"#fff3cf",1.3)+rings(r,100,104,55,7)},
+bulgogi(){const r=rng(33);let s=plate();s+=blob(r,62,128,26,.1,"#fff")+grains(r,62,128,20,22);for(let i=0;i<20;i++){const x=84+r()*68,y=52+r()*96,a=r()*180;s+=`<g transform="rotate(${a|0} ${x|0} ${y|0})"><path d="M${(x-24)|0} ${y|0}q12-12 24-3t24-2q-10 14-24 9t-24-4z" fill="#4e2212"/><path d="M${(x-22)|0} ${(y-2)|0}q12-11 23-3t22-2q-9 12-22 8t-23-3z" fill="#6e3319"/><path d="M${(x-12)|0} ${(y-4)|0}q8-4 16 0" stroke="#b8683f" stroke-width="2" fill="none" opacity=".8"/></g>`}
+ s+=Array.from({length:6},()=>{const x=90+r()*55,y=62+r()*75;return `<path d="M${x|0} ${y|0}a10 10 0 0 1 16 4" stroke="#f3e4c6" stroke-width="3.5" fill="none" stroke-linecap="round"/>`}).join("");return s+rings(r,118,100,40,8)+dots(r,110,100,50,30,"#fff7d6",1.2)},
+kimbap(){const r=rng(44);let s=shadow(90)+`<rect x="14" y="40" width="172" height="120" rx="26" fill="#f0e2cb"/><rect x="22" y="48" width="156" height="104" rx="20" fill="#fffaf0"/>`;
+ const sl=[[50,78],[88,74],[126,78],[160,92],[46,118],[84,120],[122,122],[156,128]];sl.forEach(([x,y],i)=>{s+=`<circle cx="${x}" cy="${y+2}" r="19" fill="#000" opacity=".15"/><circle cx="${x}" cy="${y}" r="19" fill="#1c2a1e"/><circle cx="${x}" cy="${y}" r="15.5" fill="#fffdf7"/>`+grains(r,x,y,13,7)+`<rect x="${x-9}" y="${y-3}" width="7" height="5" rx="1" fill="#FFC72C"/><rect x="${x-1}" y="${y-8}" width="4" height="9" rx="1" fill="#F07A1A"/><rect x="${x+4}" y="${y-2}" width="5" height="7" rx="1" fill="#6abf4b"/><rect x="${x-5}" y="${y+3}" width="7" height="4" rx="1" fill="#f7d66b"/><rect x="${x+1}" y="${y+3}" width="5" height="5" rx="1" fill="#7a3b22"/>`});return s+dots(r,100,100,70,28,"#f6e7b8",1.2)},
+kimchirice(){const r=rng(55);return plate()+blob(r,100,102,62,.08,"#E37139")+grains(r,100,102,56,90,"#f39159","#cc5a2a")+leaves(r,100,104,12,["#c93a24","#e2563a"],9,38)+sticks(r,100,100,0,8,"#1c2a1e",30,4,60)+egg(r,104,96,1.05)+rings(r,100,100,56,6)+dots(r,100,100,56,26,"#fff3cf",1.2)},
+tteok(){const r=rng(66);let s=bowl("#C8331C","#f0e2cb",82)+blob(r,100,100,70,.06,"#d8401f");for(let i=0;i<14;i++){const [x,y]=scatter(r,100,100,52,1)[0],a=r()*180;s+=`<g transform="rotate(${a|0} ${x.toFixed(1)} ${y.toFixed(1)})"><rect x="${(x-17).toFixed(1)}" y="${(y-6.5).toFixed(1)}" width="34" height="13" rx="6.5" fill="#a92614"/><rect x="${(x-16).toFixed(1)}" y="${(y-7.5).toFixed(1)}" width="32" height="12" rx="6" fill="#f6d9c2"/><rect x="${(x-12).toFixed(1)}" y="${(y-5).toFixed(1)}" width="18" height="3" rx="1.5" fill="#fff" opacity=".55"/></g>`}
+ s+=`<path d="M58 64l22-6-6 20z" fill="#f2c890" stroke="#c99a5c" stroke-width="2"/><path d="M128 140l20-10 2 20z" fill="#f2c890" stroke="#c99a5c" stroke-width="2"/>`;
+ s+=`<ellipse cx="136" cy="76" rx="16" ry="12" fill="#fffdf6"/><circle cx="136" cy="76" r="7" fill="#FFC21E"/>`;return s+rings(r,100,100,60,9)+dots(r,100,100,60,24,"#fff3cf",1.2)},
+kungpao(){const r=rng(77);let s=plate();s+=scatter(r,100,100,52,12).map(([x,y])=>cube(r,x,y,17,"#D2823A","#a85b22")).join("");
+ s+=scatter(r,100,100,56,7).map(([x,y])=>cube(r,x,y,13,"#3f9a3c","#2a6e27")).join("");
+ s+=scatter(r,100,100,58,14).map(([x,y])=>`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5.5" ry="4" fill="#E6C08A" stroke="#b9894f" stroke-width="1"/>`).join("");
+ s+=scatter(r,100,100,56,7).map(([x,y])=>{const a=r()*180;return `<g transform="rotate(${a|0} ${x|0} ${y|0})"><path d="M${(x-12)|0} ${y|0}q12-7 24 0q-12 6-24 0z" fill="#B3160C"/><rect x="${(x+10)|0}" y="${(y-2)|0}" width="6" height="3" rx="1" fill="#4b6b20"/></g>`}).join("");return s+gloss(100,100,70)},
+mapo(){const r=rng(88);let s=bowl("#B92A15","#f0e2cb",82)+blob(r,100,100,72,.05,"#C9341A");s+=dots(r,100,100,62,50,"#6b2a15",2.4);
+ s+=scatter(r,100,100,50,11).map(([x,y])=>cube(r,x,y,22,"#fff4de","#e8cfa8")).join("");s+=dots(r,100,100,64,30,"#3a120a",1.4);
+ s+=Array.from({length:8},()=>{const [x,y]=scatter(r,100,100,60,1)[0];return `<ellipse cx="${x|0}" cy="${y|0}" rx="${6+r()*6|0}" ry="3" fill="#FF8A3D" opacity=".55"/>`}).join("");return s+rings(r,100,100,55,9)},
+sweetsour(){const r=rng(99);let s=plate();s+=pieces(r,scatter(r,100,100,46,9),16,"#E8692B",.25);
+ s+=scatter(r,100,100,56,7).map(([x,y])=>cube(r,x,y,15,"#FFD43B","#e0a91a")).join("");
+ s+=scatter(r,100,100,56,5).map(([x,y])=>cube(r,x,y,14,"#E23A2A","#a92314")).join("")+scatter(r,100,100,56,4).map(([x,y])=>cube(r,x,y,13,"#56a63b","#2f6f22")).join("");return s+dots(r,100,100,56,22,"#fff3cf",1.2)},
+friedrice(){const r=rng(111);return plate()+blob(r,100,102,64,.08,"#F0C860")+grains(r,100,102,58,110,"#f7dc8a","#d8b04a")+leaves(r,100,100,14,["#FFE45C","#f9d23a"],6,42)+dots(r,100,100,56,22,"#5fae3a",2.6)+scatter(r,100,100,52,12).map(([x,y])=>cube(r,x,y,6,"#F07A1A","#c55c0e")).join("")+
+ scatter(r,100,100,40,5).map(([x,y])=>`<path d="M${(x-7)|0} ${y|0}a8 8 0 1 1 10 6" stroke="#F08A6A" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M${(x-7)|0} ${y|0}a8 8 0 1 1 10 6" stroke="#ffd0bd" stroke-width="2" fill="none" stroke-linecap="round" stroke-dasharray="2 4"/>`).join("")+rings(r,100,100,55,8)},
+ramyeon(){const r=rng(122);return bowl("#D9481F","#1E1411",84)+blob(r,100,100,74,.04,"#E3592B")+noodles(r,96,102,58,13,"#FFD873","#d9a640",5.5)+
+ `<ellipse cx="132" cy="80" rx="22" ry="17" fill="#fffdf6"/><circle cx="134" cy="81" r="10" fill="#FF9F1C"/><circle cx="131" cy="78" r="4" fill="#ffd27a"/>`+leaves(r,66,72,6,["#c93a24","#e2563a"],10,10)+rings(r,100,100,60,12)+dots(r,100,100,66,30,"#ffb07a",2.4)},
+chowmein(){const r=rng(133);return plate()+noodles(r,100,100,62,24,"#C98B45","#8a5523",4.4)+sticks(r,72,78,20,7,"#F07A1A",22,3,30)+leaves(r,130,120,9,["#cfe8a0","#b8d985"],10,22)+pieces(r,scatter(r,100,100,42,6),8,"#d7a46c",.3)+rings(r,100,100,55,9)},
+soup(){const r=rng(144);let s=bowl("#7A3B1A","#f0e2cb",80)+blob(r,100,100,70,.04,"#8a4520");
+ for(let i=0;i<7;i++){const [x,y]=scatter(r,100,100,48,1)[0];s+=`<path d="M${(x-16)|0} ${y|0}q8-9 16 0t16 0" stroke="#FFD65C" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9"/>`}
+ s+=sticks(r,100,100,0,9,"#fff1da",24,5,70)+sticks(r,100,100,90,7,"#d9b36b",18,3,70)+scatter(r,100,100,52,5).map(([x,y])=>`<ellipse cx="${x|0}" cy="${y|0}" rx="9" ry="6" fill="#4a2a18"/><ellipse cx="${x|0}" cy="${y|0}" rx="5" ry="3" fill="#7a5034"/>`).join("");return s+rings(r,100,100,55,9)+dots(r,100,100,60,30,"#c8612f",2)},
+dumpling(){const r=rng(155);let s=plate("#1E1411","#2e211b");const d=[[66,70,-20],[112,62,15],[146,96,70],[58,114,-70],[134,140,40],[90,148,-10]];d.forEach(([x,y,a])=>s+=dumplingShape(x,y,a,1.15,"#f7ecd6","#c78a3e"));
+ s+=`<circle cx="100" cy="104" r="22" fill="#f0e2cb"/><circle cx="100" cy="104" r="17" fill="#3a1208"/><circle cx="100" cy="104" r="17" fill="#C2361B" opacity=".55"/>`+dots(r,100,104,13,12,"#E8572A",2)+dots(r,100,104,13,8,"#fff3cf",1);return s+rings(r,100,104,70,5)},
+springroll(){const r=rng(166);let s=plate();[[78,70,-30],[104,92,-30],[130,114,-30],[90,128,60]].forEach(([x,y,a])=>{s+=`<g transform="rotate(${a} ${x} ${y})"><rect x="${x-34}" y="${y-11}" width="68" height="24" rx="12" fill="#b9701f" opacity=".5"/><rect x="${x-34}" y="${y-13}" width="68" height="24" rx="12" fill="#E7A23A"/><path d="M${x-22} ${y-12}v22M${x-8} ${y-12}v22M${x+6} ${y-12}v22M${x+20} ${y-12}v22" stroke="#c98126" stroke-width="2"/><rect x="${x-28}" y="${y-9}" width="50" height="5" rx="2.5" fill="#fff" opacity=".35"/></g>`});
+ s+=`<circle cx="148" cy="64" r="20" fill="#f0e2cb"/><circle cx="148" cy="64" r="15" fill="#E8532A"/>`+dots(r,148,64,10,10,"#FFE0B0",1.2);return s},
+bingsu(){const r=rng(177);let s=bowl("#d7eaf2","#9ec9da",80);for(let i=0;i<9;i++){const [x,y]=scatter(r,100,100,40,1)[0];s+=blob(r,x,y,26,.2,i%2?"#ffffff":"#f3f8fb")}
+ s+=scatter(r,100,96,36,14).map(([x,y])=>cube(r,x,y,15,"#FFB51F","#e88a0c")).join("");
+ s+=`<path d="M58 78q16 12 30 0t30 0t28 4" stroke="#fff4d6" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M60 118q16 10 30 0t30 0" stroke="#fff4d6" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+ return s+leaves(r,112,74,3,["#3f9a3c","#58b84a"],8,4)},
+bubbletea(){return `<ellipse cx="100" cy="186" rx="46" ry="7" fill="#000" opacity=".15"/><path d="M58 52h84l-10 128a6 6 0 0 1-6 6H74a6 6 0 0 1-6-6z" fill="#E9C9A3"/><path d="M60 72q40 14 80 0l-2 30q-38 18-76 0z" fill="#8a4a1e" opacity=".55"/><path d="M62 104q36 20 74 0" stroke="#8a4a1e" stroke-width="6" fill="none" opacity=".35"/>`+
+ [[78,170],[92,174],[106,172],[120,170],[84,158],[100,160],[114,158],[72,158],[126,158],[90,146],[106,146]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#3a1a0c"/><circle cx="${x-2}" cy="${y-2}" r="2" fill="#fff" opacity=".4"/>`).join("")+
+ `<path d="M54 52h92" stroke="#fff" stroke-width="7" stroke-linecap="round"/><path d="M60 50q40-34 80 0" fill="#fff" opacity=".7"/><rect x="104" y="6" width="12" height="70" rx="6" fill="#D92D20" transform="rotate(14 110 40)"/><path d="M72 60v110" stroke="#fff" stroke-width="5" opacity=".35" stroke-linecap="round"/>`},
+lemontea(){return `<ellipse cx="100" cy="186" rx="44" ry="7" fill="#000" opacity=".15"/><path d="M60 40h80l-8 140a6 6 0 0 1-6 6H74a6 6 0 0 1-6-6z" fill="#E59A2E" opacity=".9"/><path d="M60 40h80l-2 26H62z" fill="#f4c56b" opacity=".6"/>`+
+ [[84,80,10],[112,96,-12],[90,118,20],[116,136,5]].map(([x,y,a])=>`<rect x="${x-12}" y="${y-12}" width="24" height="24" rx="5" fill="#fff" opacity=".45" transform="rotate(${a} ${x} ${y})"/>`).join("")+
+ `<circle cx="140" cy="44" r="24" fill="#F7E04A"/><circle cx="140" cy="44" r="19" fill="#FFF27A"/>`+[0,60,120,180,240,300].map(a=>`<path d="M140 44l${(17*Math.cos(a*Math.PI/180)).toFixed(1)} ${(17*Math.sin(a*Math.PI/180)).toFixed(1)}" stroke="#F7E04A" stroke-width="2"/>`).join("")+`<path d="M70 50v120" stroke="#fff" stroke-width="5" opacity=".3" stroke-linecap="round"/>`}
+};
+const artCache={};
+function art(id){if(!artCache[id])artCache[id]=ART[id]?ART[id]():"";return artCache[id]}
+function pic(i){return i.img?`<img src="${esc(i.img)}" alt="" loading="lazy">`:`<svg viewBox="0 0 200 200" aria-hidden="true">${art(i.id)}</svg>`}
+
+/* logo mark */
+$("#logomark").innerHTML=`<circle cx="24" cy="24" r="23" fill="#D92D20"/><path d="M9 25h30a15 13 0 0 1-30 0z" fill="#FFF4E0"/><rect x="16" y="35" width="16" height="3" rx="1.5" fill="#FFF4E0"/><path d="M27 6l9 17M33 5l5 18" stroke="#FFC233" stroke-width="2.6" stroke-linecap="round"/><path d="M14 22q4-6 8 0q4-6 8 0" stroke="#FFF4E0" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+
+/* hero art: set CONFIG.heroImg to a photo file to use a photo instead */
+{const g=(id,x,y,s,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot} ${100*s} ${100*s}) scale(${s})">${art(id)}</g>`;
+ const planks=Array.from({length:9},(_,i)=>`<rect y="${i*104}" width="1600" height="102" fill="${i%2?"#2f170e":"#351a10"}"/><path d="M0 ${i*104+40}c300 -14 700 14 1000 0s500 10 600 0" stroke="#000" stroke-opacity=".18" stroke-width="2" fill="none"/>`).join("");
+ $("#hbg").innerHTML=CONFIG.heroImg?`<img src="${esc(CONFIG.heroImg)}" alt="">`:`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice"><defs><radialGradient id="hl" cx=".72" cy=".35" r=".6"><stop offset="0" stop-color="#FFB36B" stop-opacity=".38"/><stop offset="1" stop-color="#FFB36B" stop-opacity="0"/></radialGradient></defs>${planks}
+ ${g("springroll",60,560,1.4,20)}${g("soup",260,-60,1.3)}${g("kfc",660,-40,1.5,15)}${g("kimbap",640,560,1.6,-8)}${g("mapo",1040,600,1.45)}${g("ramyeon",1330,-50,1.6)}${g("dumpling",1340,470,1.7,25)}${g("bibimbap",900,140,2.7)}
+ <g transform="rotate(-28 1250 450)"><rect x="1200" y="160" width="16" height="460" rx="8" fill="#1a0c07"/><rect x="1230" y="160" width="16" height="460" rx="8" fill="#1a0c07"/><rect x="1200" y="160" width="16" height="110" rx="8" fill="#D92D20"/><rect x="1230" y="160" width="16" height="110" rx="8" fill="#D92D20"/></g>
+ <rect width="1600" height="900" fill="url(#hl)"/></svg>`}
+
+/* pattern band */
+$("#pat").innerHTML=`<svg aria-hidden="true"><defs><pattern id="pp" width="84" height="55" patternUnits="userSpaceOnUse"><g transform="translate(18 4) scale(1)"><path d="M3 23h42a21 17 0 0 1-42 0z" fill="#FFF4E0"/><path d="M30 2l10 18M37 1l6 19" stroke="#FFC233" stroke-width="3" stroke-linecap="round"/></g></pattern><pattern id="pp2" width="84" height="110" patternUnits="userSpaceOnUse"><rect width="84" height="55" fill="url(#pp)"/><g transform="translate(42 55)"><rect width="84" height="55" fill="url(#pp)"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#pp2)"/></svg>`;
+
+/* ====== state ====== */
+let cart=[];try{cart=JSON.parse(localStorage.getItem("ws-cart")||"[]")}catch(e){}
+cart=cart.filter(l=>MENU.some(m=>m.id===l.id));
+let table=null;try{table=sessionStorage.getItem("ws-table")}catch(e){}
+let cat="all",query="",form={type:"dine",name:"",phone:"",addr:"",pay:"cash",table:""};
+const save=()=>{try{localStorage.setItem("ws-cart",JSON.stringify(cart))}catch(e){}};
+const byId=id=>MENU.find(m=>m.id===id);
+const qtyOf=id=>cart.filter(l=>l.id===id).reduce((a,l)=>a+l.q,0);
+const count=()=>cart.reduce((a,l)=>a+l.q,0);
+const sub=()=>cart.reduce((a,l)=>a+l.q*unit(l),0);
+
+/* ====== render ====== */
+const chili=`<svg viewBox="0 0 16 16"><path d="M3 13c6 1 10-3 10-8l-2-1c-1 4-4 7-8 7z" fill="currentColor"/><path d="M12 4l1-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
+const leaf=`<svg viewBox="0 0 16 16"><path d="M3 13C3 6 7 3 14 2c0 7-4 11-11 11z" fill="#3f9a3c"/></svg>`;
+function tags(i){let s="";if(i.s)s+=`<span class="tag hot">${chili.repeat(i.s)}</span>`;if(i.v)s+=`<span class="tag">${leaf}${t("veg")}</span>`;if(i.pop)s+=`<span class="tag">${t("popular")}</span>`;return s}
+function ctl(i){const q=qtyOf(i.id);return q?`<div class="step"><button data-dec="${i.id}" aria-label="−">−</button><span>${num(q)}</span><button data-inc="${i.id}" aria-label="+">+</button></div>`:`<button class="add" data-inc="${i.id}">+ ${t("add")}</button>`}
+function card(i){return `<article class="item"><button class="pic" data-open="${i.id}" aria-label="${esc(nm(i))}">${pic(i)}</button><div class="tx"><div class="tags">${tags(i)}</div><h4>${esc(nm(i))}</h4><p class="d">${esc(lang==="bn"?i.db:i.de)}</p><div class="foot"><span class="price">${tk(i.p)}</span><span id="c-${i.id}">${ctl(i)}</span></div></div></article>`}
+function renderCats(){$("#cats").innerHTML=[{id:"all",en:T.en.all,bn:T.bn.all,art:"friedrice"},...CATS].map(c=>`<button class="pill" data-cat="${c.id}" aria-pressed="${cat===c.id}"><i><svg viewBox="0 0 200 200">${art(c.art)}</svg></i>${esc(nm(c))}</button>`).join("")}
+function renderList(){const q=query.trim().toLowerCase();const match=i=>!q||[i.en,i.bn,i.de,i.db].some(x=>x.toLowerCase().includes(q));
+ const cs=CATS.filter(c=>cat==="all"||c.id===cat);let html="";
+ cs.forEach(c=>{const items=MENU.filter(i=>i.cat===c.id&&match(i));if(items.length)html+=`<div class="sec"><h3>${esc(nm(c))} <small>${num(items.length)}</small></h3><div class="grid">${items.map(card).join("")}</div></div>`});
+ $("#list").innerHTML=html||`<p class="empty sec">${t("noRes")}</p>`}
+function renderSig(){$("#track").innerHTML=MENU.filter(i=>i.pop).map(i=>`<div class="scard"><button class="art" data-open="${i.id}" aria-label="${esc(nm(i))}" style="width:100%;padding:0">${pic(i)}</button><h3>${esc(nm(i))}</h3><p>${tk(i.p)}</p><button class="btn" data-inc="${i.id}">+ ${t("add")}</button></div>`).join("")}
+function renderKit(){$("#krows").innerHTML=KIT.map(k=>`<button class="krow" data-cat="${k[0]}"><span class="kimg">${pic(byId(k[1]))}</span><span class="kln"></span><span class="kt"><h3>${esc(lang==="bn"?k[3]:k[2])}</h3><p>${esc(lang==="bn"?k[5]:k[4])}</p><span>${t("seeDishes")} →</span></span></button>`).join("")}
+const addOf=(i,id)=>(ADD[i.cat]||[]).find(a=>a[0]===id);
+const unit=l=>{const i=byId(l.id);return i.p+(l.ad||[]).reduce((a,x)=>a+((addOf(i,x)||[])[3]||0),0)};
+let dcur=null;
+function openDish(id){const i=byId(id);dcur={id,q:1,sp:"regular",n:"",ad:[]};lastFocus=document.activeElement;renderDish();$("#dlg").classList.add("on");$("#scrim").classList.add("on");$("#cbar").classList.remove("on");setTimeout(()=>{const x=$("#dclose");if(x)x.focus()},60)}
+function closeDish(){dcur=null;$("#dlg").classList.remove("on");$("#scrim").classList.remove("on");updateCounts();if(lastFocus)lastFocus.focus()}
+function renderDish(){if(!dcur)return;const i=byId(dcur.id),d=DET[i.id],L=lang==="bn"?1:0;const ad=ADD[i.cat]||[];
+ const pts=[[26,15,38,37],[74,15,62,37],[26,85,38,63],[74,85,62,63]];
+ const pairs=MENU.filter(m=>m.cat!==i.cat&&m.pop).slice(0,2).concat(MENU.filter(m=>m.cat==="sweet"&&m.id!==i.id).slice(0,1));
+ const each=unit({id:i.id,ad:dcur.ad});
+ $("#dbox").innerHTML=`<div class="stage"><div class="sq"><svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none">${pts.map(p=>`<path d="M${p[0]} ${p[1]}L${p[2]} ${p[3]}" stroke="#1E1411" stroke-width="1.5" vector-effect="non-scaling-stroke"/><circle cx="${p[2]}" cy="${p[3]}" r="1.3" fill="#D92D20" stroke="#fff" stroke-width=".5"/>`).join("")}</svg>
+ <div class="pimg">${pic(i)}</div>${["tl","tr","bl","br"].map((c,k)=>`<div class="co ${c}"><i></i>${esc(d[k][L])}</div>`).join("")}</div></div>
+ <div class="dinfo"><button class="x dx" id="dclose" aria-label="Close">&#10005;</button><div class="dscroll">
+ <div class="tags">${tags(i)}</div><h2 id="dName">${esc(nm(i))}</h2><div class="dprice">${tk(i.p)}</div>
+ <p style="font-size:17px;margin:10px 0 0">${esc(L?i.db:i.de)}</p>
+ <div class="facts"><div><small>${t("serves")}</small><b>${num(d[4])}</b></div><div><small>${t("ready")}</small><b>${num(d[5])} ${t("min")}</b></div><div><small>${t("heat")}</small><b>${i.s?`<span style="color:var(--red2)">${chili.repeat(i.s).replace(/<svg /g,'<svg width="16" height="16" ')}</span>`:t("none")}</b></div></div>
+ <p class="alg">${d[6]?`${t("allergens")}: `+d[6].split(" ").map(a=>ALG[a][L]).join(", "):""}</p>
+ ${i.s?`<div class="fld"><label>${t("spice")}</label><div class="seg">${["mild","regular","xhot"].map(s=>`<button data-dsp="${s}" aria-pressed="${dcur.sp===s}">${spLabel(s)}</button>`).join("")}</div></div>`:""}
+ ${ad.length?`<div class="fld"><label>${t("addons")}</label>${ad.map(a=>`<label class="addon"><input type="checkbox" data-dad="${a[0]}" ${dcur.ad.includes(a[0])?"checked":""}><span>${esc(L?a[2]:a[1])}</span><b>+${tk(a[3])}</b></label>`).join("")}</div>`:""}
+ <div class="fld"><label for="dnote">${t("note")}</label><textarea id="dnote" placeholder="${esc(t("notePh"))}">${esc(dcur.n)}</textarea></div>
+ <div class="fld"><label>${t("pairs")}</label><div class="pair">${pairs.map(m=>`<button data-open="${m.id}"><span class="pi">${pic(m)}</span>${esc(nm(m))}<br><span style="color:var(--red2)">${tk(m.p)}</span></button>`).join("")}</div></div>
+ <p class="note">${t("sampleNote")}</p></div>
+ <div class="dfoot"><div class="step"><button data-dq="-1" aria-label="−">−</button><span>${num(dcur.q)}</span><button data-dq="1" aria-label="+">+</button></div><button class="btn red" id="dadd">${t("addFor")} · ${tk(each*dcur.q)}</button></div></div>`}
+function renderMarq(){$("#marq").textContent=(MARQ[lang].join("  ·  ")+"  ·  ").repeat(4)}
+function renderBadge(){const txt=lang==="bn"?"অর্ডার করুন · স্ক্যান করুন · খাওয়া শুরু · ":"Order now · scan · eat · order now · scan · eat · ";$("#badge").innerHTML=`<svg viewBox="0 0 120 120"><defs><path id="bc" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><circle cx="60" cy="60" r="58" fill="#FFC233" stroke="#1E1411" stroke-width="2"/><g class="ring"><text font-size="12" font-weight="700" fill="#1E1411" font-family="Outfit,Hind Siliguri,sans-serif"><textPath href="#bc">${esc(txt)}</textPath></text></g><circle cx="60" cy="60" r="28" fill="#D92D20"/><path d="M45 52h3l3 13h15l3-10H50" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54" cy="70" r="2" fill="#fff"/><circle cx="64" cy="70" r="2" fill="#fff"/></svg>`}
+function updateCounts(){const n=count();$("#ccount").textContent=num(n);const tc=$("#tcount");tc.textContent=num(n);tc.hidden=!n;$("#cbarTxt").textContent=t("items")(n)+" · "+tk(sub());$("#cbar").classList.toggle("on",n>0&&!sheetOpen&&!dcur);document.body.classList.toggle("hascart",n>0);
+ MENU.forEach(i=>{const el=document.getElementById("c-"+i.id);if(el)el.innerHTML=ctl(i)})}
+function applyLang(){document.documentElement.lang=lang;$("#l-en").setAttribute("aria-pressed",lang==="en");$("#l-bn").setAttribute("aria-pressed",lang==="bn");
+ document.querySelectorAll("[data-t]").forEach(el=>{const v=T[lang][el.dataset.t];if(typeof v==="string")el.textContent=v});
+ $("#q").placeholder=t("search");$("#tlabel").textContent=t("table")+" "+num(+table||0);
+ renderCats();renderList();renderKit();renderSig();renderMarq();if(dcur)renderDish();renderBadge();updateCounts();if(sheetOpen)renderSheet();if(document.body.classList.contains("qr"))makeQR()}
+
+/* ====== cart ops ====== */
+function add(id,q=1,spice,note,ad){spice=spice||"regular";note=note||"";ad=(ad||[]).slice().sort();const l=cart.find(x=>x.id===id&&x.sp===spice&&x.n===note&&(x.ad||[]).join()===ad.join());if(l)l.q+=q;else cart.push({id,q,sp:spice,n:note,ad});save();updateCounts();toast(t("added"))}
+function dec(id){for(let k=cart.length-1;k>=0;k--){if(cart[k].id===id){cart[k].q--;if(!cart[k].q)cart.splice(k,1);break}}save();updateCounts()}
+let tt;function toast(m){const el=$("#toast");el.textContent=m;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),1300)}
+
+/* ====== sheet ====== */
+let sheetOpen=false,view="cart",cur=null,err="",lastOrder=null,lastFocus=null;
+function openSheet(v,id){view=v;cur=id?{id,q:1,sp:"regular",n:""}:null;err="";sheetOpen=true;lastFocus=document.activeElement;renderSheet();$("#sheet").classList.add("on");$("#scrim").classList.add("on");updateCounts();setTimeout(()=>$("#shClose").focus(),50)}
+function closeSheet(){sheetOpen=false;$("#sheet").classList.remove("on");$("#scrim").classList.remove("on");updateCounts();if(lastFocus)lastFocus.focus()}
+const spLabel=s=>t({mild:"mild",regular:"regular",xhot:"xhot"}[s]);
+function totals(){const s=sub(),v=Math.round(s*CONFIG.vatRate),d=form.type==="deliv"?CONFIG.deliveryFee:0;return{s,v,d,tot:s+v+d}}
+function sumHtml(){const x=totals();return `<div class="sum"><span>${t("subtotal")}</span><span>${tk(x.s)}</span></div>`+(x.v?`<div class="sum"><span>${t("vat")}</span><span>${tk(x.v)}</span></div>`:"")+(x.d?`<div class="sum"><span>${t("delivery")}</span><span>${tk(x.d)}</span></div>`:"")+`<div class="sum tot"><span>${t("total")}</span><span>${tk(x.tot)}</span></div>`}
+function renderSheet(){const B=$("#shBody"),F=$("#shFoot"),H=$("#shTitle");
+ if(view==="item"){const i=byId(cur.id);H.textContent=nm(i);
+  B.innerHTML=`<div class="dart">${pic(i)}</div><div class="tags">${tags(i)}</div><p style="font-size:17px">${esc(lang==="bn"?i.db:i.de)}</p>`+
+  (i.s?`<div class="fld"><label>${t("spice")}</label><div class="seg">${["mild","regular","xhot"].map(s=>`<button data-sp="${s}" aria-pressed="${cur.sp===s}">${spLabel(s)}</button>`).join("")}</div></div>`:"")+
+  `<div class="fld"><label for="inote">${t("note")}</label><textarea id="inote" placeholder="${esc(t("notePh"))}">${esc(cur.n)}</textarea></div>`+
+  `<div class="fld"><label>${t("qty")}</label><div><div class="step"><button data-iq="-1" aria-label="−">−</button><span>${num(cur.q)}</span><button data-iq="1" aria-label="+">+</button></div></div></div>`;
+  F.innerHTML=`<button class="btn red big" id="iadd">${t("addFor")} · ${tk(i.p*cur.q)}</button>`;return}
+ if(view==="cart"){H.textContent=t("cartTitle");
+  if(!cart.length){B.innerHTML=`<p class="empty">${t("empty")}</p>`;F.innerHTML=`<button class="btn ink big" data-go="menu">${t("browse")}</button>`;return}
+  B.innerHTML=(table?`<p class="tag" style="font-size:15px;padding:6px 14px;background:var(--yolk);color:#1E1411">${t("table")} ${num(+table)}</p>`:"")+cart.map((l,k)=>{const i=byId(l.id);const extra=[i.s?spLabel(l.sp):"",...(l.ad||[]).map(x=>{const a=addOf(i,x);return a?(lang==="bn"?a[2]:a[1]):""}),l.n].filter(Boolean).map(esc).join(" · ");
+   return `<div class="line"><div class="thumb">${pic(i)}</div><div><h5>${esc(nm(i))}</h5><small>${extra}</small><small><b>${tk(unit(l)*l.q)}</b></small></div><div class="step"><button data-ld="${k}" aria-label="−">−</button><span>${num(l.q)}</span><button data-li="${k}" aria-label="+">+</button></div></div>`}).join("");
+  F.innerHTML=sumHtml()+`<button class="btn red big" id="tocheck">${t("checkout")}</button>`;return}
+ if(view==="check"){H.textContent=t("details");const ty=form.type;
+  B.innerHTML=`<div class="fld"><label>${t("otype")}</label><div class="seg">${[["dine","dine"],["take","take"],["deliv","deliv"]].map(([k,l])=>`<button data-ot="${k}" aria-pressed="${ty===k}">${t(l)}</button>`).join("")}</div></div>`+
+  (ty==="dine"?`<div class="fld"><label for="ftable">${t("tableNo")}</label><input id="ftable" inputmode="numeric" value="${esc(table||form.table)}" ${table?"readonly":""}></div>`:"")+
+  `<div class="fld"><label for="fname">${t("name")}</label><input id="fname" autocomplete="name" value="${esc(form.name)}"></div>`+
+  (ty!=="dine"?`<div class="fld"><label for="fphone">${t("phone")}</label><input id="fphone" type="tel" autocomplete="tel" inputmode="tel" value="${esc(form.phone)}" placeholder="01XXXXXXXXX"></div>`:"")+
+  (ty==="deliv"?`<div class="fld"><label for="faddr">${t("address")}</label><textarea id="faddr" autocomplete="street-address">${esc(form.addr)}</textarea></div>`:"")+
+  `<div class="fld"><label>${t("pay")}</label><div class="seg">${["cash","bkash","card"].map(p=>`<button data-pay="${p}" aria-pressed="${form.pay===p}">${t(p)}</button>`).join("")}</div></div>`;
+  F.innerHTML=`<p class="err" role="alert">${esc(err)}</p>`+sumHtml()+`<button class="btn red big" id="place">${t("place")}</button><button class="btn big" id="toCart">${t("back")}</button>`;return}
+ if(view==="qrs"){H.textContent=t("qrSheet");B.innerHTML=`<p style="text-align:center;color:var(--mute)">${t("qrSheetD")}</p><div class="bigqr">${typeof qrcode==="function"?qrSvg(qrObj(menuLink())):""}</div><p style="text-align:center;font-size:14px;overflow-wrap:anywhere">${esc(menuLink())}</p>`;
+  F.innerHTML=`<button class="btn red big" id="mqrShare2">${t("share")}</button><button class="btn big" data-dl="0">${t("dlQr")}</button>`;return}
+ if(view==="done"){const o=lastOrder;H.textContent=t("orderNo")+" "+o.code;
+  B.innerHTML=`<div class="done"><div class="tick"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1E1411" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div><h3>${t("doneTitle")}</h3><div class="code">${esc(o.code)}</div><p>${t("doneText")}</p></div>`+
+   o.lines.map(l=>`<div class="sum"><span>${num(l.q)} × ${esc(l.name)}</span><span>${tk(l.amt)}</span></div>`).join("")+`<hr style="border:0;border-top:1px solid var(--line)">`+`<div class="sum tot"><span>${t("total")}</span><span>${tk(o.tot)}</span></div>`;
+  F.innerHTML=`<a class="btn wa big" href="${esc(o.wa)}" target="_blank" rel="noopener">${t("send")}</a><button class="btn big" id="more">${t("more")}</button>`}
+}
+function readForm(){const g=id=>{const e=document.getElementById(id);return e?e.value.trim():null};const tb=g("ftable"),n=g("fname"),p=g("fphone"),a=g("faddr");if(tb!==null)form.table=tb;if(n!==null)form.name=n;if(p!==null)form.phone=p;if(a!==null)form.addr=a}
+function place(){readForm();const ty=form.type,tb=table||form.table;
+ err=ty==="dine"&&!tb?t("needTable"):!form.name?t("needName"):ty!=="dine"&&!form.phone?t("needPhone"):ty==="deliv"&&!form.addr?t("needAddr"):"";
+ if(err){renderSheet();return}
+ const code="WS-"+String(Math.floor(1000+Math.random()*9000));const x=totals();
+ const lines=cart.map(l=>{const i=byId(l.id);return{q:l.q,name:nm(i),en:i.en+(l.ad||[]).map(x=>{const a=addOf(i,x);return a?" + "+a[1]:""}).join(""),amt:unit(l)*l.q,sp:i.s?T.en[l.sp]:"",n:l.n}});
+ const typeEn={dine:"Dine-in",take:"Takeaway",deliv:"Delivery"}[ty];
+ const msg=[`New order ${code} · ${CONFIG.name}`,`${typeEn}${ty==="dine"?" · Table "+tb:""}`,`Name: ${form.name}`,form.phone&&ty!=="dine"?`Phone: ${form.phone}`:null,ty==="deliv"?`Address: ${form.addr}`:null,"",
+  ...lines.map(l=>`${l.q} x ${l.en}${l.sp?" ("+l.sp+")":""}${l.n?" – "+l.n:""}  ৳${l.amt}`),"",`Subtotal ৳${x.s}`,x.v?`VAT ৳${x.v}`:null,x.d?`Delivery ৳${x.d}`:null,`Total ৳${x.tot}`,`Payment: ${T.en[form.pay]}`].filter(v=>v!==null).join("\n");
+ lastOrder={code,lines,tot:x.tot,wa:`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`};
+ cart=[];save();view="done";err="";renderSheet();updateCounts();$("#cbar").classList.remove("on")}
+
+/* ====== events ====== */
+document.addEventListener("click",e=>{const b=e.target.closest("button,a");if(!b)return;const d=b.dataset;
+ if(d.go){e.preventDefault();if(sheetOpen)closeSheet();if(document.body.classList.contains("qr"))leaveQR();const el=d.go==="top"?document.body:document.getElementById(d.go);(d.go==="top"?window:null)?scrollTo({top:0,behavior:"smooth"}):el&&el.scrollIntoView({behavior:"smooth"});return}
+ if(d.inc){add(d.inc);if(sheetOpen&&view==="cart")renderSheet();return}
+ if(d.dec){dec(d.dec);return}
+ if(d.open){if(sheetOpen)closeSheet();openDish(d.open);return}
+ if(d.dsp){dcur.n=$("#dnote").value;dcur.sp=d.dsp;renderDish();return}
+ if(d.dq){dcur.n=$("#dnote").value;dcur.q=Math.max(1,dcur.q+ +d.dq);renderDish();return}
+ if(d.cat){if(dcur)closeDish();cat=d.cat;renderCats();renderList();$("#menu").scrollIntoView({behavior:"smooth"});return}
+ if(d.sp){cur.n=$("#inote").value;cur.sp=d.sp;renderSheet();return}
+ if(d.iq){cur.n=$("#inote").value;cur.q=Math.max(1,cur.q+ +d.iq);renderSheet();return}
+ if(d.li){cart[+d.li].q++;save();updateCounts();renderSheet();return}
+ if(d.ld){const k=+d.ld;cart[k].q--;if(!cart[k].q)cart.splice(k,1);save();updateCounts();renderSheet();return}
+ if(d.ot){readForm();form.type=d.ot;err="";renderSheet();return}
+ if(d.pay){readForm();form.pay=d.pay;renderSheet();return}
+ if(d.dl){dlCard(+d.dl);return}
+ if(d.test){location.hash="table-"+d.test;return}
+ switch(b.id){
+  case "dadd":add(dcur.id,dcur.q,dcur.sp,$("#dnote").value.trim(),dcur.ad);closeDish();break;
+  case "dclose":closeDish();break;
+  case "iadd":add(cur.id,cur.q,cur.sp,$("#inote").value.trim());closeSheet();break;
+  case "tocheck":view="check";err="";renderSheet();break;
+  case "toCart":readForm();view="cart";renderSheet();break;
+  case "place":place();break;
+  case "more":closeSheet();$("#menu").scrollIntoView({behavior:"smooth"});break;
+  case "shClose":closeSheet();break;
+  case "cartbtn":case "cbar":case "badge":openSheet("cart");break;
+  case "l-en":lang="en";try{localStorage.setItem("ws-lang",lang)}catch(e){}applyLang();break;
+  case "l-bn":lang="bn";try{localStorage.setItem("ws-lang",lang)}catch(e){}applyLang();break;
+  case "prev":case "next":{const tr=$("#track");tr.scrollBy({left:(b.id==="next"?1:-1)*tr.clientWidth*.8,behavior:"smooth"});break}
+  case "toqr":location.hash="qr";break;
+  case "tabScan":openSheet("qrs");break;
+  case "tabCart":openSheet("cart");break;
+  case "mqrShare":case "mqrShare2":shareMenu();break;
+  case "mqrCopy":copyMenu();break;
+  case "instBtn":if(deferredInstall){deferredInstall.prompt();deferredInstall=null;document.body.classList.remove("caninstall")}break;
+  case "qback":leaveQR();break;
+ }});
+$("#scrim").addEventListener("click",()=>{if(dcur)closeDish();else closeSheet()});
+$("#dlg").addEventListener("click",e=>{if(e.target.id==="dlg")closeDish()});
+$("#dlg").addEventListener("change",e=>{const x=e.target.dataset.dad;if(!x||!dcur)return;dcur.n=$("#dnote").value;dcur.ad=e.target.checked?[...dcur.ad,x]:dcur.ad.filter(a=>a!==x);const sc=$("#dbox .dscroll").scrollTop;renderDish();$("#dbox .dscroll").scrollTop=sc});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(dcur)closeDish();else if(sheetOpen)closeSheet()}});
+$("#track").addEventListener("keydown",e=>{if(e.key==="ArrowRight")$("#next").click();if(e.key==="ArrowLeft")$("#prev").click()});
+$("#q").addEventListener("input",e=>{query=e.target.value;renderList()});
+
+/* ====== table mode + QR ====== */
+function route(){const h=location.hash.slice(1);let m=h.match(/^table-(\d{1,3})$/);
+ const qs=new URLSearchParams(location.search).get("table");if(!m&&qs&&/^\d{1,3}$/.test(qs))m=[0,qs];
+ if(m){table=String(+m[1]);try{sessionStorage.setItem("ws-table",table)}catch(e){}form.type="dine"}
+ document.body.classList.toggle("tbl",!!table);document.body.classList.toggle("qr",h==="qr");
+ $("#tlabel").textContent=t("table")+" "+num(+table||0);
+ if(h==="qr"){makeQR();scrollTo(0,0)}else if(m){scrollTo(0,0)}else if(h==="menu"){setTimeout(()=>$("#menu").scrollIntoView(),80)}}
+function leaveQR(){document.body.classList.remove("qr");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){location.hash=""}}
+addEventListener("hashchange",route);
+function siteBase(){const h=/^https?:$/.test(location.protocol)&&!/claude|localhost|^$/.test(location.hostname)?location.origin+"/":CONFIG.siteUrl;return h}
+function qrLink(n){let u=($("#qurl")&&$("#qurl").value.trim())||siteBase();u=u.split("#")[0];return u+(n?"#table-"+n:"#menu")}
+const menuLink=()=>siteBase().split("#")[0]+"#menu";
+function qrObj(text){const q=qrcode(0,"M");q.addData(text);q.make();return q}
+function qrSvg(q){const n=q.getModuleCount();let d="";for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(q.isDark(y,x))d+=`M${x} ${y}h1v1h-1z`;return `<svg viewBox="-2 -2 ${n+4} ${n+4}" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${n+4}" height="${n+4}" fill="#fff"/><path d="${d}" fill="#1E1411"/></svg>`}
+let qrRange=[];
+function makeQR(){const g=$("#qgrid");if(typeof qrcode!=="function"){g.innerHTML=`<p class="empty">QR library did not load. Check your connection and reload.</p>`;return}
+ let a=Math.max(1,Math.min(200,+$("#qfrom").value||1)),b=Math.max(a,Math.min(200,+$("#qto").value||a));if(b-a>59)b=a+59;qrRange=[];for(let n=a;n<=b;n++)qrRange.push(n);
+ g.innerHTML=[0,...qrRange].map(n=>n===0?`<div class="qc"><div class="top">${esc(CONFIG.name)}</div><div class="tn">${T.en.menuCard}</div><div class="q">${qrSvg(qrObj(qrLink(0)))}</div><p>Scan to see the menu and order</p><p>${T.bn.scan}</p><small>${esc(qrLink(0))}</small><div class="act"><button class="btn red" data-dl="0">${t("dl")} PNG</button></div></div>`:(()=>{const link=qrLink(n);return `<div class="qc"><div class="top">${esc(CONFIG.name)}</div><div class="tn">${T.en.table} ${n}</div><div class="q">${qrSvg(qrObj(link))}</div><p>Scan to see the menu and order</p><p>${T.bn.scan}</p><small>${esc(link)}</small><div class="act"><button class="btn red" data-dl="${n}">${t("dl")} PNG</button><button class="btn" data-test="${n}">${t("test")}</button></div></div>`})()).join("")}
+$("#qform").addEventListener("submit",e=>{e.preventDefault();makeQR()});
+let dlNs;const dlP=(window.claude&&window.claude.use)?window.claude.use("downloads").then(x=>dlNs=x).catch(()=>null):Promise.resolve(null);
+async function dlCard(n){const q=qrObj(n?qrLink(n):(document.body.classList.contains("qr")?qrLink(0):menuLink())),m=q.getModuleCount();const W=900,H=1200,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+ x.fillStyle="#FFF4E0";x.fillRect(0,0,W,H);x.fillStyle="#D92D20";x.fillRect(0,0,W,200);
+ x.fillStyle="#FFF4E0";x.textAlign="center";x.font='64px "Dela Gothic One", Impact, sans-serif';x.fillText(CONFIG.name,W/2,128);
+ x.fillStyle="#1E1411";x.font='96px "Dela Gothic One", Impact, sans-serif';x.fillText(n?"Table "+n:"Menu",W/2,330);
+ const S=600,cell=S/(m+4),ox=(W-S)/2,oy=390;x.fillStyle="#fff";x.fillRect(ox,oy,S,S);x.fillStyle="#1E1411";for(let r=0;r<m;r++)for(let k=0;k<m;k++)if(q.isDark(r,k))x.fillRect(Math.floor(ox+(k+2)*cell),Math.floor(oy+(r+2)*cell),Math.ceil(cell),Math.ceil(cell));
+ x.font='600 40px Outfit, sans-serif';x.fillText("Scan to see the menu and order",W/2,1070);x.font='600 40px "Hind Siliguri", sans-serif';x.fillText(T.bn.scan,W/2,1130);
+ const blob=await new Promise(r=>c.toBlob(r,"image/png"));const fn=n?`table-${n}-qr.png`:"menu-qr.png";await dlP;
+ if(dlNs){try{await dlNs.save({filename:fn,data:blob});return}catch(e){}}
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+
+/* ====== app features ====== */
+async function copyMenu(){try{await navigator.clipboard.writeText(menuLink());toast(t("copied"))}catch(e){toast(menuLink())}}
+async function shareMenu(){if(navigator.share){try{await navigator.share({title:CONFIG.name,text:t("mqrT"),url:menuLink()});return}catch(e){if(e&&e.name==="AbortError")return}}copyMenu()}
+function renderMenuQR(){const b=$("#mqrBox");if(b&&typeof qrcode==="function")b.innerHTML=qrSvg(qrObj(menuLink()))}
+let deferredInstall=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;document.body.classList.add("caninstall")});
+if("serviceWorker" in navigator&&/^https:$/.test(location.protocol)&&!/claude/.test(location.hostname)){addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})})}
+{const secs=["top","menu","visit"].map(id=>document.getElementById(id));let curTab="top";
+ const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)curTab=e.target.id});document.querySelectorAll(".tabs [data-tab]").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===curTab))},{rootMargin:"-45% 0px -50% 0px"});
+ secs.forEach(s=>s&&io.observe(s))}
+
+/* ====== boot ====== */
+$("#yr").textContent=new Date().getFullYear();$("#phoneTxt").textContent=CONFIG.phoneShown;
+$("#waLink").href=`https://wa.me/${CONFIG.whatsapp}`;
+route();applyLang();renderMenuQR();
+}
+</script>
+</body>
+</html>
