@@ -12,7 +12,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Wok & Seoul restaurant</title>
-<meta name="claude:search" content="A bilingual English and Bangla website for a Korean and Chinese restaurant, with a digital menu, add-to-cart ordering and per-table QR menus. Guests browse dishes by category, add them to a cart and send the order with their table number. App-like on phones with a bottom tab bar, installable and offline-ready, with a shareable menu QR code. Bold red and cream design with a sliding hero of three food combo packages with their own backgrounds, two of them illustrated with people sharing food and a chef at the wok, a kitchens showcase, detailed dish pages with ingredient callouts and add-ons, plus a printable table QR code generator for the owner.">
+<meta name="claude:search" content="A bilingual English and Bangla website for a Korean and Chinese restaurant, with a digital menu, add-to-cart ordering and per-table QR menus. Guests browse dishes by category, add them to a cart and send the order with their table number. App-like on phones with a bottom tab bar, installable and offline-ready, with a shareable menu QR code. Bold red and cream design with a sliding hero of three food combo package photos, each with its own background color, a kitchens showcase, detailed dish pages with ingredient callouts and add-ons, plus a printable table QR code generator for the owner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Outfit:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -69,17 +69,14 @@ body.tbl .hero,body.tbl .strip,body.tbl .kit,body.tbl .sig,body.tbl .about{displ
 .htrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .htrack::-webkit-scrollbar{display:none}
 .hs{position:relative;isolation:isolate;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(26px,4vw,46px) max(5vw,16px) 64px;min-height:clamp(560px,46vw,660px);overflow:hidden}
-.hs>*:not(.hbg){position:relative;z-index:1}
-.bg-min{background-color:light-dark(#FFFDF8,#1b120e);background-image:linear-gradient(light-dark(#F1D3C9,#33221b) 2px,transparent 2px),linear-gradient(90deg,light-dark(#F1D3C9,#33221b) 2px,transparent 2px);background-size:clamp(90px,11vw,150px) clamp(90px,11vw,150px);background-position:center top}
+.hs>*{position:relative;z-index:1}
+.bg-min{--clr:640px 170px at 50% 250px;background-color:light-dark(#FFFDF8,#1b120e);background-image:radial-gradient(var(--clr),light-dark(#FFFDF8,#1b120e) 72%,transparent 100%),linear-gradient(light-dark(#F1D3C9,#33221b) 2px,transparent 2px),linear-gradient(90deg,light-dark(#F1D3C9,#33221b) 2px,transparent 2px);background-size:100% 100%,clamp(90px,11vw,150px) clamp(90px,11vw,150px),clamp(90px,11vw,150px) clamp(90px,11vw,150px);background-repeat:no-repeat,repeat,repeat;background-position:center,center top,center top}
 .bg-share{background:radial-gradient(ellipse 60% 55% at 50% 62%,#F04A3C,transparent 70%),#D92D20;color:#FFF4E0}
 .bg-chef{background:radial-gradient(ellipse 55% 50% at 50% 60%,#4a2a1a,transparent 70%),#1E1411;color:#FFF4E0}
-.hbg{position:absolute;inset:0;z-index:0;pointer-events:none}
-.hbg svg{position:absolute;bottom:0;height:62%;width:auto;max-width:42%}
-.hbg .hl{left:0}.hbg .hr{right:0}
 .kick{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-weight:700;border-radius:99px;padding:5px 14px;font-size:14px;margin:0 0 14px}
 .bg-share .kick{background:#1E1411;color:#FFC233}
 .bg-chef .kick{background:#FFC233;color:#1E1411}
-.ht{font-size:clamp(26px,3.2vw,42px);max-width:20ch;color:var(--red2);margin:0}
+.ht{font-size:clamp(31px,3.9vw,54px);line-height:1.08;max-width:20ch;color:var(--red2);margin:0}
 .bg-share .ht{color:#FFF4E0}.bg-chef .ht{color:#FFF4E0}
 .ht em{font-style:normal;color:var(--red)}
 .bg-share .ht em{color:#FFC233}.bg-chef .ht em{color:#FFC233}
@@ -92,11 +89,8 @@ html[lang=bn] .ht{max-width:24ch}
 .bg-chef .hpic img{filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
 .hs.on .hpic{animation:pop .7s cubic-bezier(.2,.9,.3,1.2)}
 .hs.on .ht,.hs.on .kick,.hs.on .hsub{animation:rise .5s ease both}
-.hs.on .hbg svg{animation:peek .8s cubic-bezier(.2,.9,.3,1.1) both}
-.hs.on .hbg .hr{animation-delay:.12s}
 @keyframes pop{from{transform:scale(.92) translateY(14px);opacity:.4}to{transform:none;opacity:1}}
 @keyframes rise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
-@keyframes peek{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 .hcta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .hcta .btn{min-height:50px;padding:0 24px}
 .bg-share .hcta .btn.red{background:#FFC233;border-color:#1E1411;color:#1E1411}
@@ -107,12 +101,10 @@ html[lang=bn] .ht{max-width:24ch}
 .hdots button{width:auto;height:26px;border:0;padding:0 5px;background:none;display:grid;place-items:center}
 .hdots button::before{content:"";display:block;width:9px;height:9px;border-radius:99px;background:var(--ink);opacity:.3;transition:width .3s,opacity .3s}
 .hdots button[aria-current=true]::before{width:26px;opacity:1;background:var(--red)}
-.bg-share .hpic,.bg-chef .hpic{width:min(780px,100%)}
-@media(max-width:1100px){.hbg svg{height:52%}}
 @media(max-width:760px){.harr{display:none}.hs{padding-bottom:58px;min-height:0}.hpic,.bg-share .hpic,.bg-chef .hpic{width:112vw;max-width:none;margin:12px 0 14px}
  .hcta .btn:not(.red){display:none}
- .bg-share,.bg-chef{justify-content:flex-start;padding-bottom:150px}
- .hbg svg{height:auto;width:40%;max-width:190px}}
+ .bg-min{--clr:320px 240px at 50% 190px}
+}
 @keyframes mq{to{transform:translateX(-50%)}}
 .strip{background:var(--red);color:#FFF4E0;overflow:hidden;border-bottom:2px solid var(--ink);padding:14px 0}
 .strip div{white-space:nowrap;width:max-content;font-family:"Dela Gothic One","Hind Siliguri",sans-serif;font-size:clamp(24px,3.2vw,38px);line-height:1.15;animation:mq 45s linear infinite}
@@ -763,32 +755,6 @@ const PKG=[
 const pkgPrice=k=>PKG[k].items.reduce((a,id)=>a+byId(id).p,0);
 function pkgList(k,L){const c={};PKG[k].items.forEach(id=>c[id]=(c[id]||0)+1);return Object.keys(c).map(id=>(c[id]>1?num(c[id])+"× ":"")+byId(id)[L]).join(" · ")}
 const hiTitle=s=>esc(s).replace(/\*(.+?)\*/g,"<em>$1</em>");
-/* people for the human-centric slides, drawn in a 460x720 box (top 280 cropped), facing right */
-function person(o){const x=o.x||170,K="#1E1411",sk=o.skin,sh=o.shirt;let g="";
- const hx=o.hand[0],hy=o.hand[1];
- const body=`<path d="M${x-125} 720C${x-125} 610 ${x-85} 565 ${x} 565C${x+85} 565 ${x+125} 610 ${x+125} 720Z" fill="${sh}" stroke="${K}" stroke-width="5"/>`;
- const arm=`<path d="M${x+70} 615Q${(x+70+hx)/2+10} ${Math.max(hy,615)+40} ${hx} ${hy}" fill="none" stroke="${K}" stroke-width="50" stroke-linecap="round"/><path d="M${x+70} 615Q${(x+70+hx)/2+10} ${Math.max(hy,615)+40} ${hx} ${hy}" fill="none" stroke="${sh}" stroke-width="40" stroke-linecap="round"/>`;
- let held="";
- if(o.holds==="chop")held=`<g stroke-linecap="round"><path d="M${hx-14} ${hy-14}L${hx+150} ${hy+30}M${hx-14} ${hy+2}L${hx+150} ${hy+44}" stroke="${K}" stroke-width="11"/><path d="M${hx-14} ${hy-14}L${hx+150} ${hy+30}M${hx-14} ${hy+2}L${hx+150} ${hy+44}" stroke="#E7B36A" stroke-width="6"/></g>`;
- if(o.holds==="noodle")held=`<g stroke-linecap="round"><path d="M${hx-10} ${hy-20}L${hx+120} ${hy-90}M${hx-2} ${hy-8}L${hx+128} ${hy-74}" stroke="${K}" stroke-width="11"/><path d="M${hx-10} ${hy-20}L${hx+120} ${hy-90}M${hx-2} ${hy-8}L${hx+128} ${hy-74}" stroke="#E7B36A" stroke-width="6"/></g><path d="M${hx+108} ${hy-78}q-14 60 6 120M${hx+118} ${hy-76}q14 50 -4 118M${hx+126} ${hy-72}q-8 56 10 112" fill="none" stroke="#FFC233" stroke-width="6" stroke-linecap="round"/>`;
- if(o.holds==="wok"){held=`<g transform="translate(${hx} ${hy}) scale(.8) translate(${-hx} ${-hy})">`+`<path d="M${hx+10} ${hy}L${hx+70} ${hy-6}" stroke="${K}" stroke-width="16" stroke-linecap="round"/><path d="M${hx+60} ${hy-30}h200a100 70 0 0 1-200 0z" fill="#3a2a22" stroke="${K}" stroke-width="5"/><path d="M${hx+70} ${hy-30}h180" stroke="#5c463a" stroke-width="6"/>`
-  +`<g fill="#FFC233" stroke="${K}" stroke-width="4"><path d="M${hx+100} ${hy-34}q-30-60 10-120q-4 50 30 70q10-40 40-60q-10 50 20 110z"/></g><g fill="#F04A3C"><path d="M${hx+128} ${hy-34}q-14-34 8-64q4 30 20 40q6-20 18-30q-2 30 6 54z"/></g>`
-  +`<g fill="#FFF4E0" stroke="${K}" stroke-width="3"><circle cx="${hx+90}" cy="${hy-190}" r="7"/><circle cx="${hx+150}" cy="${hy-215}" r="6"/><circle cx="${hx+200}" cy="${hy-170}" r="7"/></g><g fill="#7BB661" stroke="${K}" stroke-width="3"><rect x="${hx+120}" y="${hy-178}" width="14" height="9" rx="3" transform="rotate(30 ${hx+127} ${hy-173})"/><rect x="${hx+176}" y="${hy-230}" width="14" height="9" rx="3"/></g></g>`}
- if(o.holds==="glass")held=`<rect x="${hx-22}" y="${hy-84}" width="46" height="76" rx="8" fill="#FFF4E0" stroke="${K}" stroke-width="5"/><rect x="${hx-16}" y="${hy-60}" width="34" height="46" rx="5" fill="#FFC233"/><path d="M${hx+8} ${hy-84}l14-46" stroke="#D92D20" stroke-width="7" stroke-linecap="round"/>`;
- const head=`<rect x="${x-20}" y="510" width="40" height="64" fill="${sk}" stroke="${K}" stroke-width="5"/><ellipse cx="${x}" cy="462" rx="58" ry="64" fill="${sk}" stroke="${K}" stroke-width="5"/>`;
- let hair="";
- if(o.hair==="short")hair=`<path d="M${x-60} 468C${x-66} 380 ${x+66} 376 ${x+60} 462C${x+34} 430 ${x-8} 436 ${x-60} 468Z" fill="${o.hc}" stroke="${K}" stroke-width="5"/>`;
- if(o.hair==="long")hair=`<path d="M${x-62} 540C${x-80} 420 ${x-40} 392 ${x} 394C${x+52} 394 ${x+78} 430 ${x+62} 540C${x+56} 500 ${x+52} 460 ${x+40} 440C${x+10} 450 ${x-26} 446 ${x-46} 430C${x-54} 470 ${x-54} 500 ${x-62} 540Z" fill="${o.hc}" stroke="${K}" stroke-width="5"/>`;
- if(o.hair==="bun")hair=`<circle cx="${x+6}" cy="392" r="26" fill="${o.hc}" stroke="${K}" stroke-width="5"/><path d="M${x-60} 468C${x-66} 384 ${x+66} 380 ${x+60} 462C${x+30} 436 ${x-10} 432 ${x-60} 468Z" fill="${o.hc}" stroke="${K}" stroke-width="5"/>`;
- if(o.hair==="chef")hair=`<path d="M${x-60} 462C${x-60} 430 ${x+60} 430 ${x+60} 462" fill="${o.hc}" stroke="${K}" stroke-width="5"/><path d="M${x-50} 430V400H${x+50}V430Z" fill="#fff" stroke="${K}" stroke-width="5"/><path d="M${x-52} 402C${x-96} 396 ${x-80} 330 ${x-40} 340C${x-40} 300 ${x+20} 290 ${x+30} 330C${x+80} 316 ${x+96} 390 ${x+52} 402Z" fill="#fff" stroke="${K}" stroke-width="5"/>`;
- const face=`<g fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"><path d="M${x-30} 468q9-9 18 0M${x+12} 468q9-9 18 0"/><path d="M${x-18} 494q18 20 36 0"/></g><circle cx="${x-36}" cy="488" r="9" fill="#F0806E" opacity=".55"/><circle cx="${x+36}" cy="488" r="9" fill="#F0806E" opacity=".55"/>`;
- const extra=o.hair==="chef"?`<path d="M${x-30} 575l30 40 30-40" fill="none" stroke="${K}" stroke-width="5"/><circle cx="${x-24}" cy="650" r="6" fill="${K}"/><circle cx="${x+24}" cy="650" r="6" fill="${K}"/><path d="M${x-40} 580q40 22 80 0" fill="none" stroke="#D92D20" stroke-width="10"/>`:"";
- return body+extra+head+hair+face+arm+`<circle cx="${hx}" cy="${hy}" r="24" fill="${sk}" stroke="${K}" stroke-width="5"/>`+held;
-}
-function people(bg){const L=(o)=>`<svg class="hl" viewBox="0 280 460 440" aria-hidden="true">${person(o)}</svg>`,R=(o)=>`<svg class="hr" viewBox="0 280 460 440" aria-hidden="true"><g transform="translate(460 0) scale(-1 1)">${person(o)}</g></svg>`;
- if(bg==="share")return L({skin:"#E8B48A",shirt:"#FFC233",hair:"long",hc:"#2a1a14",hand:[360,560],holds:"chop"})+R({skin:"#B9784E",shirt:"#FFF4E0",hair:"short",hc:"#1E1411",hand:[330,450],holds:"glass"});
- if(bg==="chef")return L({skin:"#D49A6A",shirt:"#FFF4E0",hair:"chef",hc:"#1E1411",hand:[250,560],holds:"wok"})+R({skin:"#F0C49A",shirt:"#D92D20",hair:"bun",hc:"#3b2418",hand:[300,600],holds:"noodle"});
- return ""}
 function pkgArt(k){const P=PKG[k],g=(id,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${art(id)}</g>`;
  return `<svg viewBox="0 0 960 540" aria-hidden="true"><ellipse cx="480" cy="470" rx="420" ry="34" fill="#000" opacity=".12"/>
  <rect x="70" y="170" width="820" height="300" rx="40" fill="#A81E16"/><rect x="70" y="160" width="820" height="296" rx="40" fill="#D92D20"/><rect x="92" y="180" width="776" height="256" rx="28" fill="#C4271B"/>
@@ -796,7 +762,7 @@ function pkgArt(k){const P=PKG[k],g=(id,x,y,s)=>`<g transform="translate(${x} ${
  <g transform="rotate(-14 200 420)"><rect x="100" y="410" width="230" height="9" rx="4.5" fill="#1E1411"/><rect x="100" y="426" width="230" height="9" rx="4.5" fill="#1E1411"/></g></svg>`}
 let hIdx=0,hTimer=null;
 function renderHero(){const L=lang==="bn"?"bn":"en";
- $("#htrack").innerHTML=PKG.map((P,k)=>{const x=P[L];return `<article class="hs bg-${P.bg}${k===hIdx?" on":""}" aria-roledescription="slide" aria-label="${k+1} / ${PKG.length}">${P.bg!=="min"?`<div class="hbg">${people(P.bg)}</div>`:""}<span class="kick">${esc(x.name)} · ${esc(x.tag)}</span>${k?"<h2":"<h1"} class="ht">${hiTitle(x.title)}${k?"</h2>":"</h1>"}<p class="hsub">${esc(pkgList(k,L))}</p><div class="hpic">${P.img?`<img src="${esc(P.img)}" alt="${esc(x.name)}" width="1600" height="560" ${k?'loading="lazy"':'fetchpriority="high"'}>`:pkgArt(k)}</div><div class="hcta"><button class="btn red" data-pkg="${k}">${esc(x.cta)} · ${tk(pkgPrice(k))}</button><button class="btn" data-go="menu">${t("fullMenu")}</button></div></article>`}).join("");
+ $("#htrack").innerHTML=PKG.map((P,k)=>{const x=P[L];return `<article class="hs bg-${P.bg}${k===hIdx?" on":""}" aria-roledescription="slide" aria-label="${k+1} / ${PKG.length}"><span class="kick">${esc(x.name)} · ${esc(x.tag)}</span>${k?"<h2":"<h1"} class="ht">${hiTitle(x.title)}${k?"</h2>":"</h1>"}<p class="hsub">${esc(pkgList(k,L))}</p><div class="hpic">${P.img?`<img src="${esc(P.img)}" alt="${esc(x.name)}" width="1600" height="560" ${k?'loading="lazy"':'fetchpriority="high"'}>`:pkgArt(k)}</div><div class="hcta"><button class="btn red" data-pkg="${k}">${esc(x.cta)} · ${tk(pkgPrice(k))}</button><button class="btn" data-go="menu">${t("fullMenu")}</button></div></article>`}).join("");
  $("#hdots").innerHTML=PKG.map((P,k)=>`<button data-hd="${k}" aria-label="${esc(P[L].name)}" aria-current="${k===hIdx}"></button>`).join("");
  const tr=$("#htrack");tr.scrollLeft=hIdx*tr.clientWidth}
 function heroGo(k){const tr=$("#htrack");hIdx=(k+PKG.length)%PKG.length;tr.scrollTo({left:hIdx*tr.clientWidth,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
