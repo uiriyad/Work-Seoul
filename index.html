@@ -12,7 +12,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Wok & Seoul restaurant</title>
-<meta name="claude:search" content="A bilingual English and Bangla website for a Korean and Chinese restaurant, with a digital menu, add-to-cart ordering and per-table QR menus. Guests browse dishes by category, add them to a cart and send the order with their table number. App-like on phones with a bottom tab bar, installable and offline-ready, with a shareable menu QR code. Bold red and cream design with a sliding hero of food combo trays, a kitchens showcase, detailed dish pages with ingredient callouts and add-ons, plus a printable table QR code generator for the owner.">
+<meta name="claude:search" content="A bilingual English and Bangla website for a Korean and Chinese restaurant, with a digital menu, add-to-cart ordering and per-table QR menus. Guests browse dishes by category, add them to a cart and send the order with their table number. App-like on phones with a bottom tab bar, installable and offline-ready, with a shareable menu QR code. Bold red and cream design with a sliding hero of three food combo packages with their own backgrounds, two of them illustrated with people sharing food and a chef at the wok, a kitchens showcase, detailed dish pages with ingredient callouts and add-ons, plus a printable table QR code generator for the owner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Outfit:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -64,30 +64,55 @@ nav button:hover{background:var(--soft)}
 body.tbl .tbar{display:block}
 body.tbl .hero,body.tbl .strip,body.tbl .kit,body.tbl .sig,body.tbl .about{display:none}
 
-/* hero slider */
-.hero{position:relative;background-color:light-dark(#FFFDF8,#1b120e);background-image:linear-gradient(light-dark(#F1D3C9,#33221b) 2px,transparent 2px),linear-gradient(90deg,light-dark(#F1D3C9,#33221b) 2px,transparent 2px);background-size:clamp(90px,11vw,150px) clamp(90px,11vw,150px);background-position:center top;border-bottom:2px solid var(--ink);overflow:hidden}
+/* hero slider: each slide has its own background (bg-min, bg-share, bg-chef) */
+.hero{position:relative;border-bottom:2px solid var(--ink);overflow:hidden;background:var(--bg)}
 .htrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
 .htrack::-webkit-scrollbar{display:none}
-.hs{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(26px,4vw,48px) max(5vw,16px) 58px}
+.hs{position:relative;isolation:isolate;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(26px,4vw,46px) max(5vw,16px) 64px;min-height:clamp(560px,46vw,660px);overflow:hidden}
+.hs>*:not(.hbg){position:relative;z-index:1}
+.bg-min{background-color:light-dark(#FFFDF8,#1b120e);background-image:linear-gradient(light-dark(#F1D3C9,#33221b) 2px,transparent 2px),linear-gradient(90deg,light-dark(#F1D3C9,#33221b) 2px,transparent 2px);background-size:clamp(90px,11vw,150px) clamp(90px,11vw,150px);background-position:center top}
+.bg-share{background:radial-gradient(ellipse 60% 55% at 50% 62%,#F04A3C,transparent 70%),#D92D20;color:#FFF4E0}
+.bg-chef{background:radial-gradient(ellipse 55% 50% at 50% 60%,#4a2a1a,transparent 70%),#1E1411;color:#FFF4E0}
+.hbg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.hbg svg{position:absolute;bottom:0;height:62%;width:auto;max-width:42%}
+.hbg .hl{left:0}.hbg .hr{right:0}
 .kick{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-weight:700;border-radius:99px;padding:5px 14px;font-size:14px;margin:0 0 14px}
+.bg-share .kick{background:#1E1411;color:#FFC233}
+.bg-chef .kick{background:#FFC233;color:#1E1411}
 .ht{font-size:clamp(26px,3.2vw,42px);max-width:20ch;color:var(--red2);margin:0}
+.bg-share .ht{color:#FFF4E0}.bg-chef .ht{color:#FFF4E0}
+.ht em{font-style:normal;color:var(--red)}
+.bg-share .ht em{color:#FFC233}.bg-chef .ht em{color:#FFC233}
 html[lang=bn] .ht{max-width:24ch}
-.hsub{margin:10px 0 0;color:var(--mute);font-size:clamp(15px,1.4vw,17px)}
-.hpic{width:min(820px,100%);aspect-ratio:16/9;margin:10px 0 6px}
-.hpic svg,.hpic img{width:100%;height:100%;object-fit:contain;display:block}
+.hsub{margin:10px auto 0;color:var(--mute);font-size:clamp(14px,1.3vw,16px);max-width:60ch}
+.bg-share .hsub,.bg-chef .hsub{color:#FFE3C2}
+.hpic{width:min(900px,100%);margin:14px 0 18px}
+.hpic svg,.hpic img{width:100%;height:auto;display:block}
+.hpic img{filter:drop-shadow(0 18px 22px rgba(30,20,17,.28))}
+.bg-chef .hpic img{filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
 .hs.on .hpic{animation:pop .7s cubic-bezier(.2,.9,.3,1.2)}
-.hs.on .ht,.hs.on .kick{animation:rise .5s ease both}
+.hs.on .ht,.hs.on .kick,.hs.on .hsub{animation:rise .5s ease both}
+.hs.on .hbg svg{animation:peek .8s cubic-bezier(.2,.9,.3,1.1) both}
+.hs.on .hbg .hr{animation-delay:.12s}
 @keyframes pop{from{transform:scale(.92) translateY(14px);opacity:.4}to{transform:none;opacity:1}}
 @keyframes rise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+@keyframes peek{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 .hcta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .hcta .btn{min-height:50px;padding:0 24px}
+.bg-share .hcta .btn.red{background:#FFC233;border-color:#1E1411;color:#1E1411}
+.bg-share .hcta .btn:not(.red),.bg-chef .hcta .btn:not(.red){border-color:#FFF4E0;color:#FFF4E0}
 .harr{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);font-size:22px;display:grid;place-items:center;z-index:2}
 .harr.prev{left:max(2vw,12px)}.harr.next{right:max(2vw,12px)}
-.hdots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:8px}
-.hdots{gap:0}.hdots button{width:auto;height:32px;border:0;padding:0 5px;background:none;display:grid;place-items:center}
-.hdots button::before{content:"";display:block;width:10px;height:10px;border-radius:99px;background:var(--ink);opacity:.25;transition:width .3s,opacity .3s}
-.hdots button[aria-current=true]::before{width:30px;opacity:1;background:var(--red)}
-@media(max-width:760px){.harr{display:none}.hpic{aspect-ratio:16/11;margin-top:4px}.hs{padding-bottom:52px}}
+.hdots{position:absolute;left:50%;transform:translateX(-50%);bottom:12px;display:flex;gap:0;padding:0 6px;background:var(--bg);border:2px solid var(--ink);border-radius:99px;z-index:2}
+.hdots button{width:auto;height:26px;border:0;padding:0 5px;background:none;display:grid;place-items:center}
+.hdots button::before{content:"";display:block;width:9px;height:9px;border-radius:99px;background:var(--ink);opacity:.3;transition:width .3s,opacity .3s}
+.hdots button[aria-current=true]::before{width:26px;opacity:1;background:var(--red)}
+.bg-share .hpic,.bg-chef .hpic{width:min(780px,100%)}
+@media(max-width:1100px){.hbg svg{height:52%}}
+@media(max-width:760px){.harr{display:none}.hs{padding-bottom:58px;min-height:0}.hpic,.bg-share .hpic,.bg-chef .hpic{width:112vw;max-width:none;margin:12px 0 14px}
+ .hcta .btn:not(.red){display:none}
+ .bg-share,.bg-chef{justify-content:flex-start;padding-bottom:150px}
+ .hbg svg{height:auto;width:40%;max-width:190px}}
 @keyframes mq{to{transform:translateX(-50%)}}
 .strip{background:var(--red);color:#FFF4E0;overflow:hidden;border-bottom:2px solid var(--ink);padding:14px 0}
 .strip div{white-space:nowrap;width:max-content;font-family:"Dela Gothic One","Hind Siliguri",sans-serif;font-size:clamp(24px,3.2vw,38px);line-height:1.15;animation:mq 45s linear infinite}
@@ -252,6 +277,8 @@ footer small{display:block;width:100%;opacity:.8;border-top:1px solid rgba(255,2
 /* app feel: bottom tab bar, tap feedback */
 html{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
 button:active,.btn:active,a.btn:active{transform:scale(.96)}
+.harr:active{transform:translateY(-50%) scale(.94)}
+.hdots button:active{transform:none}
 .btn,.add,.pill,.tabs button{transition:transform .12s,background .2s,color .2s}
 .tabs{display:none}
 @media(max-width:860px){
@@ -721,25 +748,59 @@ function pic(i){return i.img?`<img src="${esc(i.img)}" alt="" loading="lazy">`:`
 /* logo mark */
 $("#logomark").innerHTML=`<circle cx="24" cy="24" r="23" fill="#D92D20"/><path d="M9 25h30a15 13 0 0 1-30 0z" fill="#FFF4E0"/><rect x="16" y="35" width="16" height="3" rx="1.5" fill="#FFF4E0"/><path d="M27 6l9 17M33 5l5 18" stroke="#FFC233" stroke-width="2.6" stroke-linecap="round"/><path d="M14 22q4-6 8 0q4-6 8 0" stroke="#FFF4E0" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
 
-/* hero packages: add img:"images/seoul-box.jpg" to a package to use a photo */
+/* hero packages. bg: "min" (tile grid), "share" (friends at the table), "chef" (chef at the wok).
+   items can repeat: ["kfc","kfc"] means two portions. Prices come from MENU. Text in *stars* is highlighted. */
 const PKG=[
- {items:["bibimbap","kfc","kimbap"],drink:"bubbletea",en:["The Seoul Box","Bibimbap, Korean fried chicken & kimbap"],bn:["সিউল বক্স","বিবিমবাপ, কোরিয়ান ফ্রাইড চিকেন আর কিমবাপ"]},
- {items:["kungpao","mapo","friedrice"],drink:"lemontea",en:["Sichuan Fire","Kung pao chicken, mapo tofu & fried rice"],bn:["সিচুয়ান ফায়ার","কুং পাও চিকেন, মাপো টোফু আর ফ্রাইড রাইস"]},
- {items:["ramyeon","dumpling","chowmein"],drink:"bubbletea",en:["Noodle Night","Spicy ramyeon, chow mein & dumplings"],bn:["নুডল নাইট","স্পাইসি রামিয়ন, চাউমিন আর ডাম্পলিং"]},
- {items:["tteok","springroll","bingsu"],drink:"lemontea",en:["Seoul Street Snacks","Tteokbokki, spring rolls & mango bingsu"],bn:["সিউল স্ট্রিট স্ন্যাকস","তোকবোকি, স্প্রিং রোল আর ম্যাংগো বিংসু"]}];
+ {bg:"min",img:"images/pkg-1.webp",items:["kfc","friedrice","chowmein","springroll","lemontea"],
+  en:{name:"The Crunch Box",tag:"For one",title:"Crunchy *Korean chicken*, chow mein & fried rice in one box",cta:"Grab the Crunch Box"},
+  bn:{name:"ক্রাঞ্চ বক্স",tag:"একজনের",title:"মচমচে *কোরিয়ান চিকেন*, চাউমিন আর ফ্রাইড রাইস, এক বক্সেই",cta:"ক্রাঞ্চ বক্স নিন"}},
+ {bg:"share",img:"images/pkg-2.webp",items:["kfc","kfc","friedrice","friedrice","chowmein","springroll","springroll"],
+  en:{name:"Friends' Feast",tag:"Serves 3–4",title:"Chicken, noodles & spring rolls *made for sharing*",cta:"Order the feast"},
+  bn:{name:"ফ্রেন্ডস ফিস্ট",tag:"৩–৪ জনের",title:"চিকেন, নুডলস আর স্প্রিং রোল, *সবাই মিলে খাওয়ার জন্য*",cta:"ফিস্ট অর্ডার করুন"}},
+ {bg:"chef",img:"images/pkg-3.webp",items:["friedrice","chowmein","kfc","springroll"],
+  en:{name:"Chef's Wok Combo",tag:"For two",title:"Hot from *our chef's wok*: fried rice, chow mein & crispy chicken",cta:"Order the chef's combo"},
+  bn:{name:"শেফস ওক কম্বো",tag:"দুজনের",title:"*শেফের কড়াই* থেকে সরাসরি: ফ্রাইড রাইস, চাউমিন আর মচমচে চিকেন",cta:"শেফের কম্বো অর্ডার করুন"}}];
 const pkgPrice=k=>PKG[k].items.reduce((a,id)=>a+byId(id).p,0);
+function pkgList(k,L){const c={};PKG[k].items.forEach(id=>c[id]=(c[id]||0)+1);return Object.keys(c).map(id=>(c[id]>1?num(c[id])+"× ":"")+byId(id)[L]).join(" · ")}
+const hiTitle=s=>esc(s).replace(/\*(.+?)\*/g,"<em>$1</em>");
+/* people for the human-centric slides, drawn in a 460x720 box (top 280 cropped), facing right */
+function person(o){const x=o.x||170,K="#1E1411",sk=o.skin,sh=o.shirt;let g="";
+ const hx=o.hand[0],hy=o.hand[1];
+ const body=`<path d="M${x-125} 720C${x-125} 610 ${x-85} 565 ${x} 565C${x+85} 565 ${x+125} 610 ${x+125} 720Z" fill="${sh}" stroke="${K}" stroke-width="5"/>`;
+ const arm=`<path d="M${x+70} 615Q${(x+70+hx)/2+10} ${Math.max(hy,615)+40} ${hx} ${hy}" fill="none" stroke="${K}" stroke-width="50" stroke-linecap="round"/><path d="M${x+70} 615Q${(x+70+hx)/2+10} ${Math.max(hy,615)+40} ${hx} ${hy}" fill="none" stroke="${sh}" stroke-width="40" stroke-linecap="round"/>`;
+ let held="";
+ if(o.holds==="chop")held=`<g stroke-linecap="round"><path d="M${hx-14} ${hy-14}L${hx+150} ${hy+30}M${hx-14} ${hy+2}L${hx+150} ${hy+44}" stroke="${K}" stroke-width="11"/><path d="M${hx-14} ${hy-14}L${hx+150} ${hy+30}M${hx-14} ${hy+2}L${hx+150} ${hy+44}" stroke="#E7B36A" stroke-width="6"/></g>`;
+ if(o.holds==="noodle")held=`<g stroke-linecap="round"><path d="M${hx-10} ${hy-20}L${hx+120} ${hy-90}M${hx-2} ${hy-8}L${hx+128} ${hy-74}" stroke="${K}" stroke-width="11"/><path d="M${hx-10} ${hy-20}L${hx+120} ${hy-90}M${hx-2} ${hy-8}L${hx+128} ${hy-74}" stroke="#E7B36A" stroke-width="6"/></g><path d="M${hx+108} ${hy-78}q-14 60 6 120M${hx+118} ${hy-76}q14 50 -4 118M${hx+126} ${hy-72}q-8 56 10 112" fill="none" stroke="#FFC233" stroke-width="6" stroke-linecap="round"/>`;
+ if(o.holds==="wok"){held=`<g transform="translate(${hx} ${hy}) scale(.8) translate(${-hx} ${-hy})">`+`<path d="M${hx+10} ${hy}L${hx+70} ${hy-6}" stroke="${K}" stroke-width="16" stroke-linecap="round"/><path d="M${hx+60} ${hy-30}h200a100 70 0 0 1-200 0z" fill="#3a2a22" stroke="${K}" stroke-width="5"/><path d="M${hx+70} ${hy-30}h180" stroke="#5c463a" stroke-width="6"/>`
+  +`<g fill="#FFC233" stroke="${K}" stroke-width="4"><path d="M${hx+100} ${hy-34}q-30-60 10-120q-4 50 30 70q10-40 40-60q-10 50 20 110z"/></g><g fill="#F04A3C"><path d="M${hx+128} ${hy-34}q-14-34 8-64q4 30 20 40q6-20 18-30q-2 30 6 54z"/></g>`
+  +`<g fill="#FFF4E0" stroke="${K}" stroke-width="3"><circle cx="${hx+90}" cy="${hy-190}" r="7"/><circle cx="${hx+150}" cy="${hy-215}" r="6"/><circle cx="${hx+200}" cy="${hy-170}" r="7"/></g><g fill="#7BB661" stroke="${K}" stroke-width="3"><rect x="${hx+120}" y="${hy-178}" width="14" height="9" rx="3" transform="rotate(30 ${hx+127} ${hy-173})"/><rect x="${hx+176}" y="${hy-230}" width="14" height="9" rx="3"/></g></g>`}
+ if(o.holds==="glass")held=`<rect x="${hx-22}" y="${hy-84}" width="46" height="76" rx="8" fill="#FFF4E0" stroke="${K}" stroke-width="5"/><rect x="${hx-16}" y="${hy-60}" width="34" height="46" rx="5" fill="#FFC233"/><path d="M${hx+8} ${hy-84}l14-46" stroke="#D92D20" stroke-width="7" stroke-linecap="round"/>`;
+ const head=`<rect x="${x-20}" y="510" width="40" height="64" fill="${sk}" stroke="${K}" stroke-width="5"/><ellipse cx="${x}" cy="462" rx="58" ry="64" fill="${sk}" stroke="${K}" stroke-width="5"/>`;
+ let hair="";
+ if(o.hair==="short")hair=`<path d="M${x-60} 468C${x-66} 380 ${x+66} 376 ${x+60} 462C${x+34} 430 ${x-8} 436 ${x-60} 468Z" fill="${o.hc}" stroke="${K}" stroke-width="5"/>`;
+ if(o.hair==="long")hair=`<path d="M${x-62} 540C${x-80} 420 ${x-40} 392 ${x} 394C${x+52} 394 ${x+78} 430 ${x+62} 540C${x+56} 500 ${x+52} 460 ${x+40} 440C${x+10} 450 ${x-26} 446 ${x-46} 430C${x-54} 470 ${x-54} 500 ${x-62} 540Z" fill="${o.hc}" stroke="${K}" stroke-width="5"/>`;
+ if(o.hair==="bun")hair=`<circle cx="${x+6}" cy="392" r="26" fill="${o.hc}" stroke="${K}" stroke-width="5"/><path d="M${x-60} 468C${x-66} 384 ${x+66} 380 ${x+60} 462C${x+30} 436 ${x-10} 432 ${x-60} 468Z" fill="${o.hc}" stroke="${K}" stroke-width="5"/>`;
+ if(o.hair==="chef")hair=`<path d="M${x-60} 462C${x-60} 430 ${x+60} 430 ${x+60} 462" fill="${o.hc}" stroke="${K}" stroke-width="5"/><path d="M${x-50} 430V400H${x+50}V430Z" fill="#fff" stroke="${K}" stroke-width="5"/><path d="M${x-52} 402C${x-96} 396 ${x-80} 330 ${x-40} 340C${x-40} 300 ${x+20} 290 ${x+30} 330C${x+80} 316 ${x+96} 390 ${x+52} 402Z" fill="#fff" stroke="${K}" stroke-width="5"/>`;
+ const face=`<g fill="none" stroke="${K}" stroke-width="5" stroke-linecap="round"><path d="M${x-30} 468q9-9 18 0M${x+12} 468q9-9 18 0"/><path d="M${x-18} 494q18 20 36 0"/></g><circle cx="${x-36}" cy="488" r="9" fill="#F0806E" opacity=".55"/><circle cx="${x+36}" cy="488" r="9" fill="#F0806E" opacity=".55"/>`;
+ const extra=o.hair==="chef"?`<path d="M${x-30} 575l30 40 30-40" fill="none" stroke="${K}" stroke-width="5"/><circle cx="${x-24}" cy="650" r="6" fill="${K}"/><circle cx="${x+24}" cy="650" r="6" fill="${K}"/><path d="M${x-40} 580q40 22 80 0" fill="none" stroke="#D92D20" stroke-width="10"/>`:"";
+ return body+extra+head+hair+face+arm+`<circle cx="${hx}" cy="${hy}" r="24" fill="${sk}" stroke="${K}" stroke-width="5"/>`+held;
+}
+function people(bg){const L=(o)=>`<svg class="hl" viewBox="0 280 460 440" aria-hidden="true">${person(o)}</svg>`,R=(o)=>`<svg class="hr" viewBox="0 280 460 440" aria-hidden="true"><g transform="translate(460 0) scale(-1 1)">${person(o)}</g></svg>`;
+ if(bg==="share")return L({skin:"#E8B48A",shirt:"#FFC233",hair:"long",hc:"#2a1a14",hand:[360,560],holds:"chop"})+R({skin:"#B9784E",shirt:"#FFF4E0",hair:"short",hc:"#1E1411",hand:[330,450],holds:"glass"});
+ if(bg==="chef")return L({skin:"#D49A6A",shirt:"#FFF4E0",hair:"chef",hc:"#1E1411",hand:[250,560],holds:"wok"})+R({skin:"#F0C49A",shirt:"#D92D20",hair:"bun",hc:"#3b2418",hand:[300,600],holds:"noodle"});
+ return ""}
 function pkgArt(k){const P=PKG[k],g=(id,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${art(id)}</g>`;
  return `<svg viewBox="0 0 960 540" aria-hidden="true"><ellipse cx="480" cy="470" rx="420" ry="34" fill="#000" opacity=".12"/>
  <rect x="70" y="170" width="820" height="300" rx="40" fill="#A81E16"/><rect x="70" y="160" width="820" height="296" rx="40" fill="#D92D20"/><rect x="92" y="180" width="776" height="256" rx="28" fill="#C4271B"/>
- ${g(P.items[1],90,120,1.45)}${g(P.items[2],560,120,1.45)}${g(P.items[0],300,60,1.85)}${g(P.drink,760,40,1.0)}
+ ${g(P.items[1],90,120,1.45)}${g(P.items[2],560,120,1.45)}${g(P.items[0],300,60,1.85)}${g(P.drink||"lemontea",760,40,1.0)}
  <g transform="rotate(-14 200 420)"><rect x="100" y="410" width="230" height="9" rx="4.5" fill="#1E1411"/><rect x="100" y="426" width="230" height="9" rx="4.5" fill="#1E1411"/></g></svg>`}
 let hIdx=0,hTimer=null;
 function renderHero(){const L=lang==="bn"?"bn":"en";
- $("#htrack").innerHTML=PKG.map((P,k)=>`<article class="hs${k===hIdx?" on":""}" aria-roledescription="slide" aria-label="${k+1} / ${PKG.length}"><span class="kick">${esc(P[L][0])} · ${tk(pkgPrice(k))}</span>${k?"<h2":"<h1"} class="ht">${esc(P[L][1])}${k?"</h2>":"</h1>"}<div class="hpic">${P.img?`<img src="${esc(P.img)}" alt="" ${k?'loading="lazy"':""}>`:pkgArt(k)}</div><div class="hcta"><button class="btn red" data-pkg="${k}">${t("orderBox")} · ${tk(pkgPrice(k))}</button><button class="btn" data-go="menu">${t("fullMenu")}</button></div></article>`).join("");
- $("#hdots").innerHTML=PKG.map((P,k)=>`<button data-hd="${k}" aria-label="${esc(P[L][0])}" aria-current="${k===hIdx}"></button>`).join("");
+ $("#htrack").innerHTML=PKG.map((P,k)=>{const x=P[L];return `<article class="hs bg-${P.bg}${k===hIdx?" on":""}" aria-roledescription="slide" aria-label="${k+1} / ${PKG.length}">${P.bg!=="min"?`<div class="hbg">${people(P.bg)}</div>`:""}<span class="kick">${esc(x.name)} · ${esc(x.tag)}</span>${k?"<h2":"<h1"} class="ht">${hiTitle(x.title)}${k?"</h2>":"</h1>"}<p class="hsub">${esc(pkgList(k,L))}</p><div class="hpic">${P.img?`<img src="${esc(P.img)}" alt="${esc(x.name)}" width="1600" height="560" ${k?'loading="lazy"':'fetchpriority="high"'}>`:pkgArt(k)}</div><div class="hcta"><button class="btn red" data-pkg="${k}">${esc(x.cta)} · ${tk(pkgPrice(k))}</button><button class="btn" data-go="menu">${t("fullMenu")}</button></div></article>`}).join("");
+ $("#hdots").innerHTML=PKG.map((P,k)=>`<button data-hd="${k}" aria-label="${esc(P[L].name)}" aria-current="${k===hIdx}"></button>`).join("");
  const tr=$("#htrack");tr.scrollLeft=hIdx*tr.clientWidth}
 function heroGo(k){const tr=$("#htrack");hIdx=(k+PKG.length)%PKG.length;tr.scrollTo({left:hIdx*tr.clientWidth,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
-function heroMark(){const tr=$("#htrack");const k=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(k===hIdx&&tr.querySelector(".hs.on"))return;hIdx=k;tr.querySelectorAll(".hs").forEach((el,i)=>el.classList.toggle("on",i===k));$("#hdots").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-current",i===k))}
+function heroMark(){const tr=$("#htrack");const k=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));const cur=[...tr.children].findIndex(el=>el.classList.contains("on"));if(k===cur)return;hIdx=k;tr.querySelectorAll(".hs").forEach((el,i)=>el.classList.toggle("on",i===k));$("#hdots").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-current",i===k))}
 function heroPlay(){clearInterval(hTimer);if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;hTimer=setInterval(()=>{if(!document.hidden&&!document.body.classList.contains("tbl"))heroGo(hIdx+1)},5500)}
 {const tr=$("#htrack");let st;tr.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(heroMark,90)},{passive:true});
  ["pointerdown","touchstart","focusin"].forEach(ev=>$("#top").addEventListener(ev,heroPlay,{passive:true}));
