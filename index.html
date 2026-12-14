@@ -43,6 +43,7 @@ html[lang=bn] h1,html[lang=bn] h2,html[lang=bn] h3{font-weight:700;line-height:1
 .btn:disabled{opacity:.45;cursor:not-allowed}
 
 /* header */
+.sbar{background:var(--red);color:#fff;text-align:center;font-weight:700;font-size:15px;padding:8px 16px;border-top:2px solid var(--ink);line-height:1.35}.sbar.pause{background:var(--ink);color:#FFC233}
 header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:2px solid var(--ink);padding-top:env(safe-area-inset-top)}
 .hd{display:flex;align-items:center;gap:12px;padding:10px max(5vw,16px);max-width:1340px;margin:auto}
 .logo{display:flex;align-items:center;gap:10px;background:none;border:0;padding:0;font-family:"Dela Gothic One",sans-serif;font-size:20px;line-height:.95;color:var(--red);text-align:left}
@@ -404,6 +405,7 @@ body.qr main,body.qr .tbar,body.qr .badge,body.qr .cbar,body.qr .tabs{display:no
   </div>
   <button class="btn red cartbtn" id="cartbtn" aria-label="Open cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.8a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="17.5" cy="20.5" r="1.3"/></svg><span data-t="cart">Cart</span><b id="ccount">0</b></button>
  </div>
+ <div class="sbar" id="sbar" role="status" hidden></div>
 </header>
 
 <div class="tbar"><div class="wrap"><strong id="tlabel">Table 5</strong><span data-t="tableMsg">You're ordering from your table. Pick your dishes and we'll bring them to you.</span></div></div>
@@ -629,6 +631,7 @@ const MENU=[
 ];
 
 /* ingredients (4 callouts), serves, minutes, allergens. Sample details: edit to match your kitchen. */
+const DET_NEW=[["Made to order","অর্ডারে তৈরি"],["Fresh ingredients","তাজা উপকরণ"],["Chef's recipe","শেফের রেসিপি"],["Served hot","গরম পরিবেশন"],1,15,""];
 const DET={
  bibimbap:[["Fried egg","ডিম ভাজা"],["Seasoned beef","মশলাদার গরুর মাংস"],["Five vegetables","পাঁচ রকম সবজি"],["Gochujang sauce","গোচুজাং সস"],1,12,"egg soy sesame wheat"],
  kfc:[["Twice-fried chicken","দুবার ভাজা চিকেন"],["Yangnyeom glaze","ইয়াংনিয়ম সস"],["Toasted sesame","ভাজা তিল"],["Spring onion","পেঁয়াজপাতা"],2,15,"wheat soy sesame"],
@@ -744,7 +747,7 @@ lemontea(){return `<ellipse cx="100" cy="186" rx="44" ry="7" fill="#000" opacity
 };
 const artCache={};
 function art(id){if(!artCache[id])artCache[id]=ART[id]?ART[id]():"";return artCache[id]}
-function pic(i){return i.img?`<img src="${esc(i.img)}" alt="" loading="lazy">`:`<svg viewBox="0 0 200 200" aria-hidden="true">${art(i.id)}</svg>`}
+function pic(i){return i.img?`<img src="${esc(i.img)}" alt="" loading="lazy">`:`<svg viewBox="0 0 200 200" aria-hidden="true">${art(ART[i.id]?i.id:i.art||"friedrice")}</svg>`}
 
 /* logo mark */
 $("#logomark").innerHTML=`<circle cx="24" cy="24" r="23" fill="#D92D20"/><path d="M9 25h30a15 13 0 0 1-30 0z" fill="#FFF4E0"/><rect x="16" y="35" width="16" height="3" rx="1.5" fill="#FFF4E0"/><path d="M27 6l9 17M33 5l5 18" stroke="#FFC233" stroke-width="2.6" stroke-linecap="round"/><path d="M14 22q4-6 8 0q4-6 8 0" stroke="#FFF4E0" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
@@ -814,7 +817,7 @@ const unit=l=>{const i=byId(l.id);return i.p+(l.ad||[]).reduce((a,x)=>a+((addOf(
 let dcur=null;
 function openDish(id){const i=byId(id);dcur={id,q:1,sp:"regular",n:"",ad:[]};lastFocus=document.activeElement;renderDish();$("#dlg").classList.add("on");$("#scrim").classList.add("on");$("#cbar").classList.remove("on");setTimeout(()=>{const x=$("#dclose");if(x)x.focus()},60)}
 function closeDish(){dcur=null;$("#dlg").classList.remove("on");$("#scrim").classList.remove("on");updateCounts();if(lastFocus)lastFocus.focus()}
-function renderDish(){if(!dcur)return;const i=byId(dcur.id),d=DET[i.id],L=lang==="bn"?1:0;const ad=ADD[i.cat]||[];
+function renderDish(){if(!dcur)return;const i=byId(dcur.id),d=DET[i.id]||DET_NEW,L=lang==="bn"?1:0;const ad=ADD[i.cat]||[];
  const pts=[[24,12,38,36],[76,12,62,36],[24,88,38,64],[76,88,62,64]];
  const pairs=MENU.filter(m=>m.cat!==i.cat&&m.pop).slice(0,2).concat(MENU.filter(m=>m.cat==="sweet"&&m.id!==i.id).slice(0,1));
  const each=unit({id:i.id,ad:dcur.ad});
@@ -863,8 +866,8 @@ function renderSheet(){const B=$("#shBody"),F=$("#shFoot"),H=$("#shTitle");
   B.innerHTML=(table?`<p class="tag" style="font-size:15px;padding:6px 14px;background:var(--yolk);color:#1E1411">${t("table")} ${num(+table)}</p>`:"")+cart.map((l,k)=>{const i=byId(l.id);const extra=[i.s?spLabel(l.sp):"",...(l.ad||[]).map(x=>{const a=addOf(i,x);return a?(lang==="bn"?a[2]:a[1]):""}),l.n].filter(Boolean).map(esc).join(" · ");
    return `<div class="line"><div class="thumb">${pic(i)}</div><div><h5>${esc(nm(i))}</h5><small>${extra}</small><small><b>${tk(unit(l)*l.q)}</b></small></div><div class="step"><button data-ld="${k}" aria-label="−">−</button><span>${num(l.q)}</span><button data-li="${k}" aria-label="+">+</button></div></div>`}).join("");
   F.innerHTML=sumHtml()+`<button class="btn red big" id="tocheck">${t("checkout")}</button>`;return}
- if(view==="check"){H.textContent=t("details");const ty=form.type;
-  B.innerHTML=`<div class="fld"><label>${t("otype")}</label><div class="seg">${[["dine","dine"],["take","take"],["deliv","deliv"]].map(([k,l])=>`<button data-ot="${k}" aria-pressed="${ty===k}">${t(l)}</button>`).join("")}</div></div>`+
+ if(view==="check"){H.textContent=t("details");if(!typeOn(form.type)&&!table)form.type=["dine","take","deliv"].find(typeOn)||form.type;const ty=form.type;
+  B.innerHTML=`<div class="fld"><label>${t("otype")}</label><div class="seg">${[["dine","dine"],["take","take"],["deliv","deliv"]].filter(([k])=>typeOn(k)||k===ty).map(([k,l])=>`<button data-ot="${k}" aria-pressed="${ty===k}">${t(l)}</button>`).join("")}</div></div>`+
   (ty==="dine"?`<div class="fld"><label for="ftable">${t("tableNo")}</label><input id="ftable" inputmode="numeric" value="${esc(table||form.table)}" ${table?"readonly":""}></div>`:"")+
   `<div class="fld"><label for="fname">${t("name")}</label><input id="fname" autocomplete="name" value="${esc(form.name)}"></div>`+
   `<div class="fld"><label for="fphone">${ty==="dine"?t("phoneOpt"):t("phone")}</label><input id="fphone" type="tel" autocomplete="tel" inputmode="tel" value="${esc(form.phone)}" placeholder="01XXXXXXXXX"><label class="optin"><input type="checkbox" id="fopt" ${form.optIn?"checked":""}> ${t("optIn")}</label></div>`+
@@ -883,7 +886,7 @@ function readForm(){const g=id=>{const e=document.getElementById(id);return e?e.
 let placing=false,trackT=null;
 async function place(){if(placing)return;readForm();const ty=form.type,tb=table||form.table;
  const ph=String(form.phone||"").replace(/\D/g,"");const okPh=!ph||/^(?:880|0)?1[3-9]\d{8}$/.test(ph);
- err=ty==="dine"&&!tb?t("needTable"):!form.name?t("needName"):ty!=="dine"&&!form.phone?t("needPhone"):!okPh?t("needMobile"):ty==="deliv"&&!form.addr?t("needAddr"):"";
+ err=SITE&&!SITE.ordering?(SITE.pauseMsg[lang]||SITE.pauseMsg.en):ty==="dine"&&!tb?t("needTable"):!form.name?t("needName"):ty!=="dine"&&!form.phone?t("needPhone"):!okPh?t("needMobile"):ty==="deliv"&&!form.addr?t("needAddr"):"";
  if(err){renderSheet();return}
  const x=totals();
  let lines=cart.map(l=>{const i=byId(l.id);return{q:l.q,name:nm(i),en:i.en+(l.ad||[]).map(x=>{const a=addOf(i,x);return a?" + "+a[1]:""}).join(""),amt:unit(l)*l.q,sp:i.s?T.en[l.sp]:"",n:l.n}});
@@ -903,10 +906,25 @@ async function place(){if(placing)return;readForm();const ty=form.type,tb=table|
 function track(){clearTimeout(trackT);const o=lastOrder;if(!o||!o.k||["done","cancelled"].includes(o.status))return;
  trackT=setTimeout(async()=>{try{if(!document.hidden){const r=await fetch(`/api/order?n=${o.n}&k=${encodeURIComponent(o.k)}`);if(r.ok){const j=await r.json();if(j.status!==o.status){o.status=j.status;try{sessionStorage.setItem("ws-last",JSON.stringify(o))}catch(e){}if(sheetOpen&&view==="done")renderSheet();if(j.status==="ready")toast(t("stReady"))}}}}catch(e){}
   if(Date.now()-(o.t0||(o.t0=Date.now()))<3*3600e3)track()},20000)}
-/* live prices and sold-out dishes from the admin portal */
-async function loadLiveMenu(){try{const r=await fetch("/api/menu");if(!r.ok)return;const j=await r.json();const ov=j.ovr||{};let ch=false;
- MENU.forEach(m=>{const o=ov[m.id];const p=o&&o.p?o.p:(m.p0??m.p);m.p0=m.p0??m.p;const off=!!(o&&o.off);if(m.p!==p||!!m.off!==off){m.p=p;m.off=off;ch=true}});
- if(ch){cart=cart.filter(l=>!byId(l.id).off);save();renderList();updateCounts();if(typeof renderSig==="function")renderSig()}}catch(e){}}
+/* live menu and website settings from the admin portal */
+let SITE=null;const BASE=MENU.map(m=>({...m}));const DFIELDS=["p","off","en","bn","de","db","cat","s","v","pop","img"];
+function typeOn(k){return !SITE||SITE.types[k]!==false}
+async function loadLiveMenu(){try{const r=await fetch("/api/menu");if(!r.ok)return;const j=await r.json();if(!j.live)return;try{localStorage.setItem("ws-live",JSON.stringify(j))}catch(e){}applyLive(j)}catch(e){}}
+function applyLive(j,quiet){const ov=j.ovr||{};
+ const next=[];BASE.forEach(b=>{const o=ov[b.id]||{};if(o.hide)return;const m={...b};DFIELDS.forEach(k=>{if(o[k]!==undefined&&o[k]!=="")m[k]=o[k]});next.push(m)});
+ (j.extra||[]).forEach(x=>{if(x.hide||!x.id||!x.en)return;const c=CATS.find(c=>c.id===x.cat);if(!c)return;next.push({s:0,v:0,pop:0,de:"",db:"",...x,bn:x.bn||x.en,art:c.art})});
+ MENU.splice(0,MENU.length,...next);
+ SITE=j.site||null;applySite();
+ const ok=new Set(MENU.filter(m=>!m.off).map(m=>m.id));const n0=cart.length;cart=cart.filter(l=>ok.has(l.id));if(cart.length!==n0)save();
+ if(dcur&&!MENU.find(m=>m.id===dcur.id)){dcur=null}
+ if(quiet)return;renderList();updateCounts();if(typeof renderSig==="function")renderSig();if(sheetOpen)renderSheet()}
+function applySite(){if(!SITE)return;const S2=SITE;
+ if(S2.whatsapp)CONFIG.whatsapp=S2.whatsapp;if(S2.phone)CONFIG.phoneShown=S2.phone;
+ ["en","bn"].forEach(l=>{if(S2.address[l])T[l].addr=S2.address[l];if(S2.hours[l])T[l].hours=S2.hours[l]});
+ $("#phoneTxt").textContent=CONFIG.phoneShown;$("#waLink").href=`https://wa.me/${CONFIG.whatsapp}`;
+ document.querySelectorAll('[data-t="addr"],[data-t="hours"]').forEach(el=>el.textContent=t(el.dataset.t));renderBar()}
+function renderBar(){const b=$("#sbar");if(!b||!SITE)return;const paused=!SITE.ordering;const txt=paused?(SITE.pauseMsg[lang]||SITE.pauseMsg.en):SITE.banner.on?(SITE.banner[lang]||SITE.banner.en):"";
+ b.textContent=txt;b.hidden=!txt;b.classList.toggle("pause",paused)}
 
 /* ====== events ====== */
 document.addEventListener("click",e=>{const b=e.target.closest("button,a");if(!b)return;const d=b.dataset;
@@ -1001,6 +1019,9 @@ if("serviceWorker" in navigator&&/^https:$/.test(location.protocol)&&!/claude/.t
 /* ====== boot ====== */
 $("#yr").textContent=new Date().getFullYear();$("#phoneTxt").textContent=CONFIG.phoneShown;
 $("#waLink").href=`https://wa.me/${CONFIG.whatsapp}`;
+{const _al=applyLang;applyLang=function(){_al();renderBar()}}
+try{const c=JSON.parse(localStorage.getItem("ws-live")||"null");if(c&&c.live)applyLive(c,true)}catch(e){}
+{const ids=new Set(MENU.map(m=>m.id));cart=cart.filter(l=>ids.has(l.id))}
 route();applyLang();renderMenuQR();heroPlay();loadLiveMenu();
 try{const lo=JSON.parse(sessionStorage.getItem("ws-last")||"null");if(lo&&lo.k){lastOrder=lo;track()}}catch(e){}
 }

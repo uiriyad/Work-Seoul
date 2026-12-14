@@ -19,6 +19,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--yolk);outline-offset:2px}
 h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.1;margin:0}
+a.btn{color:inherit;text-decoration:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border-radius:99px;border:2px solid var(--ink);background:var(--card);font-weight:600;white-space:nowrap;text-decoration:none}
 .btn.red{background:var(--red);border-color:var(--red);color:#fff}
 .btn.ink{background:var(--ink);color:var(--bg)}
@@ -98,6 +99,9 @@ main{padding:18px max(3vw,14px) 90px;max-width:1400px;margin:0 auto}
 .chart svg{display:block;width:100%;height:auto;overflow:visible}
 .chart .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 10px;font-size:13px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .1s}
 .meter{display:grid;grid-template-columns:110px 1fr auto;gap:10px;align-items:center;margin:6px 0;font-size:14px}
+.dl{display:block;font-size:12px;color:var(--mute);font-weight:600}.dl.up{color:#2F7D32}.dl.down{color:var(--red2)}.kpi.red .dl{color:#FFE3C2}
+.goal{height:16px;border-radius:99px;background:var(--soft);overflow:hidden;margin:10px 0 6px;border:2px solid var(--ink)}.goal i{display:block;height:100%;background:var(--red)}
+.tips ul{margin:0;padding-left:20px}.tips li{margin:6px 0}
 .meter i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--red)}
 .meter .tr{background:var(--soft);border-radius:4px;overflow:hidden}
 /* new order */
@@ -122,6 +126,15 @@ main{padding:18px max(3vw,14px) 90px;max-width:1400px;margin:0 auto}
 .switch input{appearance:none;width:42px;height:24px;min-height:0;padding:0;border-radius:99px;background:#ddd;border:2px solid var(--ink);position:relative;transition:background .15s}
 .switch input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;border:1.5px solid var(--ink);transition:left .15s}
 .switch input:checked{background:var(--red)}.switch input:checked::after{left:20px}
+.mact{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.mrow2{display:grid;grid-template-columns:48px 1fr 100px auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.mrow2.hid{opacity:.55}.mrow2 input[inputmode]{min-height:36px}
+.mth{width:48px;height:48px;border-radius:12px;overflow:hidden;background:var(--soft);display:grid;place-items:center;font-family:var(--disp);color:var(--red);border:1.5px solid var(--line)}
+.mth img{width:100%;height:100%;object-fit:cover}
+dialog.wide{max-width:min(640px,96vw)}
+.dform{font-size:15px}.dph{height:180px;border-radius:14px;background:var(--soft);display:grid;place-items:center;overflow:hidden;border:2px dashed var(--line);text-align:center;padding:10px}
+.dph img{width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.mrow2{grid-template-columns:48px 1fr 84px}.mact{grid-column:1/4;justify-content:flex-end;gap:12px;flex-wrap:nowrap}}
 /* modal + invoice */
 dialog{border:2px solid var(--ink);border-radius:20px;padding:0;max-width:min(440px,94vw);width:100%;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:#1E1411aa}
@@ -167,10 +180,11 @@ dialog::backdrop{background:#1E1411aa}
  <nav class="tabs" id="tabs">
   <button data-tab="orders" aria-current="page">Orders <b id="ncount" hidden>0</b></button>
   <button data-tab="pos">New order</button>
-  <button data-tab="sales">Sales</button>
+  <button data-tab="sales">Insights</button>
   <button data-tab="customers">Customers</button>
   <button data-tab="offers">Offers</button>
   <button data-tab="menu">Menu</button>
+  <button data-tab="site">Website</button>
   <button data-tab="settings">Settings</button>
  </nav>
  <main id="main"></main>
@@ -220,12 +234,12 @@ $("#loginF").addEventListener("submit",async e=>{e.preventDefault();$("#lerr").t
 $("#logout").onclick=async()=>{await api("logout",{}).catch(()=>{});S.status.authed=false;stopPoll();showLogin()};
 
 function showApp(){$("#loginV").hidden=true;$("#appV").hidden=false;$("#sound").textContent=S.sound?"🔔 On":"🔕 Off";
- const t=(location.hash.slice(1)||"orders");go(["orders","pos","sales","customers","offers","menu","settings"].includes(t)?t:"orders");startPoll()}
+ const t=(location.hash.slice(1)||"orders");go(["orders","pos","sales","customers","offers","menu","site","settings"].includes(t)?t:"orders");startPoll()}
 $("#sound").onclick=()=>{S.sound=!S.sound;localStorage.setItem("wsa-sound",S.sound?"on":"off");$("#sound").textContent=S.sound?"🔔 On":"🔕 Off";if(S.sound)beep()};
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(b)go(b.dataset.tab)});
 function go(tab){S.tab=tab;history.replaceState(null,"","#"+tab);document.querySelectorAll("#tabs [data-tab]").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===tab?"page":"false"));render();scrollTo(0,0)}
 function render(){const M=$("#main");const banner=S.status&&!S.status.db?`<p class="banner">The order database is not connected yet, so nothing can be saved. In Vercel, open Storage → Upstash Redis → Create, connect it to this project, then redeploy.</p>`:"";
- ({orders:rOrders,pos:rPos,sales:rSales,customers:rCustomers,offers:rOffers,menu:rMenu,settings:rSettings})[S.tab](M,banner)}
+ ({orders:rOrders,pos:rPos,sales:rSales,customers:rCustomers,offers:rOffers,menu:rMenu,site:rSite,settings:rSettings})[S.tab](M,banner)}
 
 /* ---------- live polling ---------- */
 let pollT=null;
@@ -281,14 +295,14 @@ async function invoice(o,kitchen){const s=await ensureSettings();
   <table>${o.lines.map(l=>`<tr><td>${l.q} × ${esc(l.en)}${(l.ad||[]).length?`<br><small class="muted">+ ${l.ad.map(esc).join(", ")}</small>`:""}<br><small class="muted">@ ${tk(l.unit)}</small></td><td class="n">${tk(l.amt)}</td></tr>`).join("")}</table><hr>
   <table><tr><td>Subtotal</td><td class="n">${tk(o.sub)}</td></tr>${o.vat?`<tr><td>VAT</td><td class="n">${tk(o.vat)}</td></tr>`:""}${o.fee?`<tr><td>Delivery</td><td class="n">${tk(o.fee)}</td></tr>`:""}${o.disc?`<tr><td>Discount</td><td class="n">− ${tk(o.disc)}</td></tr>`:""}<tr class="big"><td>Total</td><td class="n">${tk(o.total)}</td></tr><tr><td>Payment</td><td class="n">${PAY[o.pay]} · ${o.paid?"Paid":"Due"}</td></tr></table><hr><p class="c">${esc(s.footer)}</p></div>`;
  $("#invDlg").showModal()}
-$("#invClose").onclick=()=>$("#invDlg").close();$("#invPrint").onclick=()=>print();
+$("#invClose").onclick=()=>closeDlg();$("#invDlg").addEventListener("close",()=>{$("#invDlg").classList.remove("wide");document.querySelector(".dact").hidden=false});$("#invPrint").onclick=()=>print();
 
 /* ---------- new order (counter) ---------- */
 async function ensureMenu(){if(!S.menu)S.menu=await api("menu");return S.menu}
 async function rPos(M,banner){M.innerHTML=banner+`<p class="muted">Loading menu…</p>`;try{await ensureMenu();await ensureSettings()}catch(e){M.innerHTML=banner+`<p class="empty">${esc(e.message)}</p>`;return}posDraw(M,banner)}
 function posTotals(){const P=S.pos,s=S.settings||{};const sub=P.lines.reduce((a,l)=>a+l.q*l.p,0),vat=Math.round(sub*(+s.vatRate||0)),fee=P.type==="deliv"?+s.deliveryFee||0:0,disc=Math.min(sub,+P.disc||0);return{sub,vat,fee,disc,tot:sub+vat+fee-disc}}
 function posDraw(M,banner){M=M||$("#main");banner=banner??"";const P=S.pos,q=P.q.toLowerCase();const x=posTotals();
- const items=S.menu.items.filter(i=>!q||i.en.toLowerCase().includes(q)||i.bn.includes(q));
+ const items=S.menu.items.filter(i=>!i.hide).filter(i=>!q||i.en.toLowerCase().includes(q)||i.bn.includes(q));
  M.innerHTML=banner+`<div class="head"><h2>New order</h2><span class="muted">For walk-in and phone orders. It goes into today's sales.</span></div>
  <div class="pos"><div><input id="pq" placeholder="Search dishes" value="${esc(P.q)}" style="margin:0 0 10px"><div class="mgrid">${items.map(i=>`<button class="mi" data-padd="${i.id}" ${i.off?"disabled":""}><b>${esc(i.en)}</b><span>${i.off?"Sold out":tk(i.p)}</span></button>`).join("")}</div></div>
  <div class="panel ticket"><h3>Ticket</h3>${P.lines.length?P.lines.map((l,k)=>`<div class="row" style="justify-content:space-between;padding:4px 0"><span style="flex:1">${esc(l.en)}<br><small class="muted">${tk(l.p)}</small></span><span class="qty"><button data-pq="${k}:-1">−</button><span>${l.q}</span><button data-pq="${k}:1">+</button></span><b style="width:70px;text-align:right">${tk(l.p*l.q)}</b></div>`).join(""):`<p class="muted">Tap dishes to add them.</p>`}
@@ -312,34 +326,73 @@ async function posCreate(){posRead();const P=S.pos;
   toast("Order "+order.code+" created");S.pos={lines:[],type:P.type,pay:"cash",table:"",name:"",phone:"",optIn:false,disc:0,q:""};posDraw();invoice(order);tick()}
  catch(e){toast(e.message)}}
 
-/* ---------- sales ---------- */
+/* ---------- insights ---------- */
 async function rSales(M,banner){
  const to=S.range==="custom"?S.sto||dayOf():dayOf();const from=S.range==="custom"?S.sfrom||addDays(to,-6):addDays(to,-(+S.range-1));
  M.innerHTML=banner+salesHead(from,to)+`<p class="muted">Loading…</p>`;
- try{const [j]=await Promise.all([api("sales",null,`&from=${from}&to=${to}`),ensureMenu()]);S.sales=j;drawSales(M,banner,j)}catch(e){M.innerHTML=banner+salesHead(from,to)+`<p class="empty">${esc(e.message)}</p>`}}
-function salesHead(from,to){return `<div class="head"><h2>Sales</h2><div class="row">${[["1","Today"],["7","7 days"],["30","30 days"],["custom","Custom"]].map(([k,l])=>`<button class="pill" data-range="${k}" aria-pressed="${S.range===k}">${l}</button>`).join("")}
+ try{const j=await api("sales",null,`&from=${from}&to=${to}`);S.sales=j;drawSales(M,banner,j)}catch(e){M.innerHTML=banner+salesHead(from,to)+`<p class="empty">${esc(e.message)}</p>`}}
+function salesHead(from,to){return `<div class="head"><h2>Business insights</h2><div class="row">${[["1","Today"],["7","7 days"],["30","30 days"],["90","90 days"],["custom","Custom"]].map(([k,l])=>`<button class="pill" data-range="${k}" aria-pressed="${S.range===k}">${l}</button>`).join("")}
  ${S.range==="custom"?`<input type="date" id="sfrom" value="${from}" style="width:auto"> – <input type="date" id="sto" value="${to}" style="width:auto">`:""}</div></div>`}
-function drawSales(M,banner,j){const D=j.daily,sum=k=>D.reduce((a,d)=>a+(+d[k]||0),0);
- const gross=sum("gross"),orders=sum("orders"),canc=sum("cancelled");
- const names=Object.fromEntries((S.menu?.items||[]).map(i=>[i.id,i]));
- const top=Object.entries(j.items).filter(([,q])=>q>0).sort((a,b)=>b[1]-a[1]).slice(0,10);
- const maxQ=top[0]?.[1]||1;
- const meters=(pref,labels)=>{const rows=Object.keys(labels).map(k=>[labels[k],sum(pref+k)]);const mx=Math.max(1,...rows.map(r=>r[1]));return rows.map(([l,v])=>`<div class="meter"><span>${l}</span><span class="tr"><i style="width:${Math.max(v?2:0,v/mx*100)}%"></i></span><b>${tk(v)}</b></div>`).join("")};
- M.innerHTML=banner+salesHead(j.from,j.to)+`<div class="kpis"><div class="kpi red"><span>Sales</span><b>${tk(gross)}</b></div><div class="kpi"><span>Orders</span><b>${orders}</b></div><div class="kpi"><span>Average order</span><b>${tk(orders?gross/orders:0)}</b></div><div class="kpi"><span>Cancelled</span><b>${canc}</b></div></div>
- ${D.length>1?`<div class="panel"><h3>Sales by day</h3><div class="chart" id="chart">${barChart(D)}<div class="tip" id="tip"></div></div></div>`:""}
- <div class="cols"><div class="panel"><h3>By order type</h3>${meters("t_",TYPE)}</div><div class="panel"><h3>By payment</h3>${meters("p_",PAY)}</div></div>
- <div class="cols"><div class="panel"><h3>Top dishes</h3>${top.length?top.map(([id,q])=>`<div class="meter" style="grid-template-columns:1fr 90px 50px"><span>${esc(names[id]?.en||id)}</span><span class="tr"><i style="width:${q/maxQ*100}%"></i></span><b>${q}</b></div>`).join(""):`<p class="muted">No dishes sold in this period.</p>`}</div>
- <div class="panel"><div class="row" style="justify-content:space-between;margin:0 0 10px"><h3 style="margin:0">Daily table</h3><button class="btn sm" id="scsv">Download CSV</button></div><div class="scroll"><table class="tbl"><thead><tr><th>Day</th><th class="n">Orders</th><th class="n">Sales</th><th class="n">Cash</th><th class="n">bKash</th><th class="n">Card</th></tr></thead><tbody>${D.slice().reverse().map(d=>`<tr><td>${niceDay(d.day)}</td><td class="n">${+d.orders||0}</td><td class="n">${tk(d.gross)}</td><td class="n">${tk(d.p_cash)}</td><td class="n">${tk(d.p_bkash)}</td><td class="n">${tk(d.p_card)}</td></tr>`).join("")}</tbody></table></div></div></div>`;
- const ch=$("#chart");if(ch){ch.addEventListener("pointermove",e=>{const r=e.target.closest("[data-i]");const tip=$("#tip");if(!r){tip.style.opacity=0;return}const d=D[+r.dataset.i];const b=ch.getBoundingClientRect(),rb=r.getBoundingClientRect();tip.innerHTML=`<b>${niceDay(d.day)}</b> · ${tk(d.gross)} · ${+d.orders||0} orders`;tip.style.left=(rb.left+rb.width/2-b.left)+"px";tip.style.top=(rb.top-b.top+ (+r.dataset.y))+"px";tip.style.opacity=1});ch.addEventListener("pointerleave",()=>$("#tip").style.opacity=0)}}
-function barChart(D){const W=900,H=240,pl=56,pb=26,pt=10,iw=W-pl-8,ih=H-pb-pt;const mx=Math.max(100,...D.map(d=>+d.gross||0));const step=niceStep(mx/4);const top=Math.ceil(mx/step)*step;
- const bw=iw/D.length,gap=Math.min(8,bw*.25);let g="";
+const pct=(a,b)=>b?Math.round((a-b)/b*100):null;
+function delta(a,b,lowerBetter){const p=pct(a,b);if(p===null)return `<small class="dl">no earlier data</small>`;const up=p>=0,good=lowerBetter?!up:up;return `<small class="dl ${p===0?"":good?"up":"down"}">${up?"▲":"▼"} ${Math.abs(p)}% vs previous</small>`}
+const H12=h=>{const s=h%12||12;return s+(h<12?" am":" pm")};
+function drawSales(M,banner,j){const T=j.total,P=j.prev.total,D=j.daily;
+ const gross=T.gross||0,orders=T.orders||0,avg=orders?gross/orders:0,pAvg=(P.orders?P.gross/P.orders:0);
+ const cNew=T.c_new||0,cRet=T.c_ret||0,retShare=cNew+cRet?Math.round(cRet/(cNew+cRet)*100):null;
+ const canc=T.cancelled||0,cancRate=orders+canc?Math.round(canc/(orders+canc)*100):0;
+ const names=Object.fromEntries(j.dishes.map(d=>[d.id,d]));
+ // dishes
+ const dish=Object.keys({...j.items,...j.itemrev}).map(id=>({id,en:names[id]?.en||id,q:j.items[id]||0,r:j.itemrev[id]||0})).filter(d=>d.q>0).sort((a,b)=>b.r-a.r);
+ const slow=j.dishes.filter(d=>!d.off&&!(j.items[d.id]>0));
+ const totRev=dish.reduce((a,d)=>a+d.r,0)||1;
+ // hours
+ const hours=[];{let lo=11,hi=23;for(let h=0;h<24;h++)if(j.hours["g"+h]||j.hours["c"+h]){lo=Math.min(lo,h);hi=Math.max(hi,h)}const any=Object.keys(j.hours||{}).length;if(any)for(let h=lo;h<=hi;h++)hours.push({h,g:j.hours["g"+h]||0,c:j.hours["c"+h]||0})}
+ const peak=hours.slice().sort((a,b)=>b.g-a.g)[0];
+ // weekdays (average per weekday)
+ const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];const wd=WD.map(()=>({g:0,n:0}));D.forEach(d=>{const w=new Date(d.day+"T00:00:00Z").getUTCDay();wd[w].g+=d.gross||0;wd[w].n++});
+ const wavg=wd.map((x,i)=>({d:WD[i],v:x.n?x.g/x.n:0,n:x.n})).filter(x=>x.n);
+ const avgDay=D.length?gross/D.length:0;
+ const best=wavg.slice().sort((a,b)=>b.v-a.v)[0],worst=wavg.slice().sort((a,b)=>a.v-b.v)[0];
+ // tables
+ const tables=Object.entries(j.tables).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,8);
+ // goal
+ const goal=j.goal,todayG=j.today.gross||0;
+ // tips
+ const tips=[];
+ const pg=pct(gross,P.gross||0);
+ if(pg!==null)tips.push(pg>=0?`Sales are up <b>${pg}%</b> on the previous ${D.length} days. Keep doing what's working.`:`Sales are down <b>${-pg}%</b> on the previous ${D.length} days. Try an offer to bring guests back (Offers tab).`);
+ if(peak)tips.push(`Your busiest hour is <b>${H12(peak.h)}–${H12((peak.h+1)%24)}</b>. Have extra hands in the kitchen then, and prep ahead an hour before.`);
+ if(best&&worst&&wavg.length>=4&&best.d!==worst.d&&worst.v<best.v*.8)tips.push(`<b>${best.d}</b> is your best day and <b>${worst.d}</b> your slowest. A “${worst.d} special” offer can fill the quiet day.`);
+ if(dish[0])tips.push(`<b>${esc(dish[0].en)}</b> brings in ${Math.round(dish[0].r/totRev*100)}% of dish sales. Keep it on the home page and never let it run out.`);
+ if(slow.length&&D.length>=7)tips.push(`<b>${slow.length}</b> dish${slow.length>1?"es":""} sold nothing in this period (${slow.slice(0,3).map(d=>esc(d.en)).join(", ")}${slow.length>3?"…":""}). Promote, re-price or remove them in Menu.`);
+ if(retShare!==null)tips.push(retShare<30?`Only <b>${retShare}%</b> of orders with a phone number come from returning guests. Send a “we miss you” offer to lapsed customers.`:`<b>${retShare}%</b> of orders come from returning guests. Reward regulars with an offer.`);
+ if(avg&&avg<800)tips.push(`Average order is <b>${tk(avg)}</b>. Suggest a drink or dessert with every order to lift it.`);
+ if(cancRate>=8)tips.push(`<b>${cancRate}%</b> of orders were cancelled. Check whether dishes ran out or waits were too long.`);
+ if(!goal)tips.push(`Set a daily sales goal in Settings to track progress here every day.`);
+ const kpi=(l,v,d,cls="")=>`<div class="kpi ${cls}"><span>${l}</span><b>${v}</b>${d||""}</div>`;
+ M.innerHTML=banner+salesHead(j.from,j.to)+
+ `<div class="kpis">${kpi("Sales",tk(gross),delta(gross,P.gross||0),"red")}${kpi("Orders",orders,delta(orders,P.orders||0))}${kpi("Average order",tk(avg),delta(avg,pAvg))}${kpi("Per day",tk(avgDay))}${kpi("New customers",cNew,delta(cNew,P.c_new||0))}${kpi("Returning",retShare===null?"–":retShare+"%")}${kpi("Cancelled",cancRate+"%",delta(canc,P.cancelled||0,true))}</div>`+
+ (goal?`<div class="panel"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Today's goal</h3><b>${tk(todayG)} of ${tk(goal)}</b></div><div class="goal"><i style="width:${Math.min(100,todayG/goal*100)}%"></i></div><small class="muted">${todayG>=goal?"Goal reached. Well done!":tk(goal-todayG)+" to go today."}</small></div>`:"")+
+ `<div class="panel tips"><h3>What to do next</h3><ul>${tips.map(t=>`<li>${t}</li>`).join("")}</ul></div>`+
+ (D.length>1?`<div class="panel"><h3>Sales by day</h3><div class="chart" data-ch="day">${barChart(D.map(d=>({k:niceDay(d.day),v:d.gross||0,t:`<b>${niceDay(d.day)}</b> · ${tk(d.gross)} · ${+d.orders||0} orders`})),"Sales by day")}<div class="tip"></div></div></div>`:"")+
+ `<div class="cols"><div class="panel"><h3>Busiest hours</h3>${hours.length?`<div class="chart" data-ch="hr">${barChart(hours.map(x=>({k:H12(x.h),v:x.g,t:`<b>${H12(x.h)}</b> · ${tk(x.g)} · ${x.c} orders`})),"Sales by hour")}<div class="tip"></div></div>`:`<p class="muted">No orders yet.</p>`}</div>
+ <div class="panel"><h3>Average sales by weekday</h3>${wavg.length?meterRows(wavg.map(x=>[x.d,x.v])):`<p class="muted">No data yet.</p>`}<small class="muted">Based on ${D.length} day${D.length>1?"s":""}.</small></div></div>`+
+ `<div class="cols"><div class="panel"><h3>Best-selling dishes</h3>${dish.length?`<div class="scroll"><table class="tbl"><thead><tr><th>Dish</th><th class="n">Sold</th><th class="n">Revenue</th><th class="n">Share</th></tr></thead><tbody>${dish.slice(0,12).map(d=>`<tr><td>${esc(d.en)}</td><td class="n">${d.q}</td><td class="n">${tk(d.r)}</td><td class="n">${Math.round(d.r/totRev*100)}%</td></tr>`).join("")}</tbody></table></div>`:`<p class="muted">No dishes sold in this period.</p>`}</div>
+ <div class="panel"><h3>Not selling</h3>${slow.length?`<p class="muted" style="margin-top:0">On the menu but no orders in this period.</p><div class="row">${slow.map(d=>`<span class="tag">${esc(d.en)}</span>`).join("")}</div>`:`<p class="muted">Every dish sold at least once. 🎉</p>`}</div></div>`+
+ `<div class="cols"><div class="panel"><h3>By order type</h3>${meterRows(Object.entries(TYPE).map(([k,l])=>[l,T["t_"+k]||0]),true)}</div><div class="panel"><h3>By payment</h3>${meterRows(Object.entries(PAY).map(([k,l])=>[l,T["p_"+k]||0]),true)}</div>
+ <div class="panel"><h3>Top tables</h3>${tables.length?meterRows(tables.map(([t,v])=>["Table "+esc(t),v]),true):`<p class="muted">No dine-in orders yet.</p>`}</div></div>`+
+ `<div class="panel"><div class="row" style="justify-content:space-between;margin:0 0 10px"><h3 style="margin:0">Daily table</h3><button class="btn sm" id="scsv">Download CSV</button></div><div class="scroll"><table class="tbl"><thead><tr><th>Day</th><th class="n">Orders</th><th class="n">Sales</th><th class="n">Avg order</th><th class="n">Dine-in</th><th class="n">Takeaway</th><th class="n">Delivery</th><th class="n">Cash</th><th class="n">bKash</th><th class="n">Card</th></tr></thead><tbody>${D.slice().reverse().map(d=>`<tr><td>${niceDay(d.day)}</td><td class="n">${+d.orders||0}</td><td class="n">${tk(d.gross)}</td><td class="n">${tk(d.orders?d.gross/d.orders:0)}</td><td class="n">${tk(d.t_dine)}</td><td class="n">${tk(d.t_take)}</td><td class="n">${tk(d.t_deliv)}</td><td class="n">${tk(d.p_cash)}</td><td class="n">${tk(d.p_bkash)}</td><td class="n">${tk(d.p_card)}</td></tr>`).join("")}</tbody></table></div></div>`;
+ M.querySelectorAll(".chart").forEach(ch=>{const tip=ch.querySelector(".tip");ch.addEventListener("pointermove",e=>{const r=e.target.closest("[data-i]");if(!r){tip.style.opacity=0;return}const b=ch.getBoundingClientRect(),rb=r.getBoundingClientRect();tip.innerHTML=r.dataset.t;tip.style.left=(rb.left+rb.width/2-b.left)+"px";tip.style.top=(rb.top-b.top+(+r.dataset.y)*rb.height/ch._ih)+"px";tip.style.opacity=1});ch._ih=+ch.querySelector("svg").dataset.ih;ch.addEventListener("pointerleave",()=>tip.style.opacity=0)})}
+function meterRows(rows,money){const mx=Math.max(1,...rows.map(r=>r[1]));return rows.map(([l,v])=>`<div class="meter"><span>${l}</span><span class="tr"><i style="width:${Math.max(v?2:0,v/mx*100)}%"></i></span><b>${tk(v)}</b></div>`).join("")}
+function barChart(rows,label){const W=900,H=240,pl=56,pb=26,pt=10,iw=W-pl-8,ih=H-pb-pt;const mx=Math.max(100,...rows.map(d=>d.v));const step=niceStep(mx/4);const top=Math.ceil(mx/step)*step;
+ const bw=iw/rows.length,gap=Math.min(8,bw*.25);let g="";
  for(let v=0;v<=top;v+=step){const y=pt+ih-v/top*ih;g+=`<line x1="${pl}" x2="${W-8}" y1="${y}" y2="${y}" stroke="#EBD5B3" stroke-width="1"/><text x="${pl-8}" y="${y+4}" text-anchor="end" font-size="12" fill="#6d5a4c">${v>=1000?(v/1000)+"k":v}</text>`}
- const every=Math.ceil(D.length/10);
- D.forEach((d,i)=>{const v=+d.gross||0,h=v/top*ih,x=pl+i*bw+gap/2,w=Math.max(2,bw-gap),y=pt+ih-h;
-  g+=`<g data-i="${i}" data-y="${y-pt}"><rect x="${pl+i*bw}" y="${pt}" width="${bw}" height="${ih}" fill="transparent"/>${h>0?`<path d="M${x} ${pt+ih}V${y+Math.min(4,h)}q0-4 4-4h${w-8}q4 0 4 4V${pt+ih}Z" fill="#D92D20"/>`:""}</g>`;
-  if(i%every===0)g+=`<text x="${pl+i*bw+bw/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="#6d5a4c">${niceDay(d.day)}</text>`});
+ const every=Math.ceil(rows.length/10);
+ rows.forEach((d,i)=>{const h=d.v/top*ih,x=pl+i*bw+gap/2,w=Math.max(2,bw-gap),y=pt+ih-h;
+  g+=`<g data-i="${i}" data-y="${y-pt}" data-t="${esc(d.t)}"><rect x="${pl+i*bw}" y="${pt}" width="${bw}" height="${ih}" fill="transparent"/>${h>0?`<path d="M${x} ${pt+ih}V${y+Math.min(4,h)}q0-4 4-4h${w-8}q4 0 4 4V${pt+ih}Z" fill="#D92D20"/>`:""}</g>`;
+  if(i%every===0)g+=`<text x="${pl+i*bw+bw/2}" y="${H-6}" text-anchor="middle" font-size="12" fill="#6d5a4c">${d.k}</text>`});
  g+=`<line x1="${pl}" x2="${W-8}" y1="${pt+ih}" y2="${pt+ih}" stroke="#1E1411" stroke-width="1.5"/>`;
- return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Sales by day">${g}</svg>`}
+ return `<svg viewBox="0 0 ${W} ${H}" data-ih="${ih}" role="img" aria-label="${label}">${g}</svg>`}
 function niceStep(x){const p=Math.pow(10,Math.floor(Math.log10(x)));const n=x/p;return (n<=1?1:n<=2?2:n<=5?5:10)*p}
 function csv(rows){return rows.map(r=>r.map(v=>{v=String(v??"");return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(",")).join("\n")}
 function download(name,text){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+text],{type:"text/csv"}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
@@ -367,15 +420,59 @@ function drawOffers(M,banner){M=M||$("#main");banner=banner??"";const msg=S.omsg
  `<p class="banner" style="font-weight:500">Automatic SMS isn't connected yet. You can still send from your phone: copy the numbers, or open your SMS app with them filled in.</p><div class="row"><button class="btn red" id="ocopy" ${aud.length?"":"disabled"}>Copy numbers + message</button><a class="btn" id="osms" href="sms:${aud.map(c=>"+"+c.phone).join(",")}?body=${encodeURIComponent(msg)}">Open SMS app</a><button class="btn ghost" id="olog" ${aud.length&&msg.trim()?"":"disabled"}>Mark as sent</button></div>`}</div>
  <div class="panel"><h3>Sent offers</h3>${(S.offers||[]).length?S.offers.map(o=>`<div style="padding:8px 0;border-bottom:1px solid var(--line)"><small class="muted">${dateOf(o.ts)} ${timeOf(o.ts)} · ${esc(AUD[o.audience]||o.audience)} · ${o.manual?o.count+" sent by phone":o.sent+" of "+o.count+" sent"}</small><p style="margin:2px 0">${esc(o.message)}</p>${(o.errors||[]).length?`<small style="color:var(--red2)">Problem: ${esc(o.errors.join("; "))}</small>`:""}</div>`).join(""):`<p class="muted">Nothing sent yet.</p>`}</div></div>`}
 
-/* ---------- menu ---------- */
-async function rMenu(M,banner){M.innerHTML=banner+`<p class="muted">Loading…</p>`;try{S.menu=await api("menu")}catch(e){M.innerHTML=banner+`<p class="empty">${esc(e.message)}</p>`;return}
- const cats={};S.menu.items.forEach(i=>(cats[i.cat]=cats[i.cat]||[]).push(i));
- M.innerHTML=banner+`<div class="head"><h2>Menu</h2><div class="row"><span class="muted">Change prices or mark dishes sold out. The website updates within a minute.</span><button class="btn red" id="msave">Save changes</button></div></div>`+
- Object.entries(cats).map(([c,list])=>`<div class="panel"><h3 style="text-transform:capitalize">${esc(c)}</h3>${list.map(i=>`<div class="mrow"><span><b>${esc(i.en)}</b><br><small class="muted">${esc(i.bn)}${i.p!==i.base?" · usual price "+tk(i.base):""}</small></span><input inputmode="numeric" data-mp="${i.id}" value="${i.p}" aria-label="Price of ${esc(i.en)}"><label class="switch"><input type="checkbox" data-moff="${i.id}" ${i.off?"checked":""}> Sold out</label></div>`).join("")}</div>`).join("")}
-async function saveMenu(){const changes=S.menu.items.map(i=>{const p=+document.querySelector(`[data-mp="${i.id}"]`).value,off=document.querySelector(`[data-moff="${i.id}"]`).checked;return p!==i.p||off!==i.off?{id:i.id,p,off}:null}).filter(Boolean);
- if(!changes.length){toast("Nothing changed");return}
- try{S.menu=await api("setmenu",{changes});toast("Menu saved");render()}catch(e){toast(e.message)}}
+/* ---------- menu manager ---------- */
+async function rMenu(M,banner){M.innerHTML=banner+`<p class="muted">Loading…</p>`;try{S.menu=await api("menu")}catch(e){M.innerHTML=banner+`<p class="empty">${esc(e.message)}</p>`;return}drawMenu(M,banner)}
+function drawMenu(M,banner){M=M||$("#main");banner=banner??"";const q=(S.mq||"").toLowerCase(),fc=S.mcat||"all";
+ const cats=S.menu.CATS;const list=S.menu.items.filter(i=>(fc==="all"||i.cat===fc)&&(!q||i.en.toLowerCase().includes(q)||i.bn.includes(q)));
+ const n=k=>S.menu.items.filter(k).length;
+ M.innerHTML=banner+`<div class="head"><h2>Menu</h2><button class="btn red" data-edit="">+ Add dish</button></div>
+ <div class="kpis"><div class="kpi"><span>Dishes on the menu</span><b>${n(i=>!i.hide)}</b></div><div class="kpi"><span>Sold out now</span><b>${n(i=>i.off&&!i.hide)}</b></div><div class="kpi"><span>Hidden</span><b>${n(i=>i.hide)}</b></div><div class="kpi"><span>Your new dishes</span><b>${n(i=>i.custom)}</b></div></div>
+ <div class="row" style="margin:0 0 12px"><input id="mq" placeholder="Search dishes" value="${esc(S.mq||"")}" style="width:220px">${[{id:"all",en:"All"},...cats].map(c=>`<button class="pill" data-mcat="${c.id}" aria-pressed="${fc===c.id}">${esc(c.en)}</button>`).join("")}</div>
+ <p class="muted" style="margin:0 0 10px">Price changes and switches save on their own. Press <b>Edit</b> for names, descriptions, photo and category. The website updates within a minute.</p>
+ <div class="panel" style="padding:6px 16px">${list.map(i=>`<div class="mrow2${i.hide?" hid":""}"><span class="mth">${i.img?`<img src="${esc(i.img)}" alt="">`:`<span>${esc(i.en.slice(0,1))}</span>`}</span>
+  <span><b>${esc(i.en)}</b> ${i.custom?'<span class="tag">New</span>':i.edited?'<span class="tag">Edited</span>':""}${i.pop?' <span class="tag">Popular</span>':""}<br><small class="muted">${esc(i.bn)} · ${esc((cats.find(c=>c.id===i.cat)||{}).en||i.cat)}${!i.custom&&i.p!==i.base?" · usual "+tk(i.base):""}</small></span>
+  <input inputmode="numeric" data-mp="${i.id}" value="${i.p}" aria-label="Price of ${esc(i.en)}">
+  <span class="mact"><label class="switch"><input type="checkbox" data-moff="${i.id}" ${i.off?"checked":""}> Sold out</label>
+  <label class="switch"><input type="checkbox" data-mhide="${i.id}" ${i.hide?"checked":""}> Hidden</label>
+  <button class="btn sm" data-edit="${i.id}">Edit</button></span></div>`).join("")||`<p class="muted">No dishes match.</p>`}</div>`}
+async function quickMenu(t){const id=t.dataset.mp||t.dataset.moff||t.dataset.mhide;const i=S.menu.items.find(x=>x.id===id);if(!i)return;const c={id,p:i.p,off:!!i.off,hide:!!i.hide};
+ if(t.dataset.mp){c.p=parseInt(t.value);if(!(c.p>0)){toast("Enter a price above 0");t.value=i.p;return}}if(t.dataset.moff)c.off=t.checked;if(t.dataset.mhide)c.hide=t.checked;
+ try{S.menu=await api("setmenu",{changes:[c]});toast(t.dataset.mp?`${i.en} now ${tk(c.p)}`:t.dataset.moff?(c.off?`${i.en} marked sold out`:`${i.en} back on sale`):(c.hide?`${i.en} hidden from the website`:`${i.en} shown on the website`))}catch(e){toast(e.message)}drawMenu()}
+function dishForm(id){const i=id?S.menu.items.find(x=>x.id===id):{en:"",bn:"",de:"",db:"",cat:S.menu.CATS[0]?.id,p:"",s:0,v:false,pop:false,img:"",custom:true};S.dish={id:id||"",photo:undefined,img:i.img};
+ $("#invBody").innerHTML=`<form class="inv dform" id="dishF"><h2 style="text-align:left">${id?"Edit dish":"Add a dish"}</h2>
+ <div class="dph" id="dph">${i.img?`<img src="${esc(i.img)}" alt="">`:`<span class="muted">No photo yet. The website shows a drawing instead.</span>`}</div>
+ <div class="row" style="margin:6px 0 12px"><label class="btn sm" for="dfile" style="cursor:pointer">Upload photo</label><input type="file" id="dfile" accept="image/*" hidden><button type="button" class="btn ghost sm" id="dnophoto">Remove photo</button></div>
+ <div class="row"><div class="fld" style="flex:1"><label for="d_en">Name (English)</label><input id="d_en" required maxlength="60" value="${esc(i.en)}"></div><div class="fld" style="flex:1"><label for="d_bn">Name (Bangla)</label><input id="d_bn" maxlength="60" value="${esc(i.bn)}"></div></div>
+ <div class="fld"><label for="d_de">Description (English)</label><textarea id="d_de" maxlength="240" style="min-height:64px">${esc(i.de)}</textarea></div>
+ <div class="fld"><label for="d_db">Description (Bangla)</label><textarea id="d_db" maxlength="240" style="min-height:64px">${esc(i.db)}</textarea></div>
+ <div class="row"><div class="fld" style="flex:1"><label for="d_cat">Category</label><select id="d_cat">${S.menu.CATS.map(c=>`<option value="${c.id}" ${c.id===i.cat?"selected":""}>${esc(c.en)}</option>`).join("")}</select></div><div class="fld" style="flex:1"><label for="d_p">Price ৳</label><input id="d_p" inputmode="numeric" required value="${i.p}"></div><div class="fld" style="flex:1"><label for="d_s">Spice</label><select id="d_s">${["None","Mild","Hot","Very hot"].map((l,k)=>`<option value="${k}" ${+i.s===k?"selected":""}>${l}</option>`).join("")}</select></div></div>
+ <div class="row" style="margin:0 0 6px"><label class="chk"><input type="checkbox" id="d_v" ${i.v?"checked":""}> Vegetarian</label><label class="chk"><input type="checkbox" id="d_pop" ${i.pop?"checked":""}> Popular (shows in Chef's picks)</label><label class="chk"><input type="checkbox" id="d_off" ${i.off?"checked":""}> Sold out</label><label class="chk"><input type="checkbox" id="d_hide" ${i.hide?"checked":""}> Hidden</label></div>
+ <p class="err" id="derr"></p>
+ <div class="row" style="justify-content:space-between"><span>${id?`<button type="button" class="btn ghost sm" id="ddel" style="color:var(--red2)">${i.custom?"Delete dish":"Undo all my changes"}</button>`:""}</span><span class="row"><button type="button" class="btn" id="dcancel">Cancel</button><button class="btn red">Save dish</button></span></div></form>`;
+ document.querySelector(".dact").hidden=true;$("#invDlg").classList.add("wide");$("#invDlg").showModal()}
+function photoToDataUrl(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const m=640,sc=Math.min(1,m/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext("2d").drawImage(img,0,0,c.width,c.height);let q=.82,u=c.toDataURL("image/webp",q);while(u.length>380000&&q>.4){q-=.12;u=c.toDataURL("image/webp",q)}if(!u.startsWith("data:image/webp"))u=c.toDataURL("image/jpeg",.8);URL.revokeObjectURL(img.src);res(u)};img.onerror=()=>rej(new Error("That file isn't a photo we can read"));img.src=URL.createObjectURL(file)})}
+async function saveDish(){const g=id=>$("#"+id);const b={id:S.dish.id,en:g("d_en").value,bn:g("d_bn").value,de:g("d_de").value,db:g("d_db").value,cat:g("d_cat").value,p:g("d_p").value,s:g("d_s").value,v:g("d_v").checked,pop:g("d_pop").checked,off:g("d_off").checked,hide:g("d_hide").checked};
+ if(S.dish.photo!==undefined)b.photo=S.dish.photo;
+ try{S.menu=await api("savedish",b);closeDlg();toast("Dish saved");drawMenu()}catch(e){$("#derr").textContent=e.message}}
+function closeDlg(){$("#invDlg").close();$("#invDlg").classList.remove("wide");document.querySelector(".dact").hidden=false}
 
+/* ---------- website controls ---------- */
+async function rSite(M,banner){M.innerHTML=banner+`<p class="muted">Loading…</p>`;let s;try{s=(await api("site")).site}catch(e){M.innerHTML=banner+`<p class="empty">${esc(e.message)}</p>`;return}
+ M.innerHTML=banner+`<div class="head"><h2>Website</h2><a class="btn" href="/" target="_blank" rel="noopener">Open website</a></div><form id="siteF"><div class="cols">
+ <div class="panel"><h3>Online ordering</h3><label class="switch" style="font-size:16px"><input type="checkbox" id="w_ord" ${s.ordering?"checked":""}> Taking online orders</label>
+ <p class="muted" style="font-size:14px">Turn this off when the kitchen is too busy or closed. Guests can still see the menu.</p>
+ <div class="fld"><label for="w_pen">Message when paused (English)</label><input id="w_pen" value="${esc(s.pauseMsg.en)}"></div><div class="fld"><label for="w_pbn">Message when paused (Bangla)</label><input id="w_pbn" value="${esc(s.pauseMsg.bn)}"></div>
+ <label>Order types guests can choose</label><div class="row">${Object.entries(TYPE).map(([k,l])=>`<label class="switch"><input type="checkbox" id="w_t_${k}" ${s.types[k]?"checked":""}> ${l}</label>`).join("")}</div></div>
+ <div class="panel"><h3>Announcement bar</h3><label class="switch" style="font-size:16px"><input type="checkbox" id="w_bon" ${s.banner.on?"checked":""}> Show at the top of the website</label>
+ <p class="muted" style="font-size:14px">For news like “Free delivery this weekend” or “Closed on Friday for Eid”.</p>
+ <div class="fld"><label for="w_ben">Text (English)</label><input id="w_ben" maxlength="140" value="${esc(s.banner.en)}"></div><div class="fld"><label for="w_bbn">Text (Bangla)</label><input id="w_bbn" maxlength="140" value="${esc(s.banner.bn)}"></div></div>
+ <div class="panel"><h3>Contact and opening hours</h3><p class="muted" style="font-size:14px;margin-top:0">Shown in the Visit section and used for WhatsApp orders. Leave a box empty to keep what's on the site now.</p>
+ <div class="row"><div class="fld" style="flex:1"><label for="w_ph">Phone shown</label><input id="w_ph" value="${esc(s.phone)}" placeholder="+880 1XXX-XXXXXX"></div><div class="fld" style="flex:1"><label for="w_wa">WhatsApp number</label><input id="w_wa" inputmode="numeric" value="${esc(s.whatsapp)}" placeholder="8801XXXXXXXXX"></div></div>
+ <div class="fld"><label for="w_aen">Address (English)</label><input id="w_aen" value="${esc(s.address.en)}"></div><div class="fld"><label for="w_abn">Address (Bangla)</label><input id="w_abn" value="${esc(s.address.bn)}"></div>
+ <div class="row"><div class="fld" style="flex:1"><label for="w_hen">Hours (English)</label><input id="w_hen" value="${esc(s.hours.en)}" placeholder="12:00 pm – 11:00 pm"></div><div class="fld" style="flex:1"><label for="w_hbn">Hours (Bangla)</label><input id="w_hbn" value="${esc(s.hours.bn)}"></div></div></div>
+ </div><button class="btn red" style="min-height:48px;padding:0 28px">Save website changes</button></form>`}
+async function saveSite(){const g=id=>$("#"+id),v=id=>g(id).value;
+ try{await api("setsite",{ordering:g("w_ord").checked,pauseMsg:{en:v("w_pen"),bn:v("w_pbn")},types:{dine:g("w_t_dine").checked,take:g("w_t_take").checked,deliv:g("w_t_deliv").checked},banner:{on:g("w_bon").checked,en:v("w_ben"),bn:v("w_bbn")},phone:v("w_ph"),whatsapp:v("w_wa"),address:{en:v("w_aen"),bn:v("w_abn")},hours:{en:v("w_hen"),bn:v("w_hbn")}});toast("Saved. The website updates within a minute.")}catch(e){toast(e.message)}}
 /* ---------- settings ---------- */
 async function rSettings(M,banner){M.innerHTML=banner+`<p class="muted">Loading…</p>`;let s;try{s=S.settings=(await api("settings")).settings;S.status=await api("status")}catch(e){M.innerHTML=banner+`<p class="empty">${esc(e.message)}</p>`;return}
  const ok=b=>b?`<span class="tag paid">Connected</span>`:`<span class="tag unpaid">Not set up</span>`;
@@ -385,13 +482,14 @@ async function rSettings(M,banner){M.innerHTML=banner+`<p class="muted">Loading�
  <div class="row"><div class="fld" style="flex:1"><label for="s_phone">Phone</label><input id="s_phone" value="${esc(s.phone)}"></div><div class="fld" style="flex:1"><label for="s_bin">BIN / VAT reg. no.</label><input id="s_bin" value="${esc(s.bin)}"></div></div>
  <div class="fld"><label for="s_footer">Invoice footer</label><input id="s_footer" value="${esc(s.footer)}"></div>
  <div class="row"><div class="fld" style="flex:1"><label for="s_vat">VAT %</label><input id="s_vat" inputmode="decimal" value="${+(s.vatRate*100).toFixed(2)}"></div><div class="fld" style="flex:1"><label for="s_fee">Delivery fee ৳</label><input id="s_fee" inputmode="numeric" value="${s.deliveryFee}"></div><div class="fld" style="flex:1"><label for="s_tables">Tables</label><input id="s_tables" inputmode="numeric" value="${s.tables}"></div></div>
+ <div class="fld"><label for="s_goal">Daily sales goal ৳ (shown on Insights)</label><input id="s_goal" inputmode="numeric" value="${s.goal||""}" placeholder="e.g. 25000"></div>
  <button class="btn red">Save settings</button></form>
  <div><div class="panel"><h3>Setup</h3><p class="row" style="justify-content:space-between">Order database ${ok(S.status.db)}</p><p class="row" style="justify-content:space-between">Admin password ${ok(S.status.password)}</p><p class="row" style="justify-content:space-between">Automatic SMS ${ok(S.status.sms)}</p>
  ${S.status.sms?"":`<p class="muted" style="font-size:14px">To send offers automatically, open an account at bulksmsbd.net, then add <code>SMS_API_KEY</code> and <code>SMS_SENDER_ID</code> in Vercel → Settings → Environment Variables and redeploy.</p>`}
  <p class="muted" style="font-size:14px">To change the admin password, edit <code>ADMIN_PASSWORD</code> in Vercel and redeploy. Everyone is logged out.</p></div>
  <div class="panel"><h3>Table QR codes</h3><p class="muted">Print a QR code for each table. Guests scan it and the table number is filled in for them.</p><a class="btn" href="/#qr" target="_blank" rel="noopener">Open QR codes</a></div></div></div>`}
 async function saveSettings(){const g=id=>$("#"+id).value;
- try{const {settings}=await api("setsettings",{name:g("s_name"),address:g("s_address"),phone:g("s_phone"),bin:g("s_bin"),footer:g("s_footer"),vatRate:(+g("s_vat")||0)/100,deliveryFee:g("s_fee"),tables:g("s_tables")});S.settings=settings;S.menu=null;toast("Settings saved")}catch(e){toast(e.message)}}
+ try{const {settings}=await api("setsettings",{name:g("s_name"),address:g("s_address"),phone:g("s_phone"),bin:g("s_bin"),footer:g("s_footer"),vatRate:(+g("s_vat")||0)/100,deliveryFee:g("s_fee"),tables:g("s_tables"),goal:g("s_goal")});S.settings=settings;S.menu=null;toast("Settings saved")}catch(e){toast(e.message)}}
 
 /* ---------- events ---------- */
 document.addEventListener("click",async e=>{const b=e.target.closest("button,a");if(!b)return;const d=b.dataset;
@@ -408,28 +506,35 @@ document.addEventListener("click",async e=>{const b=e.target.closest("button,a")
  if(d.ppay){posRead();S.pos.pay=d.ppay;posDraw();return}
  if(d.range){S.range=d.range;render();return}
  if(d.tpl){S.omsg=TPL[+d.tpl][1];drawOffers();return}
+ if(d.mcat){S.mcat=d.mcat;drawMenu();return}
+ if(d.edit!==undefined){dishForm(d.edit);return}
  switch(b.id){
   case "otoday":S.oday=dayOf();S.ver=-1;tick();break;
   case "pcreate":posCreate();break;
-  case "scsv":download(`sales-${S.sales.from}-to-${S.sales.to}.csv`,csv([["Day","Orders","Sales","Dine-in","Takeaway","Delivery","Cash","bKash","Card","Cancelled"],...S.sales.daily.map(d=>[d.day,d.orders||0,d.gross||0,d.t_dine||0,d.t_take||0,d.t_deliv||0,d.p_cash||0,d.p_bkash||0,d.p_card||0,d.cancelled||0])]));break;
+  case "scsv":download(`sales-${S.sales.from}-to-${S.sales.to}.csv`,csv([["Day","Orders","Sales","Dine-in","Takeaway","Delivery","Cash","bKash","Card","Cancelled","New customers","Returning customers"],...S.sales.daily.map(d=>[d.day,d.orders||0,d.gross||0,d.t_dine||0,d.t_take||0,d.t_deliv||0,d.p_cash||0,d.p_bkash||0,d.p_card||0,d.cancelled||0,d.c_new||0,d.c_ret||0])]));break;
   case "ccsv":download("customers.csv",csv([["Name","Mobile","Orders","Spent","First order","Last order","SMS offers"],...S.customers.map(c=>[c.name,showPhone(c.phone),c.orders,c.spent,dateOf(c.first),dateOf(c.last),c.optIn?"Yes":"No"])]));break;
   case "osend":{const aud=offerAud();if(!confirmBtn(b,`Tap again to send to ${aud.length}`))break;b.disabled=true;try{const r=await api("offer",{message:S.omsg,audience:S.aud||"all"});toast(`Sent ${r.sent} of ${r.count}`);S.offers.unshift(r);S.omsg="";drawOffers()}catch(err){toast(err.message);b.disabled=false}break}
   case "ocopy":{const aud=offerAud();const text="Numbers:\n"+aud.map(c=>showPhone(c.phone)).join(", ")+"\n\nMessage:\n"+(S.omsg||"");try{await navigator.clipboard.writeText(text);toast("Copied "+aud.length+" numbers")}catch(err){toast("Copy failed")}break}
   case "olog":{try{const r=await api("logoffer",{message:S.omsg,audience:S.aud||"all",count:offerAud().length});S.offers.unshift(r);S.omsg="";drawOffers();toast("Saved to history")}catch(err){toast(err.message)}break}
-  case "msave":saveMenu();break;
+  case "dcancel":closeDlg();break;
+  case "dnophoto":S.dish.photo="";$("#dph").innerHTML=`<span class="muted">No photo. The website shows a drawing instead.</span>`;break;
+  case "ddel":if(confirmBtn(b,"Tap again to confirm")){try{S.menu=await api("deldish",{id:S.dish.id});closeDlg();toast("Done");drawMenu()}catch(err){$("#derr").textContent=err.message}}break;
  }});
 function confirmBtn(b,msg){if(b.dataset.armed){delete b.dataset.armed;return true}b.dataset.armed=1;const old=b.textContent;b.textContent=msg;setTimeout(()=>{if(b.isConnected){delete b.dataset.armed;b.textContent=old}},3000);return false}
 document.addEventListener("input",e=>{const t=e.target;
  if(t.id==="pq"){S.pos.q=t.value;posRead();const pos=t.selectionStart;posDraw();const n=$("#pq");n.focus();n.setSelectionRange(pos,pos)}
  if(t.id==="pdisc"){posRead();const pos=t.selectionStart;posDraw();const n=$("#pdisc");n.focus();n.setSelectionRange(pos,pos)}
+ if(t.id==="mq"){S.mq=t.value;const pos=t.selectionStart;drawMenu();const n=$("#mq");n.focus();n.setSelectionRange(pos,pos)}
  if(t.id==="cq"){S.cq=t.value;const pos=t.selectionStart;drawCustomers();const n=$("#cq");n.focus();n.setSelectionRange(pos,pos)}
  if(t.id==="omsg"){S.omsg=t.value;const p=smsParts(t.value);$("#ocount").textContent=`${p.len} characters · ${p.parts} SMS${p.uni?" (Bangla or ৳ uses 70 per SMS)":""}`;const s=$("#osms");if(s)s.href=`sms:${offerAud().map(c=>"+"+c.phone).join(",")}?body=${encodeURIComponent(t.value)}`;["osend","olog"].forEach(id=>{const b=$("#"+id);if(b)b.disabled=!(offerAud().length&&t.value.trim())})}});
 document.addEventListener("change",async e=>{const t=e.target;
  if(t.id==="oday"){S.oday=t.value||dayOf();S.ver=-1;tick()}
  if(t.id==="sfrom"||t.id==="sto"){S.sfrom=$("#sfrom").value;S.sto=$("#sto").value;render()}
  if(t.id==="oaud"){S.aud=t.value;drawOffers()}
+ if(t.dataset.mp||t.dataset.moff||t.dataset.mhide){quickMenu(t);return}
+ if(t.id==="dfile"&&t.files[0]){try{S.dish.photo=await photoToDataUrl(t.files[0]);$("#dph").innerHTML=`<img src="${S.dish.photo}" alt="">`}catch(err){$("#derr").textContent=err.message}}
  if(t.dataset.copt){try{const {customer}=await api("customer",{phone:t.dataset.copt,optIn:t.checked});const i=S.customers.findIndex(c=>c.phone===customer.phone);S.customers[i]=customer;drawCustomers();toast(customer.optIn?"Will get offers":"Won't get offers")}catch(err){toast(err.message)}}});
-document.addEventListener("submit",e=>{if(e.target.id==="setF"){e.preventDefault();saveSettings()}});
+document.addEventListener("submit",e=>{const id=e.target.id;if(id==="setF"){e.preventDefault();saveSettings()}if(id==="siteF"){e.preventDefault();saveSite()}if(id==="dishF"){e.preventDefault();saveDish()}});
 setInterval(()=>{if(S.tab==="orders"&&!document.hidden&&S.status?.authed&&!document.querySelector("#main :focus"))render()},60000);
 boot();
 </script>

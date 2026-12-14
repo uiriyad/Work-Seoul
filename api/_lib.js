@@ -82,14 +82,19 @@ export function baseMenu() {
   let html = "";
   for (const p of [join(here, "..", "index.html"), join(process.cwd(), "index.html")]) { try { html = readFileSync(p, "utf8"); break } catch {} }
   const grab = name => { const m = html.match(new RegExp("const " + name + "=(\\[[\\s\\S]*?\\]|\\{[\\s\\S]*?\\});\\n")); return m ? Function('"use strict";return (' + m[1] + ")")() : null };
-  const MENU = grab("MENU") || [], ADD = grab("ADD") || {}, CONFIG = grab("CONFIG") || {};
-  MENU_CACHE = { MENU, ADD, CONFIG };
+  const MENU = grab("MENU") || [], ADD = grab("ADD") || {}, CONFIG = grab("CONFIG") || {}, CATS = grab("CATS") || [];
+  MENU_CACHE = { MENU, ADD, CONFIG, CATS };
   return MENU_CACHE;
 }
+export const DISH_FIELDS = ["p", "off", "hide", "en", "bn", "de", "db", "cat", "s", "v", "pop", "img"];
 export async function menuWithOverrides() {
-  const { MENU, ADD } = baseMenu();
-  const ovr = J(await R1(["GET", "menu:ovr"])) || {};
-  return { items: MENU.map(m => ({ id: m.id, cat: m.cat, en: m.en, bn: m.bn, base: m.p, p: ovr[m.id]?.p ?? m.p, off: !!ovr[m.id]?.off })), ADD, ovr };
+  const { MENU, ADD, CATS } = baseMenu();
+  const [o, x] = await R([["GET", "menu:ovr"], ["GET", "menu:new"]]);
+  const ovr = J(o) || {}, extra = J(x) || [];
+  const base = MENU.map(m => { const v = ovr[m.id] || {}; const d = { id: m.id, base: m.p, custom: false, cat: m.cat, p: m.p, en: m.en, bn: m.bn, de: m.de || "", db: m.db || "", s: m.s || 0, v: !!m.v, pop: !!m.pop, img: m.img || "", off: false, hide: false };
+    for (const k of DISH_FIELDS) if (v[k] !== undefined) d[k] = v[k]; d.edited = Object.keys(v).length > 0; return d });
+  const items = base.concat(extra.map(e => ({ base: e.p, custom: true, de: "", db: "", s: 0, v: false, pop: false, img: "", off: false, hide: false, ...e })));
+  return { items, ADD, CATS: CATS || [], ovr, extra };
 }
 
 /* ---------- settings ---------- */
@@ -98,8 +103,15 @@ export async function settings() {
   const s = J(await R1(["GET", "settings"])) || {};
   return {
     name: CONFIG.name || "Wok & Seoul", address: "", phone: CONFIG.phoneShown || "", bin: "", footer: "Thank you! Come back soon.",
-    vatRate: CONFIG.vatRate || 0, deliveryFee: CONFIG.deliveryFee ?? 60, tables: 12, ...s
+    vatRate: CONFIG.vatRate || 0, deliveryFee: CONFIG.deliveryFee ?? 60, tables: 12, goal: 0, ...s
   };
+}
+/* website controls, also served to the public site */
+export const SITE_DEFAULT = { ordering: true, pauseMsg: { en: "We're not taking online orders right now. Please call us or come in!", bn: "এখন অনলাইনে অর্ডার নেওয়া হচ্ছে না। ফোন করুন বা চলে আসুন!" },
+  types: { dine: true, take: true, deliv: true }, banner: { on: false, en: "", bn: "" }, phone: "", whatsapp: "", address: { en: "", bn: "" }, hours: { en: "", bn: "" } };
+export async function site() {
+  const s = J(await R1(["GET", "site"])) || {};
+  return { ...SITE_DEFAULT, ...s, pauseMsg: { ...SITE_DEFAULT.pauseMsg, ...(s.pauseMsg || {}) }, types: { ...SITE_DEFAULT.types, ...(s.types || {}) }, banner: { ...SITE_DEFAULT.banner, ...(s.banner || {}) }, address: { ...SITE_DEFAULT.address, ...(s.address || {}) }, hours: { ...SITE_DEFAULT.hours, ...(s.hours || {}) } };
 }
 
 /* ---------- orders ---------- */
@@ -109,10 +121,15 @@ export async function buildOrder(input, source) {
   const { items, ADD } = await menuWithOverrides();
   const st = await settings();
   const type = ["dine", "take", "deliv"].includes(input.type) ? input.type : "dine";
+  if (source === "web") {
+    const sc = await site();
+    if (!sc.ordering) throw httpErr(409, sc.pauseMsg.en || "Online ordering is paused");
+    if (sc.types[type] === false) throw httpErr(400, "This order type is not available right now");
+  }
   const lines = [];
   for (const l of (Array.isArray(input.lines) ? input.lines : []).slice(0, 60)) {
     const m = items.find(x => x.id === l.id);
-    if (!m) continue;
+    if (!m || m.hide) continue;
     if (m.off) throw httpErr(409, `${m.en} is sold out right now`);
     const q = Math.max(1, Math.min(50, parseInt(l.q) || 1));
     const ads = (Array.isArray(l.ad) ? l.ad : []).map(a => (ADD[m.cat] || []).find(x => x[0] === a)).filter(Boolean);
@@ -153,17 +170,28 @@ export async function saveOrder(o) {
     ["HINCRBY", "sum:" + d, "t_" + order.type, order.total],
     ["HINCRBY", "sum:" + d, "p_" + order.pay, order.total],
     ["HINCRBY", "sum:" + d, "s_" + order.source, 1],
-    ...order.lines.map(l => ["HINCRBY", "items:" + d, l.id, l.q])
+    ...statCmds(order, 1)
   ];
   if (order.phone) cmds.push(["GET", "cust:" + order.phone]);
   const res = await R(cmds);
   if (order.phone) {
-    const c = J(res[res.length - 1]) || { phone: order.phone, first: ts, orders: 0, spent: 0, optIn: false };
+    const prev = J(res[res.length - 1]);
+    const c = prev || { phone: order.phone, first: ts, orders: 0, spent: 0, optIn: false };
+    order.returning = !!prev; await R([["HINCRBY", "sum:" + d, prev ? "c_ret" : "c_new", 1], ["SET", "ord:" + n, JSON.stringify(order)]]);
     c.name = order.name || c.name; c.orders++; c.spent += order.total; c.last = ts;
     if (order.optIn) c.optIn = true;
     await R([["SET", "cust:" + order.phone, JSON.stringify(c)], ["ZADD", "custs", ts, order.phone]]);
   }
   return order;
+}
+
+// per-order breakdowns used by the insights page (sign -1 undoes them when an order is cancelled)
+export function statCmds(o, sign) {
+  const h = new Date(o.ts + 6 * 3600e3).getUTCHours();
+  const c = [["HINCRBY", "hours:" + o.day, "g" + h, sign * o.total], ["HINCRBY", "hours:" + o.day, "c" + h, sign]];
+  for (const l of o.lines) c.push(["HINCRBY", "items:" + o.day, l.id, sign * l.q], ["HINCRBY", "itemrev:" + o.day, l.id, sign * l.amt]);
+  if (o.type === "dine" && o.table) c.push(["HINCRBY", "tables:" + o.day, o.table, sign * o.total]);
+  return c;
 }
 
 /* ---------- admin session ---------- */
