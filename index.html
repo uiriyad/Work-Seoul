@@ -12,7 +12,7 @@
 <link rel="icon" href="icons/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <title>Wok & Seoul restaurant</title>
-<meta name="claude:search" content="A bilingual English and Bangla website for a Korean and Chinese restaurant, with a digital menu, add-to-cart ordering and per-table QR menus. Guests browse dishes by category, add them to a cart and send the order with their table number. App-like on phones with a bottom tab bar, installable and offline-ready, with a shareable menu QR code. Bold red and cream design with a full-width hero, a kitchens showcase, detailed dish pages with ingredient callouts and add-ons, plus a printable table QR code generator for the owner.">
+<meta name="claude:search" content="A bilingual English and Bangla website for a Korean and Chinese restaurant, with a digital menu, add-to-cart ordering and per-table QR menus. Guests browse dishes by category, add them to a cart and send the order with their table number. App-like on phones with a bottom tab bar, installable and offline-ready, with a shareable menu QR code. Bold red and cream design with a sliding hero of food combo trays, a kitchens showcase, detailed dish pages with ingredient callouts and add-ons, plus a printable table QR code generator for the owner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Outfit:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -64,20 +64,31 @@ nav button:hover{background:var(--soft)}
 body.tbl .tbar{display:block}
 body.tbl .hero,body.tbl .strip,body.tbl .kit,body.tbl .sig,body.tbl .about{display:none}
 
-/* hero */
-.hero{position:relative;overflow:hidden;min-height:min(86vh,760px);display:grid;align-items:center;background:#1E1411;color:#FFF4E0;border-bottom:2px solid var(--ink)}
-.hbg{position:absolute;inset:0}
-.hbg svg,.hbg img{width:100%;height:100%;display:block;object-fit:cover}
-.hbg img{filter:saturate(1.12) contrast(1.06) sepia(.12)}
-.hshade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,11,7,.94) 0%,rgba(22,11,7,.82) 36%,rgba(22,11,7,.3) 66%,rgba(22,11,7,.05) 100%),linear-gradient(0deg,rgba(22,11,7,.5),transparent 30%)}
-.hin{position:relative;padding:clamp(48px,8vw,110px) max(5vw,16px);max-width:1340px;margin:0 auto;width:100%}
-.hin h1{font-size:clamp(42px,6.6vw,88px);max-width:11ch;color:#FFF4E0;text-shadow:0 3px 0 rgba(0,0,0,.35)}
-html[lang=bn] .hin h1{max-width:15ch}
-.hin p{font-size:clamp(17px,1.6vw,20px);max-width:44ch;margin:20px 0 30px;color:#F3E2C7}
-.hin .row{display:flex;gap:12px;flex-wrap:wrap}
-.hin .btn{min-height:54px;padding:0 28px;font-size:17px}
-.stk{display:inline-block;background:var(--yolk);color:#1E1411;border-radius:99px;padding:6px 16px;font-weight:700;margin-bottom:20px;transform:rotate(-3deg)}
-@media(max-width:760px){.hero{align-items:end;min-height:680px}.hshade{background:linear-gradient(0deg,rgba(22,11,7,.96) 0%,rgba(22,11,7,.86) 48%,rgba(22,11,7,.2) 82%)}.hin{padding-bottom:40px}}
+/* hero slider */
+.hero{position:relative;background-color:light-dark(#FFFDF8,#1b120e);background-image:linear-gradient(light-dark(#F1D3C9,#33221b) 2px,transparent 2px),linear-gradient(90deg,light-dark(#F1D3C9,#33221b) 2px,transparent 2px);background-size:clamp(90px,11vw,150px) clamp(90px,11vw,150px);background-position:center top;border-bottom:2px solid var(--ink);overflow:hidden}
+.htrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.htrack::-webkit-scrollbar{display:none}
+.hs{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(26px,4vw,48px) max(5vw,16px) 58px}
+.kick{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;font-weight:700;border-radius:99px;padding:5px 14px;font-size:14px;margin:0 0 14px}
+.ht{font-size:clamp(26px,3.2vw,42px);max-width:20ch;color:var(--red2);margin:0}
+html[lang=bn] .ht{max-width:24ch}
+.hsub{margin:10px 0 0;color:var(--mute);font-size:clamp(15px,1.4vw,17px)}
+.hpic{width:min(820px,100%);aspect-ratio:16/9;margin:10px 0 6px}
+.hpic svg,.hpic img{width:100%;height:100%;object-fit:contain;display:block}
+.hs.on .hpic{animation:pop .7s cubic-bezier(.2,.9,.3,1.2)}
+.hs.on .ht,.hs.on .kick{animation:rise .5s ease both}
+@keyframes pop{from{transform:scale(.92) translateY(14px);opacity:.4}to{transform:none;opacity:1}}
+@keyframes rise{from{transform:translateY(10px);opacity:0}to{transform:none;opacity:1}}
+.hcta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.hcta .btn{min-height:50px;padding:0 24px}
+.harr{position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);background:var(--bg);font-size:22px;display:grid;place-items:center;z-index:2}
+.harr.prev{left:max(2vw,12px)}.harr.next{right:max(2vw,12px)}
+.hdots{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:8px}
+.hdots{gap:0}.hdots button{width:auto;height:32px;border:0;padding:0 5px;background:none;display:grid;place-items:center}
+.hdots button::before{content:"";display:block;width:10px;height:10px;border-radius:99px;background:var(--ink);opacity:.25;transition:width .3s,opacity .3s}
+.hdots button[aria-current=true]::before{width:30px;opacity:1;background:var(--red)}
+@media(max-width:760px){.harr{display:none}.hpic{aspect-ratio:16/11;margin-top:4px}.hs{padding-bottom:52px}}
+@keyframes mq{to{transform:translateX(-50%)}}
 .strip{background:var(--red);color:#FFF4E0;overflow:hidden;border-bottom:2px solid var(--ink);padding:14px 0}
 .strip div{white-space:nowrap;width:max-content;font-family:"Dela Gothic One","Hind Siliguri",sans-serif;font-size:clamp(24px,3.2vw,38px);line-height:1.15;animation:mq 45s linear infinite}
 html[lang=bn] .strip div{font-weight:700}
@@ -371,16 +382,10 @@ body.qr main,body.qr .tbar,body.qr .badge,body.qr .cbar,body.qr .tabs{display:no
 <div class="tbar"><div class="wrap"><strong id="tlabel">Table 5</strong><span data-t="tableMsg">You're ordering from your table. Pick your dishes and we'll bring them to you.</span></div></div>
 
 <main>
-<section class="hero" id="top">
- <div class="hbg" id="hbg" aria-hidden="true"></div><div class="hshade"></div>
- <div class="hin">
-  <h1 data-t="h1">Korean &amp; Chinese, cooked fresh to order</h1>
-  <p data-t="lead">Bibimbap, ramyeon, dumplings and kung pao. Dine in, take away or get it delivered.</p>
-  <div class="row">
-   <button class="btn red" data-go="menu" data-t="ctaMenu">See the menu</button>
-   <button class="btn yolk" data-go="sig" data-t="ctaSig">Chef's picks</button>
-  </div>
- </div>
+<section class="hero" id="top" aria-roledescription="carousel" aria-label="Food packages">
+ <div class="htrack" id="htrack"></div>
+ <button class="harr prev" id="hprev" aria-label="Previous package">&#8592;</button><button class="harr next" id="hnext" aria-label="Next package">&#8594;</button>
+ <div class="hdots" id="hdots"></div>
 </section>
 <div class="strip" aria-hidden="true"><div id="marq"></div></div>
 
@@ -520,7 +525,6 @@ const CONFIG={
  vatRate:0,                      // e.g. 0.05 for 5% VAT; 0 hides the line
  deliveryFee:60,
  siteUrl:"https://wok-and-seoul.vercel.app/", // your live website address (used for QR codes)
- heroImg:""                      // e.g. "hero.jpg" to use your own photo in the hero
 };
 
 /* ====== TEXT ====== */
@@ -543,7 +547,7 @@ doneTitle:"Order ready to send",doneText:"Tap the button to send it to our kitch
 qrTitle:"Table QR codes",qrSub:"Each code opens the menu with that table's number filled in, so every order arrives tagged with its table. Put your website's address below, then download and print a card for each table.",
 qUrl:"Your website address",qFrom:"First table",qTo:"Last table",qMake:"Make codes",qBack:"Back to the website",dl:"Download",test:"Test",scan:"Scan to see the menu and order",
 pcs:"pcs",kitTitle:"Two kitchens, one table",kitSub:"Pick a kitchen to jump straight to its dishes.",seeDishes:"See dishes",
-serves:"Serves",ready:"Ready in",min:"min",heat:"Heat",none:"None",allergens:"Contains",addons:"Add extras",pairs:"Goes well with",sampleNote:"Sample menu details. Edit them to match your kitchen.",tHome:"Home",tScan:"QR",mqrT:"Scan our menu",mqrD:"Anyone can scan this code to open the menu on their phone. Share it with friends or print it for your door.",share:"Share link",copy:"Copy link",copied:"Link copied",dlQr:"Download QR",install:"Install app",qrSheet:"Menu QR code",qrSheetD:"Let anyone scan this to open our menu on their phone.",menuCard:"Menu"},
+serves:"Serves",ready:"Ready in",min:"min",heat:"Heat",none:"None",allergens:"Contains",addons:"Add extras",pairs:"Goes well with",sampleNote:"Sample menu details. Edit them to match your kitchen.",tHome:"Home",tScan:"QR",mqrT:"Scan our menu",mqrD:"Anyone can scan this code to open the menu on their phone. Share it with friends or print it for your door.",share:"Share link",copy:"Copy link",copied:"Link copied",dlQr:"Download QR",install:"Install app",qrSheet:"Menu QR code",qrSheetD:"Let anyone scan this to open our menu on their phone.",menuCard:"Menu",orderBox:"Order this box",fullMenu:"Full menu"},
 bn:{navSig:"সিগনেচার",navMenu:"মেনু",navAbout:"কীভাবে অর্ডার",navVisit:"ঠিকানা",cart:"কার্ট",
 tableMsg:"আপনি টেবিল থেকে অর্ডার করছেন। খাবার বেছে নিন, আমরা টেবিলে পৌঁছে দেব।",table:"টেবিল",
 h1:"কোরিয়ান ও চাইনিজ, অর্ডার করলেই টাটকা রান্না",lead:"বিবিমবাপ, রামিয়ন, ডাম্পলিং আর কুং পাও। ডাইন-ইন, টেকঅ্যাওয়ে বা হোম ডেলিভারি।",
@@ -562,7 +566,7 @@ doneTitle:"অর্ডার পাঠানোর জন্য প্রস্
 qrTitle:"টেবিল QR কোড",qrSub:"প্রতিটি কোড সেই টেবিলের নম্বরসহ মেনু খোলে, তাই প্রতিটি অর্ডার টেবিল নম্বরসহ আসে। নিচে ওয়েবসাইটের ঠিকানা দিন, তারপর প্রতিটি টেবিলের কার্ড ডাউনলোড করে প্রিন্ট করুন।",
 qUrl:"আপনার ওয়েবসাইটের ঠিকানা",qFrom:"প্রথম টেবিল",qTo:"শেষ টেবিল",qMake:"কোড বানান",qBack:"ওয়েবসাইটে ফিরুন",dl:"ডাউনলোড",test:"টেস্ট",scan:"মেনু দেখতে ও অর্ডার করতে স্ক্যান করুন",
 pcs:"পিস",kitTitle:"দুই রান্নাঘর, এক টেবিল",kitSub:"যেকোনো রান্নাঘর বেছে নিন, সরাসরি সেই খাবারগুলো দেখুন।",seeDishes:"খাবার দেখুন",
-serves:"পরিবেশন",ready:"তৈরি হতে",min:"মিনিট",heat:"ঝাল",none:"নেই",allergens:"এতে আছে",addons:"বাড়তি যোগ করুন",pairs:"সাথে ভালো লাগবে",sampleNote:"নমুনা তথ্য। নিজের রান্নাঘর অনুযায়ী বদলে নিন।",tHome:"হোম",tScan:"QR",mqrT:"আমাদের মেনু স্ক্যান করুন",mqrD:"যে কেউ এই কোড স্ক্যান করে ফোনে মেনু দেখতে পারবেন। বন্ধুদের সাথে শেয়ার করুন বা দরজায় প্রিন্ট করে লাগান।",share:"লিংক শেয়ার",copy:"লিংক কপি",copied:"লিংক কপি হয়েছে",dlQr:"QR ডাউনলোড",install:"অ্যাপ ইনস্টল",qrSheet:"মেনুর QR কোড",qrSheetD:"যে কেউ স্ক্যান করে ফোনে আমাদের মেনু দেখতে পারবেন।",menuCard:"মেনু"}
+serves:"পরিবেশন",ready:"তৈরি হতে",min:"মিনিট",heat:"ঝাল",none:"নেই",allergens:"এতে আছে",addons:"বাড়তি যোগ করুন",pairs:"সাথে ভালো লাগবে",sampleNote:"নমুনা তথ্য। নিজের রান্নাঘর অনুযায়ী বদলে নিন।",tHome:"হোম",tScan:"QR",mqrT:"আমাদের মেনু স্ক্যান করুন",mqrD:"যে কেউ এই কোড স্ক্যান করে ফোনে মেনু দেখতে পারবেন। বন্ধুদের সাথে শেয়ার করুন বা দরজায় প্রিন্ট করে লাগান।",share:"লিংক শেয়ার",copy:"লিংক কপি",copied:"লিংক কপি হয়েছে",dlQr:"QR ডাউনলোড",install:"অ্যাপ ইনস্টল",qrSheet:"মেনুর QR কোড",qrSheetD:"যে কেউ স্ক্যান করে ফোনে আমাদের মেনু দেখতে পারবেন।",menuCard:"মেনু",orderBox:"এই বক্স অর্ডার করুন",fullMenu:"পুরো মেনু"}
 };
 const MARQ={en:["Bibimbap","Dumplings","Ramyeon","Kung pao","Kimbap","Mapo tofu","Tteokbokki","Chow mein"],
 bn:["বিবিমবাপ","ডাম্পলিং","রামিয়ন","কুং পাও","কিমবাপ","মাপো টোফু","তোকবোকি","চাউমিন"]};
@@ -717,13 +721,30 @@ function pic(i){return i.img?`<img src="${esc(i.img)}" alt="" loading="lazy">`:`
 /* logo mark */
 $("#logomark").innerHTML=`<circle cx="24" cy="24" r="23" fill="#D92D20"/><path d="M9 25h30a15 13 0 0 1-30 0z" fill="#FFF4E0"/><rect x="16" y="35" width="16" height="3" rx="1.5" fill="#FFF4E0"/><path d="M27 6l9 17M33 5l5 18" stroke="#FFC233" stroke-width="2.6" stroke-linecap="round"/><path d="M14 22q4-6 8 0q4-6 8 0" stroke="#FFF4E0" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
 
-/* hero art: set CONFIG.heroImg to a photo file to use a photo instead */
-{const g=(id,x,y,s,rot=0)=>`<g transform="translate(${x} ${y}) rotate(${rot} ${100*s} ${100*s}) scale(${s})">${art(id)}</g>`;
- const planks=Array.from({length:9},(_,i)=>`<rect y="${i*104}" width="1600" height="102" fill="${i%2?"#2f170e":"#351a10"}"/><path d="M0 ${i*104+40}c300 -14 700 14 1000 0s500 10 600 0" stroke="#000" stroke-opacity=".18" stroke-width="2" fill="none"/>`).join("");
- $("#hbg").innerHTML=CONFIG.heroImg?`<img src="${esc(CONFIG.heroImg)}" alt="">`:`<svg viewBox="0 0 1600 900" preserveAspectRatio="xMaxYMid slice"><defs><radialGradient id="hl" cx=".72" cy=".35" r=".6"><stop offset="0" stop-color="#FFB36B" stop-opacity=".38"/><stop offset="1" stop-color="#FFB36B" stop-opacity="0"/></radialGradient></defs>${planks}
- ${g("springroll",60,560,1.4,20)}${g("soup",260,-60,1.3)}${g("kfc",660,-40,1.5,15)}${g("kimbap",640,560,1.6,-8)}${g("mapo",1040,600,1.45)}${g("ramyeon",1330,-50,1.6)}${g("dumpling",1340,470,1.7,25)}${g("bibimbap",900,140,2.7)}
- <g transform="rotate(-28 1250 450)"><rect x="1200" y="160" width="16" height="460" rx="8" fill="#1a0c07"/><rect x="1230" y="160" width="16" height="460" rx="8" fill="#1a0c07"/><rect x="1200" y="160" width="16" height="110" rx="8" fill="#D92D20"/><rect x="1230" y="160" width="16" height="110" rx="8" fill="#D92D20"/></g>
- <rect width="1600" height="900" fill="url(#hl)"/></svg>`}
+/* hero packages: add img:"images/seoul-box.jpg" to a package to use a photo */
+const PKG=[
+ {items:["bibimbap","kfc","kimbap"],drink:"bubbletea",en:["The Seoul Box","Bibimbap, Korean fried chicken & kimbap"],bn:["সিউল বক্স","বিবিমবাপ, কোরিয়ান ফ্রাইড চিকেন আর কিমবাপ"]},
+ {items:["kungpao","mapo","friedrice"],drink:"lemontea",en:["Sichuan Fire","Kung pao chicken, mapo tofu & fried rice"],bn:["সিচুয়ান ফায়ার","কুং পাও চিকেন, মাপো টোফু আর ফ্রাইড রাইস"]},
+ {items:["ramyeon","dumpling","chowmein"],drink:"bubbletea",en:["Noodle Night","Spicy ramyeon, chow mein & dumplings"],bn:["নুডল নাইট","স্পাইসি রামিয়ন, চাউমিন আর ডাম্পলিং"]},
+ {items:["tteok","springroll","bingsu"],drink:"lemontea",en:["Seoul Street Snacks","Tteokbokki, spring rolls & mango bingsu"],bn:["সিউল স্ট্রিট স্ন্যাকস","তোকবোকি, স্প্রিং রোল আর ম্যাংগো বিংসু"]}];
+const pkgPrice=k=>PKG[k].items.reduce((a,id)=>a+byId(id).p,0);
+function pkgArt(k){const P=PKG[k],g=(id,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${art(id)}</g>`;
+ return `<svg viewBox="0 0 960 540" aria-hidden="true"><ellipse cx="480" cy="470" rx="420" ry="34" fill="#000" opacity=".12"/>
+ <rect x="70" y="170" width="820" height="300" rx="40" fill="#A81E16"/><rect x="70" y="160" width="820" height="296" rx="40" fill="#D92D20"/><rect x="92" y="180" width="776" height="256" rx="28" fill="#C4271B"/>
+ ${g(P.items[1],90,120,1.45)}${g(P.items[2],560,120,1.45)}${g(P.items[0],300,60,1.85)}${g(P.drink,760,40,1.0)}
+ <g transform="rotate(-14 200 420)"><rect x="100" y="410" width="230" height="9" rx="4.5" fill="#1E1411"/><rect x="100" y="426" width="230" height="9" rx="4.5" fill="#1E1411"/></g></svg>`}
+let hIdx=0,hTimer=null;
+function renderHero(){const L=lang==="bn"?"bn":"en";
+ $("#htrack").innerHTML=PKG.map((P,k)=>`<article class="hs${k===hIdx?" on":""}" aria-roledescription="slide" aria-label="${k+1} / ${PKG.length}"><span class="kick">${esc(P[L][0])} · ${tk(pkgPrice(k))}</span>${k?"<h2":"<h1"} class="ht">${esc(P[L][1])}${k?"</h2>":"</h1>"}<div class="hpic">${P.img?`<img src="${esc(P.img)}" alt="" ${k?'loading="lazy"':""}>`:pkgArt(k)}</div><div class="hcta"><button class="btn red" data-pkg="${k}">${t("orderBox")} · ${tk(pkgPrice(k))}</button><button class="btn" data-go="menu">${t("fullMenu")}</button></div></article>`).join("");
+ $("#hdots").innerHTML=PKG.map((P,k)=>`<button data-hd="${k}" aria-label="${esc(P[L][0])}" aria-current="${k===hIdx}"></button>`).join("");
+ const tr=$("#htrack");tr.scrollLeft=hIdx*tr.clientWidth}
+function heroGo(k){const tr=$("#htrack");hIdx=(k+PKG.length)%PKG.length;tr.scrollTo({left:hIdx*tr.clientWidth,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})}
+function heroMark(){const tr=$("#htrack");const k=Math.round(tr.scrollLeft/Math.max(1,tr.clientWidth));if(k===hIdx&&tr.querySelector(".hs.on"))return;hIdx=k;tr.querySelectorAll(".hs").forEach((el,i)=>el.classList.toggle("on",i===k));$("#hdots").querySelectorAll("button").forEach((b,i)=>b.setAttribute("aria-current",i===k))}
+function heroPlay(){clearInterval(hTimer);if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;hTimer=setInterval(()=>{if(!document.hidden&&!document.body.classList.contains("tbl"))heroGo(hIdx+1)},5500)}
+{const tr=$("#htrack");let st;tr.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(heroMark,90)},{passive:true});
+ ["pointerdown","touchstart","focusin"].forEach(ev=>$("#top").addEventListener(ev,heroPlay,{passive:true}));
+ $("#top").addEventListener("mouseenter",()=>clearInterval(hTimer));$("#top").addEventListener("mouseleave",heroPlay);
+ addEventListener("resize",()=>{tr.scrollLeft=hIdx*tr.clientWidth})}
 
 /* pattern band */
 $("#pat").innerHTML=`<svg aria-hidden="true"><defs><pattern id="pp" width="84" height="55" patternUnits="userSpaceOnUse"><g transform="translate(18 4) scale(1)"><path d="M3 23h42a21 17 0 0 1-42 0z" fill="#FFF4E0"/><path d="M30 2l10 18M37 1l6 19" stroke="#FFC233" stroke-width="3" stroke-linecap="round"/></g></pattern><pattern id="pp2" width="84" height="110" patternUnits="userSpaceOnUse"><rect width="84" height="55" fill="url(#pp)"/><g transform="translate(42 55)"><rect width="84" height="55" fill="url(#pp)"/></g></pattern></defs><rect width="100%" height="100%" fill="url(#pp2)"/></svg>`;
@@ -780,7 +801,7 @@ function updateCounts(){const n=count();$("#ccount").textContent=num(n);const tc
 function applyLang(){document.documentElement.lang=lang;$("#l-en").setAttribute("aria-pressed",lang==="en");$("#l-bn").setAttribute("aria-pressed",lang==="bn");
  document.querySelectorAll("[data-t]").forEach(el=>{const v=T[lang][el.dataset.t];if(typeof v==="string")el.textContent=v});
  $("#q").placeholder=t("search");$("#tlabel").textContent=t("table")+" "+num(+table||0);
- renderCats();renderList();renderKit();renderSig();renderMarq();if(dcur)renderDish();renderBadge();updateCounts();if(sheetOpen)renderSheet();if(document.body.classList.contains("qr"))makeQR()}
+ renderHero();renderCats();renderList();renderKit();renderSig();renderMarq();if(dcur)renderDish();renderBadge();updateCounts();if(sheetOpen)renderSheet();if(document.body.classList.contains("qr"))makeQR()}
 
 /* ====== cart ops ====== */
 function add(id,q=1,spice,note,ad){spice=spice||"regular";note=note||"";ad=(ad||[]).slice().sort();const l=cart.find(x=>x.id===id&&x.sp===spice&&x.n===note&&(x.ad||[]).join()===ad.join());if(l)l.q+=q;else cart.push({id,q,sp:spice,n:note,ad});save();updateCounts();toast(t("added"))}
@@ -839,6 +860,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button,a");if(!b
  if(d.inc){add(d.inc);if(sheetOpen&&view==="cart")renderSheet();return}
  if(d.dec){dec(d.dec);return}
  if(d.open){if(sheetOpen)closeSheet();openDish(d.open);return}
+ if(d.hd){heroGo(+d.hd);heroPlay();return}
+ if(d.pkg){PKG[+d.pkg].items.forEach(id=>add(id));if(sheetOpen&&view==="cart")renderSheet();return}
  if(d.dsp){dcur.n=$("#dnote").value;dcur.sp=d.dsp;renderDish();return}
  if(d.dq){dcur.n=$("#dnote").value;dcur.q=Math.max(1,dcur.q+ +d.dq);renderDish();return}
  if(d.cat){if(dcur)closeDish();cat=d.cat;renderCats();renderList();$("#menu").scrollIntoView({behavior:"smooth"});return}
@@ -862,6 +885,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button,a");if(!b
   case "cartbtn":case "cbar":case "badge":openSheet("cart");break;
   case "l-en":lang="en";try{localStorage.setItem("ws-lang",lang)}catch(e){}applyLang();break;
   case "l-bn":lang="bn";try{localStorage.setItem("ws-lang",lang)}catch(e){}applyLang();break;
+  case "hprev":heroGo(hIdx-1);heroPlay();break;
+  case "hnext":heroGo(hIdx+1);heroPlay();break;
   case "prev":case "next":{const tr=$("#track");tr.scrollBy({left:(b.id==="next"?1:-1)*tr.clientWidth*.8,behavior:"smooth"});break}
   case "toqr":location.hash="qr";break;
   case "tabScan":openSheet("qrs");break;
@@ -922,7 +947,7 @@ if("serviceWorker" in navigator&&/^https:$/.test(location.protocol)&&!/claude/.t
 /* ====== boot ====== */
 $("#yr").textContent=new Date().getFullYear();$("#phoneTxt").textContent=CONFIG.phoneShown;
 $("#waLink").href=`https://wa.me/${CONFIG.whatsapp}`;
-route();applyLang();renderMenuQR();
+route();applyLang();renderMenuQR();heroPlay();
 }
 </script>
 </body>
