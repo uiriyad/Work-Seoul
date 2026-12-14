@@ -345,6 +345,14 @@ body.caninstall .inst{display:inline-flex}
 .done{text-align:center;padding-top:10px}
 .done .tick{width:84px;height:84px;margin:0 auto 14px;border-radius:50%;background:var(--yolk);display:grid;place-items:center;border:2px solid var(--ink)}
 .done h3{font-size:28px}
+.otrack{list-style:none;display:flex;gap:6px;padding:0;margin:14px 0 6px;counter-reset:s}
+.otrack li{flex:1;font-size:13px;font-weight:600;padding:8px 4px 0;border-top:5px solid var(--line);color:var(--mute)}
+.otrack li.ok{border-color:var(--ink);color:var(--ink)}
+.otrack li.on{border-color:var(--red);color:var(--red2)}
+.optin{display:flex!important;align-items:center;gap:8px;font-weight:500;margin-top:8px;font-size:15px}
+.fld .optin input{width:20px;height:20px;min-height:0;flex:none}
+.soldout{font-size:13px;font-weight:700;color:var(--mute);border:1.5px dashed var(--mute);border-radius:99px;padding:4px 10px}
+.staff{color:inherit;opacity:.75;font-size:14px}
 .code{font-family:"Dela Gothic One",sans-serif;font-size:30px;color:var(--red2);margin:8px 0}
 .wa{background:#1FA855;border-color:#1FA855;color:#fff}
 .toast{position:fixed;bottom:90px;left:50%;transform:translate(-50%,30px);opacity:0;z-index:70;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-weight:600;transition:.3s;pointer-events:none}
@@ -507,6 +515,7 @@ body.qr main,body.qr .tbar,body.qr .badge,body.qr .cbar,body.qr .tabs{display:no
    <button data-go="about" data-t="navAbout">How to order</button>
    <button data-go="visit" data-t="navVisit">Visit</button>
    <button id="toqr" data-t="ownerQr">Table QR codes (owner)</button>
+   <a href="/admin" class="staff" data-t="staff">Staff login</a>
   </div>
   <div style="display:grid;gap:10px">
    <a class="btn" id="waLink" href="#" target="_blank" rel="noopener" data-t="waUs">Order on WhatsApp</a>
@@ -562,7 +571,7 @@ cartTitle:"Your order",empty:"Your cart is empty. Add something tasty from the m
 spice:"Spice level",mild:"Mild",regular:"Regular",xhot:"Extra hot",note:"Note for the kitchen",notePh:"No onion, extra sauce…",qty:"Quantity",addFor:"Add",
 details:"Your details",otype:"Order type",dine:"Dine-in",take:"Takeaway",deliv:"Delivery",tableNo:"Table number",name:"Your name",phone:"Phone",address:"Delivery address",pay:"Payment",cash:"Cash",bkash:"bKash",card:"Card",
 place:"Place order",back:"Back",needTable:"Please enter your table number.",needName:"Please enter your name.",needPhone:"Please enter a phone number.",needAddr:"Please enter the delivery address.",
-doneTitle:"Order ready to send",doneText:"Tap the button to send it to our kitchen on WhatsApp. We'll confirm right away.",send:"Send order on WhatsApp",more:"Order more",orderNo:"Order",
+doneTitle:"Order ready to send",doneText:"Tap the button to send it to our kitchen on WhatsApp. We'll confirm right away.",send:"Send order on WhatsApp",more:"Order more",orderNo:"Order",optIn:"Send me offers by SMS",phoneOpt:"Mobile (optional, for offers)",placing:"Sending…",sentTitle:"Order received!",sentText:"The kitchen has your order. This page updates by itself.",stNew:"Waiting for the kitchen",stAccepted:"Accepted",stPreparing:"Cooking now",stReady:"Ready!",stDone:"Completed",stCancelled:"Cancelled. Please ask our staff.",alsoWa:"Also send on WhatsApp",soldOut:"Sold out",staff:"Staff login",offline:"Couldn't reach the kitchen. Send the order on WhatsApp instead.",needMobile:"Please enter a valid mobile number, like 01712345678.",
 qrTitle:"Table QR codes",qrSub:"Each code opens the menu with that table's number filled in, so every order arrives tagged with its table. Put your website's address below, then download and print a card for each table.",
 qUrl:"Your website address",qFrom:"First table",qTo:"Last table",qMake:"Make codes",qBack:"Back to the website",dl:"Download",test:"Test",scan:"Scan to see the menu and order",
 pcs:"pcs",kitTitle:"Two kitchens, one table",kitSub:"Pick a kitchen to jump straight to its dishes.",seeDishes:"See dishes",
@@ -581,7 +590,7 @@ cartTitle:"আপনার অর্ডার",empty:"কার্ট খাল�
 spice:"ঝালের মাত্রা",mild:"কম ঝাল",regular:"স্বাভাবিক",xhot:"বেশি ঝাল",note:"রান্নাঘরের জন্য নোট",notePh:"পেঁয়াজ ছাড়া, বেশি সস…",qty:"পরিমাণ",addFor:"যোগ করুন",
 details:"আপনার তথ্য",otype:"অর্ডারের ধরন",dine:"ডাইন-ইন",take:"টেকঅ্যাওয়ে",deliv:"ডেলিভারি",tableNo:"টেবিল নম্বর",name:"আপনার নাম",phone:"ফোন",address:"ডেলিভারির ঠিকানা",pay:"পেমেন্ট",cash:"ক্যাশ",bkash:"বিকাশ",card:"কার্ড",
 place:"অর্ডার দিন",back:"পেছনে",needTable:"টেবিল নম্বর লিখুন।",needName:"আপনার নাম লিখুন।",needPhone:"ফোন নম্বর লিখুন।",needAddr:"ডেলিভারির ঠিকানা লিখুন।",
-doneTitle:"অর্ডার পাঠানোর জন্য প্রস্তুত",doneText:"বাটনে ট্যাপ করে হোয়াটসঅ্যাপে আমাদের রান্নাঘরে পাঠান। আমরা সাথে সাথে নিশ্চিত করব।",send:"হোয়াটসঅ্যাপে অর্ডার পাঠান",more:"আরও অর্ডার",orderNo:"অর্ডার",
+doneTitle:"অর্ডার পাঠানোর জন্য প্রস্তুত",doneText:"বাটনে ট্যাপ করে হোয়াটসঅ্যাপে আমাদের রান্নাঘরে পাঠান। আমরা সাথে সাথে নিশ্চিত করব।",send:"হোয়াটসঅ্যাপে অর্ডার পাঠান",more:"আরও অর্ডার",orderNo:"অর্ডার",optIn:"এসএমএসে অফার পাঠান",phoneOpt:"মোবাইল (ঐচ্ছিক, অফারের জন্য)",placing:"পাঠানো হচ্ছে…",sentTitle:"অর্ডার পেয়েছি!",sentText:"রান্নাঘরে আপনার অর্ডার পৌঁছে গেছে। এই পেজ নিজে থেকেই আপডেট হবে।",stNew:"রান্নাঘরের অপেক্ষায়",stAccepted:"গ্রহণ করা হয়েছে",stPreparing:"রান্না হচ্ছে",stReady:"তৈরি!",stDone:"সম্পন্ন",stCancelled:"বাতিল হয়েছে। আমাদের স্টাফকে জিজ্ঞেস করুন।",alsoWa:"হোয়াটসঅ্যাপেও পাঠান",soldOut:"শেষ হয়ে গেছে",staff:"স্টাফ লগইন",offline:"রান্নাঘরে পৌঁছানো যায়নি। হোয়াটসঅ্যাপে অর্ডার পাঠান।",needMobile:"সঠিক মোবাইল নম্বর লিখুন, যেমন 01712345678।",
 qrTitle:"টেবিল QR কোড",qrSub:"প্রতিটি কোড সেই টেবিলের নম্বরসহ মেনু খোলে, তাই প্রতিটি অর্ডার টেবিল নম্বরসহ আসে। নিচে ওয়েবসাইটের ঠিকানা দিন, তারপর প্রতিটি টেবিলের কার্ড ডাউনলোড করে প্রিন্ট করুন।",
 qUrl:"আপনার ওয়েবসাইটের ঠিকানা",qFrom:"প্রথম টেবিল",qTo:"শেষ টেবিল",qMake:"কোড বানান",qBack:"ওয়েবসাইটে ফিরুন",dl:"ডাউনলোড",test:"টেস্ট",scan:"মেনু দেখতে ও অর্ডার করতে স্ক্যান করুন",
 pcs:"পিস",kitTitle:"দুই রান্নাঘর, এক টেবিল",kitSub:"যেকোনো রান্নাঘর বেছে নিন, সরাসরি সেই খাবারগুলো দেখুন।",seeDishes:"খাবার দেখুন",
@@ -780,7 +789,7 @@ $("#pat").innerHTML=`<svg aria-hidden="true"><defs><pattern id="pp" width="84" h
 let cart=[];try{cart=JSON.parse(localStorage.getItem("ws-cart")||"[]")}catch(e){}
 cart=cart.filter(l=>MENU.some(m=>m.id===l.id));
 let table=null;try{table=sessionStorage.getItem("ws-table")}catch(e){}
-let cat="all",query="",form={type:"dine",name:"",phone:"",addr:"",pay:"cash",table:""};
+let cat="all",query="",form={type:"dine",name:"",phone:"",addr:"",pay:"cash",table:"",optIn:false};
 const save=()=>{try{localStorage.setItem("ws-cart",JSON.stringify(cart))}catch(e){}};
 const byId=id=>MENU.find(m=>m.id===id);
 const qtyOf=id=>cart.filter(l=>l.id===id).reduce((a,l)=>a+l.q,0);
@@ -791,7 +800,7 @@ const sub=()=>cart.reduce((a,l)=>a+l.q*unit(l),0);
 const chili=`<svg viewBox="0 0 16 16"><path d="M3 13c6 1 10-3 10-8l-2-1c-1 4-4 7-8 7z" fill="currentColor"/><path d="M12 4l1-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>`;
 const leaf=`<svg viewBox="0 0 16 16"><path d="M3 13C3 6 7 3 14 2c0 7-4 11-11 11z" fill="#3f9a3c"/></svg>`;
 function tags(i){let s="";if(i.s)s+=`<span class="tag hot">${chili.repeat(i.s)}</span>`;if(i.v)s+=`<span class="tag">${leaf}${t("veg")}</span>`;if(i.pop)s+=`<span class="tag">${t("popular")}</span>`;return s}
-function ctl(i){const q=qtyOf(i.id);return q?`<div class="step"><button data-dec="${i.id}" aria-label="−">−</button><span>${num(q)}</span><button data-inc="${i.id}" aria-label="+">+</button></div>`:`<button class="add" data-inc="${i.id}">+ ${t("add")}</button>`}
+function ctl(i){if(i.off)return `<span class="soldout">${t("soldOut")}</span>`;const q=qtyOf(i.id);return q?`<div class="step"><button data-dec="${i.id}" aria-label="−">−</button><span>${num(q)}</span><button data-inc="${i.id}" aria-label="+">+</button></div>`:`<button class="add" data-inc="${i.id}">+ ${t("add")}</button>`}
 function card(i){return `<article class="item"><button class="pic" data-open="${i.id}" aria-label="${esc(nm(i))}">${pic(i)}</button><div class="tx"><div class="tags">${tags(i)}</div><h4>${esc(nm(i))}</h4><p class="d">${esc(lang==="bn"?i.db:i.de)}</p><div class="foot"><span class="price">${tk(i.p)}</span><span id="c-${i.id}">${ctl(i)}</span></div></div></article>`}
 function renderCats(){$("#cats").innerHTML=[{id:"all",en:T.en.all,bn:T.bn.all,art:"friedrice"},...CATS].map(c=>`<button class="pill" data-cat="${c.id}" aria-pressed="${cat===c.id}"><i><svg viewBox="0 0 200 200">${art(c.art)}</svg></i>${esc(nm(c))}</button>`).join("")}
 function renderList(){const q=query.trim().toLowerCase();const match=i=>!q||[i.en,i.bn,i.de,i.db].some(x=>x.toLowerCase().includes(q));
@@ -831,7 +840,7 @@ function applyLang(){document.documentElement.lang=lang;$("#l-en").setAttribute(
  renderHero();renderCats();renderList();renderKit();renderSig();renderMarq();if(dcur)renderDish();renderBadge();updateCounts();if(sheetOpen)renderSheet();if(document.body.classList.contains("qr"))makeQR()}
 
 /* ====== cart ops ====== */
-function add(id,q=1,spice,note,ad){spice=spice||"regular";note=note||"";ad=(ad||[]).slice().sort();const l=cart.find(x=>x.id===id&&x.sp===spice&&x.n===note&&(x.ad||[]).join()===ad.join());if(l)l.q+=q;else cart.push({id,q,sp:spice,n:note,ad});save();updateCounts();toast(t("added"))}
+function add(id,q=1,spice,note,ad){if(byId(id)?.off){toast(t("soldOut"));return}spice=spice||"regular";note=note||"";ad=(ad||[]).slice().sort();const l=cart.find(x=>x.id===id&&x.sp===spice&&x.n===note&&(x.ad||[]).join()===ad.join());if(l)l.q+=q;else cart.push({id,q,sp:spice,n:note,ad});save();updateCounts();toast(t("added"))}
 function dec(id){for(let k=cart.length-1;k>=0;k--){if(cart[k].id===id){cart[k].q--;if(!cart[k].q)cart.splice(k,1);break}}save();updateCounts()}
 let tt;function toast(m){const el=$("#toast");el.textContent=m;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),1300)}
 
@@ -858,28 +867,46 @@ function renderSheet(){const B=$("#shBody"),F=$("#shFoot"),H=$("#shTitle");
   B.innerHTML=`<div class="fld"><label>${t("otype")}</label><div class="seg">${[["dine","dine"],["take","take"],["deliv","deliv"]].map(([k,l])=>`<button data-ot="${k}" aria-pressed="${ty===k}">${t(l)}</button>`).join("")}</div></div>`+
   (ty==="dine"?`<div class="fld"><label for="ftable">${t("tableNo")}</label><input id="ftable" inputmode="numeric" value="${esc(table||form.table)}" ${table?"readonly":""}></div>`:"")+
   `<div class="fld"><label for="fname">${t("name")}</label><input id="fname" autocomplete="name" value="${esc(form.name)}"></div>`+
-  (ty!=="dine"?`<div class="fld"><label for="fphone">${t("phone")}</label><input id="fphone" type="tel" autocomplete="tel" inputmode="tel" value="${esc(form.phone)}" placeholder="01XXXXXXXXX"></div>`:"")+
+  `<div class="fld"><label for="fphone">${ty==="dine"?t("phoneOpt"):t("phone")}</label><input id="fphone" type="tel" autocomplete="tel" inputmode="tel" value="${esc(form.phone)}" placeholder="01XXXXXXXXX"><label class="optin"><input type="checkbox" id="fopt" ${form.optIn?"checked":""}> ${t("optIn")}</label></div>`+
   (ty==="deliv"?`<div class="fld"><label for="faddr">${t("address")}</label><textarea id="faddr" autocomplete="street-address">${esc(form.addr)}</textarea></div>`:"")+
   `<div class="fld"><label>${t("pay")}</label><div class="seg">${["cash","bkash","card"].map(p=>`<button data-pay="${p}" aria-pressed="${form.pay===p}">${t(p)}</button>`).join("")}</div></div>`;
   F.innerHTML=`<p class="err" role="alert">${esc(err)}</p>`+sumHtml()+`<button class="btn red big" id="place">${t("place")}</button><button class="btn big" id="toCart">${t("back")}</button>`;return}
  if(view==="qrs"){H.textContent=t("qrSheet");B.innerHTML=`<p style="text-align:center;color:var(--mute)">${t("qrSheetD")}</p><div class="bigqr">${typeof qrcode==="function"?qrSvg(qrObj(menuLink())):""}</div><p style="text-align:center;font-size:14px;overflow-wrap:anywhere">${esc(menuLink())}</p>`;
   F.innerHTML=`<button class="btn red big" id="mqrShare2">${t("share")}</button><button class="btn big" data-dl="0">${t("dlQr")}</button>`;return}
- if(view==="done"){const o=lastOrder;H.textContent=t("orderNo")+" "+o.code;
-  B.innerHTML=`<div class="done"><div class="tick"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1E1411" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div><h3>${t("doneTitle")}</h3><div class="code">${esc(o.code)}</div><p>${t("doneText")}</p></div>`+
+ if(view==="done"){const o=lastOrder;H.textContent=t("orderNo")+" "+o.code;const live=!!o.k;
+  B.innerHTML=`<div class="done"><div class="tick"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#1E1411" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></div><h3>${live?t("sentTitle"):t("doneTitle")}</h3><div class="code">${esc(o.code)}</div>`+
+   (live?`<ol class="otrack" aria-live="polite">${["new","accepted","preparing","ready"].map((st,i)=>{const k=["new","accepted","preparing","ready","done"].indexOf(o.status);return `<li class="${o.status==="cancelled"?"":i<k||(o.status==="done")?"ok":i===k?"on":""}">${t("st"+st[0].toUpperCase()+st.slice(1))}</li>`}).join("")}</ol><p>${o.status==="cancelled"?t("stCancelled"):o.status==="done"?t("stDone"):t("sentText")}</p>`:`<p>${o.err?esc(o.err):t("doneText")}</p>`)+`</div>`+
    o.lines.map(l=>`<div class="sum"><span>${num(l.q)} × ${esc(l.name)}</span><span>${tk(l.amt)}</span></div>`).join("")+`<hr style="border:0;border-top:1px solid var(--line)">`+`<div class="sum tot"><span>${t("total")}</span><span>${tk(o.tot)}</span></div>`;
-  F.innerHTML=`<a class="btn wa big" href="${esc(o.wa)}" target="_blank" rel="noopener">${t("send")}</a><button class="btn big" id="more">${t("more")}</button>`}
+  F.innerHTML=(live?`<button class="btn red big" id="more">${t("more")}</button><a class="btn big" href="${esc(o.wa)}" target="_blank" rel="noopener">${t("alsoWa")}</a>`:`<a class="btn wa big" href="${esc(o.wa)}" target="_blank" rel="noopener">${t("send")}</a><button class="btn big" id="more">${t("more")}</button>`)}
 }
-function readForm(){const g=id=>{const e=document.getElementById(id);return e?e.value.trim():null};const tb=g("ftable"),n=g("fname"),p=g("fphone"),a=g("faddr");if(tb!==null)form.table=tb;if(n!==null)form.name=n;if(p!==null)form.phone=p;if(a!==null)form.addr=a}
-function place(){readForm();const ty=form.type,tb=table||form.table;
- err=ty==="dine"&&!tb?t("needTable"):!form.name?t("needName"):ty!=="dine"&&!form.phone?t("needPhone"):ty==="deliv"&&!form.addr?t("needAddr"):"";
+function readForm(){const g=id=>{const e=document.getElementById(id);return e?e.value.trim():null};const tb=g("ftable"),n=g("fname"),p=g("fphone"),a=g("faddr");if(tb!==null)form.table=tb;if(n!==null)form.name=n;if(p!==null)form.phone=p;if(a!==null)form.addr=a;const o=document.getElementById("fopt");if(o)form.optIn=o.checked}
+let placing=false,trackT=null;
+async function place(){if(placing)return;readForm();const ty=form.type,tb=table||form.table;
+ const ph=String(form.phone||"").replace(/\D/g,"");const okPh=!ph||/^(?:880|0)?1[3-9]\d{8}$/.test(ph);
+ err=ty==="dine"&&!tb?t("needTable"):!form.name?t("needName"):ty!=="dine"&&!form.phone?t("needPhone"):!okPh?t("needMobile"):ty==="deliv"&&!form.addr?t("needAddr"):"";
  if(err){renderSheet();return}
- const code="WS-"+String(Math.floor(1000+Math.random()*9000));const x=totals();
- const lines=cart.map(l=>{const i=byId(l.id);return{q:l.q,name:nm(i),en:i.en+(l.ad||[]).map(x=>{const a=addOf(i,x);return a?" + "+a[1]:""}).join(""),amt:unit(l)*l.q,sp:i.s?T.en[l.sp]:"",n:l.n}});
+ const x=totals();
+ let lines=cart.map(l=>{const i=byId(l.id);return{q:l.q,name:nm(i),en:i.en+(l.ad||[]).map(x=>{const a=addOf(i,x);return a?" + "+a[1]:""}).join(""),amt:unit(l)*l.q,sp:i.s?T.en[l.sp]:"",n:l.n}});
+ let code="WS-"+String(Math.floor(1000+Math.random()*9000)),tot=x.tot,srv=null,netErr="";
+ placing=true;const pb=$("#place");if(pb){pb.disabled=true;pb.textContent=t("placing")}
+ try{const r=await fetch("/api/order",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({type:ty,table:tb,name:form.name,phone:form.phone,addr:form.addr,pay:form.pay,optIn:form.optIn,lines:cart.map(l=>({id:l.id,q:l.q,sp:l.sp,n:l.n,ad:l.ad||[]}))})});
+  const j=await r.json().catch(()=>({}));
+  if(r.ok){srv=j;code=j.code;tot=j.total}else if(r.status>=400&&r.status<500&&r.status!==404&&r.status!==429){placing=false;err=j.error||t("offline");renderSheet();return}else netErr=t("offline")}
+ catch(e){netErr=t("offline")}
+ placing=false;
  const typeEn={dine:"Dine-in",take:"Takeaway",deliv:"Delivery"}[ty];
- const msg=[`New order ${code} · ${CONFIG.name}`,`${typeEn}${ty==="dine"?" · Table "+tb:""}`,`Name: ${form.name}`,form.phone&&ty!=="dine"?`Phone: ${form.phone}`:null,ty==="deliv"?`Address: ${form.addr}`:null,"",
-  ...lines.map(l=>`${l.q} x ${l.en}${l.sp?" ("+l.sp+")":""}${l.n?" – "+l.n:""}  ৳${l.amt}`),"",`Subtotal ৳${x.s}`,x.v?`VAT ৳${x.v}`:null,x.d?`Delivery ৳${x.d}`:null,`Total ৳${x.tot}`,`Payment: ${T.en[form.pay]}`].filter(v=>v!==null).join("\n");
- lastOrder={code,lines,tot:x.tot,wa:`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`};
- cart=[];save();view="done";err="";renderSheet();updateCounts();$("#cbar").classList.remove("on")}
+ const msg=[`${srv?"Order":"New order"} ${code} · ${CONFIG.name}`,`${typeEn}${ty==="dine"?" · Table "+tb:""}`,`Name: ${form.name}`,form.phone?`Phone: ${form.phone}`:null,ty==="deliv"?`Address: ${form.addr}`:null,"",
+  ...lines.map(l=>`${l.q} x ${l.en}${l.sp?" ("+l.sp+")":""}${l.n?" – "+l.n:""}  ৳${l.amt}`),"",`Subtotal ৳${srv?srv.sub:x.s}`,(srv?srv.vat:x.v)?`VAT ৳${srv?srv.vat:x.v}`:null,(srv?srv.fee:x.d)?`Delivery ৳${srv?srv.fee:x.d}`:null,`Total ৳${tot}`,`Payment: ${T.en[form.pay]}`].filter(v=>v!==null).join("\n");
+ lastOrder={code,lines,tot,wa:`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`,n:srv&&srv.n,k:srv&&srv.k,status:srv?srv.status:null,err:netErr};
+ if(srv)try{sessionStorage.setItem("ws-last",JSON.stringify(lastOrder))}catch(e){}
+ cart=[];save();view="done";err="";renderSheet();updateCounts();$("#cbar").classList.remove("on");track()}
+function track(){clearTimeout(trackT);const o=lastOrder;if(!o||!o.k||["done","cancelled"].includes(o.status))return;
+ trackT=setTimeout(async()=>{try{if(!document.hidden){const r=await fetch(`/api/order?n=${o.n}&k=${encodeURIComponent(o.k)}`);if(r.ok){const j=await r.json();if(j.status!==o.status){o.status=j.status;try{sessionStorage.setItem("ws-last",JSON.stringify(o))}catch(e){}if(sheetOpen&&view==="done")renderSheet();if(j.status==="ready")toast(t("stReady"))}}}}catch(e){}
+  if(Date.now()-(o.t0||(o.t0=Date.now()))<3*3600e3)track()},20000)}
+/* live prices and sold-out dishes from the admin portal */
+async function loadLiveMenu(){try{const r=await fetch("/api/menu");if(!r.ok)return;const j=await r.json();const ov=j.ovr||{};let ch=false;
+ MENU.forEach(m=>{const o=ov[m.id];const p=o&&o.p?o.p:(m.p0??m.p);m.p0=m.p0??m.p;const off=!!(o&&o.off);if(m.p!==p||!!m.off!==off){m.p=p;m.off=off;ch=true}});
+ if(ch){cart=cart.filter(l=>!byId(l.id).off);save();renderList();updateCounts();if(typeof renderSig==="function")renderSig()}}catch(e){}}
 
 /* ====== events ====== */
 document.addEventListener("click",e=>{const b=e.target.closest("button,a");if(!b)return;const d=b.dataset;
@@ -974,7 +1001,8 @@ if("serviceWorker" in navigator&&/^https:$/.test(location.protocol)&&!/claude/.t
 /* ====== boot ====== */
 $("#yr").textContent=new Date().getFullYear();$("#phoneTxt").textContent=CONFIG.phoneShown;
 $("#waLink").href=`https://wa.me/${CONFIG.whatsapp}`;
-route();applyLang();renderMenuQR();heroPlay();
+route();applyLang();renderMenuQR();heroPlay();loadLiveMenu();
+try{const lo=JSON.parse(sessionStorage.getItem("ws-last")||"null");if(lo&&lo.k){lastOrder=lo;track()}}catch(e){}
 }
 </script>
 </body>

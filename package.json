@@ -1,0 +1,6 @@
+{
+  "name": "wok-and-seoul",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" }
+}
