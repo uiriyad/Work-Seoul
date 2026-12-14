@@ -132,8 +132,7 @@ html[lang=bn] .strip div{font-weight:700}
 .tag.hot{background:var(--red);color:#fff}
 .tag svg{width:14px;height:14px}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
-.price{font-family:"Dela Gothic One","Hind Siliguri",sans-serif;font-size:21px;color:var(--red2)}
-html[lang=bn] .price{font-weight:700}
+.price{font:700 20px var(--body);color:var(--red2)}
 .add{min-height:44px;min-width:44px;border-radius:99px;border:2px solid var(--ink);background:var(--yolk);color:#1E1411;font-weight:700;padding:0 16px;display:inline-flex;align-items:center;gap:6px}
 .step{display:inline-flex;align-items:center;border:2px solid var(--ink);border-radius:99px;overflow:hidden;background:var(--card)}
 .step button{width:42px;height:42px;border:0;background:none;font-size:20px;font-weight:700}
@@ -169,40 +168,43 @@ html[lang=bn] .price{font-weight:700}
 @media(max-width:820px){.kgrid{grid-template-columns:1fr}.sketch{display:none}.krow,.krow:nth-child(n){margin-left:0;grid-template-columns:104px 20px minmax(0,1fr)}}
 
 /* dish detail package */
-.dlg{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:24px;pointer-events:none;opacity:0;transition:opacity .25s}
+.dlg{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;pointer-events:none;opacity:0;transition:opacity .2s}
 .dlg.on{opacity:1;pointer-events:auto}
-.dbox{position:relative;width:min(1060px,100%);max-height:calc(100dvh - 48px);background:var(--bg);border:2px solid var(--ink);border-radius:28px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);overflow:hidden;transform:translateY(24px) scale(.98);transition:transform .3s cubic-bezier(.2,.9,.3,1);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.dbox{position:relative;width:min(900px,100%);height:min(620px,calc(100dvh - 40px));background:var(--bg);border:2px solid var(--ink);border-radius:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);overflow:hidden;transform:translateY(16px) scale(.98);transition:transform .25s cubic-bezier(.2,.9,.3,1);box-shadow:0 24px 60px rgba(0,0,0,.3)}
 .dlg.on .dbox{transform:none}
-.stage{position:relative;background:#F3EADB;color:#1E1411;display:grid;place-items:center;border-right:2px solid var(--ink)}
-.sq{position:relative;width:100%;aspect-ratio:1}
-.pimg{position:absolute;inset:17%;filter:drop-shadow(0 16px 18px rgba(40,20,10,.25))}
+.stage{position:relative;background:#F3EADB;color:#1E1411;display:grid;place-items:center;border-right:2px solid var(--ink);container-type:size;min-height:0}
+.sq{position:relative;width:min(100cqw,100cqh);height:min(100cqw,100cqh)}
+.pimg{position:absolute;inset:20%;filter:drop-shadow(0 12px 14px rgba(40,20,10,.22))}
 .pimg svg,.pimg img{width:100%;height:100%;object-fit:contain;display:block}
 .lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.co{position:absolute;max-width:38%;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid #1E1411;border-radius:14px;padding:6px 12px;font-weight:600;font-size:14px;line-height:1.25;box-shadow:3px 3px 0 #1E1411}
-.co i{flex:none;width:10px;height:10px;border-radius:50%;background:#D92D20}
-.co.tl{left:4%;top:5%}.co.tr{right:4%;top:5%}.co.bl{left:4%;bottom:5%}.co.br{right:4%;bottom:5%}
-.stage .x{position:absolute;top:auto;bottom:auto}
+.co{position:absolute;max-width:42%;display:flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #1E1411;border-radius:99px;padding:4px 10px;font-weight:600;font-size:13px;line-height:1.2}
+.co i{flex:none;width:7px;height:7px;border-radius:50%;background:#D92D20}
+.co.tl{left:5%;top:7%}.co.tr{right:5%;top:7%}.co.bl{left:5%;bottom:7%}.co.br{right:5%;bottom:7%}
 .dinfo{display:flex;flex-direction:column;min-height:0}
-.dscroll{overflow-y:auto;padding:26px 26px 12px;flex:1}
-.dscroll h2{font-size:clamp(28px,3.4vw,40px);margin:8px 0 6px}
-.dprice{font-family:"Dela Gothic One","Hind Siliguri",sans-serif;font-size:26px;color:var(--red2)}
-html[lang=bn] .dprice{font-weight:700}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
-.facts div{border:2px solid var(--line);border-radius:16px;padding:10px 12px;background:var(--card)}
-.facts small{display:block;color:var(--mute);font-size:13px}
-.facts b{font-size:17px}
-.alg{font-size:14px;color:var(--mute);margin:0 0 16px}
-.addon{display:flex;align-items:center;gap:12px;min-height:48px;border:2px solid var(--line);border-radius:14px;padding:6px 14px;margin-bottom:8px;background:var(--card);cursor:pointer}
-.fld .addon input{width:22px;height:22px;min-height:0;flex:none;padding:0;accent-color:#D92D20}
+.dscroll{overflow-y:auto;padding:22px 22px 10px;flex:1;min-height:0}
+.dscroll h2{font-size:clamp(24px,2.6vw,30px);margin:6px 0 2px;padding-right:44px}
+.dprice{font:700 20px var(--body);color:var(--red2)}
+.dscroll .desc{font-size:15px;color:var(--mute);margin:8px 0 12px;line-height:1.45}
+.facts{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px}
+.facts span{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;background:var(--soft);border-radius:99px;padding:4px 10px}
+.facts svg{width:13px;height:13px}
+.alg{font-size:13px;color:var(--mute);margin:0 0 14px}
+.dscroll .fld{margin-bottom:12px}
+.dscroll .fld>label{font-size:14px}
+.dscroll .seg button{min-height:40px;border-radius:12px;font-size:14px}
+.addon{display:flex;align-items:center;gap:10px;min-height:42px;border:1.5px solid var(--line);border-radius:12px;padding:4px 12px;margin-bottom:6px;background:var(--card);cursor:pointer;font-size:15px}
+.fld .addon input{width:20px;height:20px;min-height:0;flex:none;padding:0;accent-color:#D92D20}
 .addon span{flex:1;font-weight:600}
-.pair{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pair button{border:2px solid var(--line);background:var(--card);border-radius:16px;padding:8px;text-align:center;font-size:14px;font-weight:600;line-height:1.25}
-.pair .pi{aspect-ratio:1;display:grid;place-items:center}
-.pair svg,.pair img{width:80%;height:80%;object-fit:contain}
-.dfoot{display:flex;gap:10px;align-items:center;padding:14px 26px calc(14px + env(safe-area-inset-bottom));border-top:2px solid var(--line);background:var(--bg)}
-.dfoot .btn{flex:1;min-height:52px;font-size:17px}
-.dx{position:absolute;right:14px;top:14px;z-index:2}
-@media(max-width:780px){.dlg{padding:0}.dbox{grid-template-columns:1fr;max-height:100dvh;height:100dvh;border-radius:0;border:0;overflow-y:auto;display:block}.stage{border-right:0;border-bottom:2px solid var(--ink)}.sq{max-width:520px;margin:auto}.dinfo{display:block}.dscroll{overflow:visible;padding:20px 16px}.dfoot{position:sticky;bottom:0;padding-inline:16px}.co{font-size:13px;padding:5px 9px}}
+.dscroll .fld input#dnote{min-height:42px;border-radius:12px;font-size:16px;padding:8px 12px}
+.pair{display:flex;gap:6px;flex-wrap:wrap}
+.pair button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);border-radius:99px;padding:3px 12px 3px 3px;font-size:13px;font-weight:600;min-height:40px}
+.pair .pi{width:32px;height:32px;border-radius:50%;background:var(--soft);display:grid;place-items:center;overflow:hidden}
+.pair svg,.pair img{width:30px;height:30px;object-fit:contain}
+.dfoot{display:flex;gap:10px;align-items:center;padding:12px 22px calc(12px + env(safe-area-inset-bottom));border-top:2px solid var(--line);background:var(--bg)}
+.dfoot .btn{flex:1;min-height:48px;font-size:16px}
+.dfoot .step button{width:40px;height:40px}
+.dx{position:absolute;right:12px;top:12px;z-index:2;width:40px;height:40px}
+@media(max-width:780px){.dlg{padding:0;place-items:end stretch}.dbox{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);width:100%;height:auto;max-height:94dvh;border-radius:22px 22px 0 0;border-width:2px 0 0}.stage{border-right:0;border-bottom:2px solid var(--line);height:min(46dvh,400px);padding-top:44px}.dx{top:8px;right:10px}.dscroll{padding:16px}.dfoot{padding-inline:16px}}
 
 /* how + about */
 .about{background:var(--ink);color:var(--bg)}
@@ -756,21 +758,20 @@ let dcur=null;
 function openDish(id){const i=byId(id);dcur={id,q:1,sp:"regular",n:"",ad:[]};lastFocus=document.activeElement;renderDish();$("#dlg").classList.add("on");$("#scrim").classList.add("on");$("#cbar").classList.remove("on");setTimeout(()=>{const x=$("#dclose");if(x)x.focus()},60)}
 function closeDish(){dcur=null;$("#dlg").classList.remove("on");$("#scrim").classList.remove("on");updateCounts();if(lastFocus)lastFocus.focus()}
 function renderDish(){if(!dcur)return;const i=byId(dcur.id),d=DET[i.id],L=lang==="bn"?1:0;const ad=ADD[i.cat]||[];
- const pts=[[26,15,38,37],[74,15,62,37],[26,85,38,63],[74,85,62,63]];
+ const pts=[[24,12,38,36],[76,12,62,36],[24,88,38,64],[76,88,62,64]];
  const pairs=MENU.filter(m=>m.cat!==i.cat&&m.pop).slice(0,2).concat(MENU.filter(m=>m.cat==="sweet"&&m.id!==i.id).slice(0,1));
  const each=unit({id:i.id,ad:dcur.ad});
- $("#dbox").innerHTML=`<div class="stage"><div class="sq"><svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none">${pts.map(p=>`<path d="M${p[0]} ${p[1]}L${p[2]} ${p[3]}" stroke="#1E1411" stroke-width="1.5" vector-effect="non-scaling-stroke"/><circle cx="${p[2]}" cy="${p[3]}" r="1.3" fill="#D92D20" stroke="#fff" stroke-width=".5"/>`).join("")}</svg>
+ $("#dbox").innerHTML=`<div class="stage"><div class="sq"><svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none">${pts.map(p=>`<path d="M${p[0]} ${p[1]}L${p[2]} ${p[3]}" stroke="#1E1411" stroke-width="1" stroke-opacity=".6" vector-effect="non-scaling-stroke"/><circle cx="${p[2]}" cy="${p[3]}" r="1" fill="#D92D20"/>`).join("")}</svg>
  <div class="pimg">${pic(i)}</div>${["tl","tr","bl","br"].map((c,k)=>`<div class="co ${c}"><i></i>${esc(d[k][L])}</div>`).join("")}</div></div>
  <div class="dinfo"><button class="x dx" id="dclose" aria-label="Close">&#10005;</button><div class="dscroll">
  <div class="tags">${tags(i)}</div><h2 id="dName">${esc(nm(i))}</h2><div class="dprice">${tk(i.p)}</div>
- <p style="font-size:17px;margin:10px 0 0">${esc(L?i.db:i.de)}</p>
- <div class="facts"><div><small>${t("serves")}</small><b>${num(d[4])}</b></div><div><small>${t("ready")}</small><b>${num(d[5])} ${t("min")}</b></div><div><small>${t("heat")}</small><b>${i.s?`<span style="color:var(--red2)">${chili.repeat(i.s).replace(/<svg /g,'<svg width="16" height="16" ')}</span>`:t("none")}</b></div></div>
+ <p class="desc">${esc(L?i.db:i.de)}</p>
+ <div class="facts"><span>${t("serves")} ${num(d[4])}</span><span>${t("ready")} ${num(d[5])} ${t("min")}</span></div>
  <p class="alg">${d[6]?`${t("allergens")}: `+d[6].split(" ").map(a=>ALG[a][L]).join(", "):""}</p>
  ${i.s?`<div class="fld"><label>${t("spice")}</label><div class="seg">${["mild","regular","xhot"].map(s=>`<button data-dsp="${s}" aria-pressed="${dcur.sp===s}">${spLabel(s)}</button>`).join("")}</div></div>`:""}
  ${ad.length?`<div class="fld"><label>${t("addons")}</label>${ad.map(a=>`<label class="addon"><input type="checkbox" data-dad="${a[0]}" ${dcur.ad.includes(a[0])?"checked":""}><span>${esc(L?a[2]:a[1])}</span><b>+${tk(a[3])}</b></label>`).join("")}</div>`:""}
- <div class="fld"><label for="dnote">${t("note")}</label><textarea id="dnote" placeholder="${esc(t("notePh"))}">${esc(dcur.n)}</textarea></div>
- <div class="fld"><label>${t("pairs")}</label><div class="pair">${pairs.map(m=>`<button data-open="${m.id}"><span class="pi">${pic(m)}</span>${esc(nm(m))}<br><span style="color:var(--red2)">${tk(m.p)}</span></button>`).join("")}</div></div>
- <p class="note">${t("sampleNote")}</p></div>
+ <div class="fld"><label for="dnote">${t("note")}</label><input id="dnote" autocomplete="off" placeholder="${esc(t("notePh"))}" value="${esc(dcur.n)}"></div>
+ <div class="fld"><label>${t("pairs")}</label><div class="pair">${pairs.map(m=>`<button data-open="${m.id}"><span class="pi">${pic(m)}</span>${esc(nm(m))} <span style="color:var(--red2)">${tk(m.p)}</span></button>`).join("")}</div></div></div>
  <div class="dfoot"><div class="step"><button data-dq="-1" aria-label="−">−</button><span>${num(dcur.q)}</span><button data-dq="1" aria-label="+">+</button></div><button class="btn red" id="dadd">${t("addFor")} · ${tk(each*dcur.q)}</button></div></div>`}
 function renderMarq(){$("#marq").textContent=(MARQ[lang].join("  ·  ")+"  ·  ").repeat(4)}
 function renderBadge(){const txt=lang==="bn"?"অর্ডার করুন · স্ক্যান করুন · খাওয়া শুরু · ":"Order now · scan · eat · order now · scan · eat · ";$("#badge").innerHTML=`<svg viewBox="0 0 120 120"><defs><path id="bc" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><circle cx="60" cy="60" r="58" fill="#FFC233" stroke="#1E1411" stroke-width="2"/><g class="ring"><text font-size="12" font-weight="700" fill="#1E1411" font-family="Outfit,Hind Siliguri,sans-serif"><textPath href="#bc">${esc(txt)}</textPath></text></g><circle cx="60" cy="60" r="28" fill="#D92D20"/><path d="M45 52h3l3 13h15l3-10H50" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="54" cy="70" r="2" fill="#fff"/><circle cx="64" cy="70" r="2" fill="#fff"/></svg>`}
