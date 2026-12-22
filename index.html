@@ -14,6 +14,7 @@
 <title>Wok & Seoul restaurant</title>
 <meta name="claude:search" content="A bilingual English and Bangla website for a Korean and Chinese restaurant, with a digital menu, add-to-cart ordering and per-table QR menus. Guests browse dishes by category, add them to a cart and send the order with their table number. App-like on phones with a bottom tab bar, installable and offline-ready, with a shareable menu QR code. Bold red and cream design with a sliding hero of three food combo package photos, each with its own background color, a kitchens showcase, detailed dish pages with ingredient callouts and add-ons, plus a printable table QR code generator for the owner.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://images.unsplash.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Outfit:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -195,6 +196,12 @@ html[lang=bn] .strip div{font-weight:700}
 .kt p{margin:4px 0 0;color:var(--mute);font-size:16px}
 .kt span{display:inline-block;margin-top:8px;font-weight:700;color:var(--red2)}
 @media(max-width:820px){.kgrid{grid-template-columns:1fr}.sketch{display:none}.krow,.krow:nth-child(n){margin-left:0;grid-template-columns:104px 20px minmax(0,1fr)}}
+
+/* dish photos */
+img.ph{display:block;width:100%;height:100%;object-fit:cover}
+.scard .art,.line .thumb{overflow:hidden}
+.kimg img.ph,.pimg img.ph{object-fit:cover;border-radius:50%;border:2px solid #1E1411}
+.pimg:has(img.ph)~.lines,.sq:has(img.ph) .lines{z-index:1}
 
 /* dish detail package */
 .dlg{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;pointer-events:none;opacity:0;transition:opacity .2s}
@@ -522,7 +529,7 @@ body.qr main,body.qr .tbar,body.qr .badge,body.qr .cbar,body.qr .tabs{display:no
   <div style="display:grid;gap:10px">
    <a class="btn" id="waLink" href="#" target="_blank" rel="noopener" data-t="waUs">Order on WhatsApp</a>
   </div>
-  <small>© <span id="yr"></span> Wok &amp; Seoul</small>
+  <small>© <span id="yr"></span> Wok &amp; Seoul · <span data-t="photoNote">Dish photos are for illustration (Unsplash)</span></small>
  </div>
 </footer>
 
@@ -573,7 +580,7 @@ cartTitle:"Your order",empty:"Your cart is empty. Add something tasty from the m
 spice:"Spice level",mild:"Mild",regular:"Regular",xhot:"Extra hot",note:"Note for the kitchen",notePh:"No onion, extra sauce…",qty:"Quantity",addFor:"Add",
 details:"Your details",otype:"Order type",dine:"Dine-in",take:"Takeaway",deliv:"Delivery",tableNo:"Table number",name:"Your name",phone:"Phone",address:"Delivery address",pay:"Payment",cash:"Cash",bkash:"bKash",card:"Card",
 place:"Place order",back:"Back",needTable:"Please enter your table number.",needName:"Please enter your name.",needPhone:"Please enter a phone number.",needAddr:"Please enter the delivery address.",
-doneTitle:"Order ready to send",doneText:"Tap the button to send it to our kitchen on WhatsApp. We'll confirm right away.",send:"Send order on WhatsApp",more:"Order more",orderNo:"Order",optIn:"Send me offers by SMS",phoneOpt:"Mobile (optional, for offers)",placing:"Sending…",sentTitle:"Order received!",sentText:"The kitchen has your order. This page updates by itself.",stNew:"Waiting for the kitchen",stAccepted:"Accepted",stPreparing:"Cooking now",stReady:"Ready!",stDone:"Completed",stCancelled:"Cancelled. Please ask our staff.",alsoWa:"Also send on WhatsApp",soldOut:"Sold out",staff:"Staff login",offline:"Couldn't reach the kitchen. Send the order on WhatsApp instead.",needMobile:"Please enter a valid mobile number, like 01712345678.",
+doneTitle:"Order ready to send",doneText:"Tap the button to send it to our kitchen on WhatsApp. We'll confirm right away.",send:"Send order on WhatsApp",more:"Order more",orderNo:"Order",optIn:"Send me offers by SMS",phoneOpt:"Mobile (optional, for offers)",placing:"Sending…",sentTitle:"Order received!",sentText:"The kitchen has your order. This page updates by itself.",stNew:"Waiting for the kitchen",stAccepted:"Accepted",stPreparing:"Cooking now",stReady:"Ready!",stDone:"Completed",stCancelled:"Cancelled. Please ask our staff.",alsoWa:"Also send on WhatsApp",soldOut:"Sold out",staff:"Staff login",photoNote:"Dish photos are for illustration (Unsplash)",offline:"Couldn't reach the kitchen. Send the order on WhatsApp instead.",needMobile:"Please enter a valid mobile number, like 01712345678.",
 qrTitle:"Table QR codes",qrSub:"Each code opens the menu with that table's number filled in, so every order arrives tagged with its table. Put your website's address below, then download and print a card for each table.",
 qUrl:"Your website address",qFrom:"First table",qTo:"Last table",qMake:"Make codes",qBack:"Back to the website",dl:"Download",test:"Test",scan:"Scan to see the menu and order",
 pcs:"pcs",kitTitle:"Two kitchens, one table",kitSub:"Pick a kitchen to jump straight to its dishes.",seeDishes:"See dishes",
@@ -592,7 +599,7 @@ cartTitle:"আপনার অর্ডার",empty:"কার্ট খাল�
 spice:"ঝালের মাত্রা",mild:"কম ঝাল",regular:"স্বাভাবিক",xhot:"বেশি ঝাল",note:"রান্নাঘরের জন্য নোট",notePh:"পেঁয়াজ ছাড়া, বেশি সস…",qty:"পরিমাণ",addFor:"যোগ করুন",
 details:"আপনার তথ্য",otype:"অর্ডারের ধরন",dine:"ডাইন-ইন",take:"টেকঅ্যাওয়ে",deliv:"ডেলিভারি",tableNo:"টেবিল নম্বর",name:"আপনার নাম",phone:"ফোন",address:"ডেলিভারির ঠিকানা",pay:"পেমেন্ট",cash:"ক্যাশ",bkash:"বিকাশ",card:"কার্ড",
 place:"অর্ডার দিন",back:"পেছনে",needTable:"টেবিল নম্বর লিখুন।",needName:"আপনার নাম লিখুন।",needPhone:"ফোন নম্বর লিখুন।",needAddr:"ডেলিভারির ঠিকানা লিখুন।",
-doneTitle:"অর্ডার পাঠানোর জন্য প্রস্তুত",doneText:"বাটনে ট্যাপ করে হোয়াটসঅ্যাপে আমাদের রান্নাঘরে পাঠান। আমরা সাথে সাথে নিশ্চিত করব।",send:"হোয়াটসঅ্যাপে অর্ডার পাঠান",more:"আরও অর্ডার",orderNo:"অর্ডার",optIn:"এসএমএসে অফার পাঠান",phoneOpt:"মোবাইল (ঐচ্ছিক, অফারের জন্য)",placing:"পাঠানো হচ্ছে…",sentTitle:"অর্ডার পেয়েছি!",sentText:"রান্নাঘরে আপনার অর্ডার পৌঁছে গেছে। এই পেজ নিজে থেকেই আপডেট হবে।",stNew:"রান্নাঘরের অপেক্ষায়",stAccepted:"গ্রহণ করা হয়েছে",stPreparing:"রান্না হচ্ছে",stReady:"তৈরি!",stDone:"সম্পন্ন",stCancelled:"বাতিল হয়েছে। আমাদের স্টাফকে জিজ্ঞেস করুন।",alsoWa:"হোয়াটসঅ্যাপেও পাঠান",soldOut:"শেষ হয়ে গেছে",staff:"স্টাফ লগইন",offline:"রান্নাঘরে পৌঁছানো যায়নি। হোয়াটসঅ্যাপে অর্ডার পাঠান।",needMobile:"সঠিক মোবাইল নম্বর লিখুন, যেমন 01712345678।",
+doneTitle:"অর্ডার পাঠানোর জন্য প্রস্তুত",doneText:"বাটনে ট্যাপ করে হোয়াটসঅ্যাপে আমাদের রান্নাঘরে পাঠান। আমরা সাথে সাথে নিশ্চিত করব।",send:"হোয়াটসঅ্যাপে অর্ডার পাঠান",more:"আরও অর্ডার",orderNo:"অর্ডার",optIn:"এসএমএসে অফার পাঠান",phoneOpt:"মোবাইল (ঐচ্ছিক, অফারের জন্য)",placing:"পাঠানো হচ্ছে…",sentTitle:"অর্ডার পেয়েছি!",sentText:"রান্নাঘরে আপনার অর্ডার পৌঁছে গেছে। এই পেজ নিজে থেকেই আপডেট হবে।",stNew:"রান্নাঘরের অপেক্ষায়",stAccepted:"গ্রহণ করা হয়েছে",stPreparing:"রান্না হচ্ছে",stReady:"তৈরি!",stDone:"সম্পন্ন",stCancelled:"বাতিল হয়েছে। আমাদের স্টাফকে জিজ্ঞেস করুন।",alsoWa:"হোয়াটসঅ্যাপেও পাঠান",soldOut:"শেষ হয়ে গেছে",staff:"স্টাফ লগইন",photoNote:"খাবারের ছবিগুলো নমুনা (Unsplash)",offline:"রান্নাঘরে পৌঁছানো যায়নি। হোয়াটসঅ্যাপে অর্ডার পাঠান।",needMobile:"সঠিক মোবাইল নম্বর লিখুন, যেমন 01712345678।",
 qrTitle:"টেবিল QR কোড",qrSub:"প্রতিটি কোড সেই টেবিলের নম্বরসহ মেনু খোলে, তাই প্রতিটি অর্ডার টেবিল নম্বরসহ আসে। নিচে ওয়েবসাইটের ঠিকানা দিন, তারপর প্রতিটি টেবিলের কার্ড ডাউনলোড করে প্রিন্ট করুন।",
 qUrl:"আপনার ওয়েবসাইটের ঠিকানা",qFrom:"প্রথম টেবিল",qTo:"শেষ টেবিল",qMake:"কোড বানান",qBack:"ওয়েবসাইটে ফিরুন",dl:"ডাউনলোড",test:"টেস্ট",scan:"মেনু দেখতে ও অর্ডার করতে স্ক্যান করুন",
 pcs:"পিস",kitTitle:"দুই রান্নাঘর, এক টেবিল",kitSub:"যেকোনো রান্নাঘর বেছে নিন, সরাসরি সেই খাবারগুলো দেখুন।",seeDishes:"খাবার দেখুন",
@@ -610,24 +617,24 @@ const CATS=[
 
 /* price in BDT, spice 0-3. img: optional photo file path to replace the illustration */
 const MENU=[
- {id:"bibimbap",cat:"korean",p:650,s:1,pop:1,en:"Bibimbap",bn:"বিবিমবাপ",de:"Rice bowl with seasoned beef, five vegetables, a fried egg and gochujang sauce.",db:"ভাতের ওপর মশলাদার গরুর মাংস, পাঁচ রকম সবজি, ডিম ভাজা ও গোচুজাং সস।"},
- {id:"kfc",cat:"korean",p:780,s:2,pop:1,en:"Korean fried chicken",bn:"কোরিয়ান ফ্রাইড চিকেন",de:"Twice-fried crispy chicken tossed in sweet and spicy yangnyeom glaze. 8 pieces.",db:"দুবার ভাজা মুচমুচে চিকেন, মিষ্টি-ঝাল ইয়াংনিয়ম সসে মাখানো। ৮ পিস।"},
- {id:"bulgogi",cat:"korean",p:820,s:0,en:"Beef bulgogi",bn:"বিফ বুলগোগি",de:"Thin-sliced beef in a sweet soy and pear marinade, seared with onion. Served with rice.",db:"মিষ্টি সয়া ও নাশপাতির মেরিনেডে পাতলা গরুর মাংস, পেঁয়াজসহ ভাজা। ভাতসহ পরিবেশিত।"},
- {id:"kimbap",cat:"korean",p:450,s:0,en:"Kimbap",bn:"কিমবাপ",de:"Seaweed rice roll with egg, carrot, cucumber, pickled radish and beef. 10 slices.",db:"সামুদ্রিক শৈবালে মোড়ানো ভাত, ডিম, গাজর, শসা, মুলার আচার ও মাংস। ১০ টুকরো।"},
- {id:"kimchirice",cat:"korean",p:550,s:2,en:"Kimchi fried rice",bn:"কিমচি ফ্রাইড রাইস",de:"Rice wok-fried with aged kimchi and chicken, topped with a runny egg and seaweed.",db:"পুরোনো কিমচি ও চিকেন দিয়ে ভাজা ভাত, ওপরে ডিম পোচ ও সামুদ্রিক শৈবাল।"},
- {id:"tteok",cat:"korean",p:480,s:3,pop:1,en:"Tteokbokki",bn:"তোকবোকি",de:"Chewy rice cakes and fish cake simmered in a sticky gochujang sauce, with boiled egg.",db:"গোচুজাং সসে রান্না নরম রাইস কেক ও ফিশ কেক, সেদ্ধ ডিমসহ।"},
- {id:"kungpao",cat:"chinese",p:620,s:2,pop:1,en:"Kung pao chicken",bn:"কুং পাও চিকেন",de:"Chicken with roasted peanuts, dried chillies and capsicum in a glossy sweet-sour sauce.",db:"ভাজা চিনাবাদাম, শুকনো মরিচ ও ক্যাপসিকামসহ মিষ্টি-টক সসে চিকেন।"},
- {id:"mapo",cat:"chinese",p:540,s:3,en:"Mapo tofu",bn:"মাপো টোফু",de:"Silken tofu and minced beef in a fiery Sichuan chilli bean sauce with numbing pepper.",db:"সিচুয়ান মরিচ ও বিন সসে নরম টোফু ও গরুর কিমা, ঝাঁঝালো সিচুয়ান গোলমরিচসহ।"},
- {id:"sweetsour",cat:"chinese",p:600,s:0,en:"Sweet & sour chicken",bn:"সুইট অ্যান্ড সাওয়ার চিকেন",de:"Crispy chicken with pineapple, onion and peppers in a bright sweet and sour sauce.",db:"আনারস, পেঁয়াজ ও ক্যাপসিকামসহ টক-মিষ্টি সসে মুচমুচে চিকেন।"},
- {id:"friedrice",cat:"chinese",p:480,s:0,en:"Yangzhou fried rice",bn:"ইয়াংঝৌ ফ্রাইড রাইস",de:"Egg fried rice with prawns, chicken, peas, carrot and spring onion.",db:"ডিম, চিংড়ি, চিকেন, মটরশুঁটি, গাজর ও পেঁয়াজপাতা দিয়ে ভাজা ভাত।"},
- {id:"ramyeon",cat:"noodles",p:520,s:3,pop:1,en:"Spicy ramyeon",bn:"স্পাইসি রামিয়ন",de:"Korean chilli broth with springy noodles, soft egg, spring onion and kimchi.",db:"ঝাল কোরিয়ান ঝোলে নুডলস, আধসেদ্ধ ডিম, পেঁয়াজপাতা ও কিমচি।"},
- {id:"chowmein",cat:"noodles",p:480,s:1,en:"Chicken chow mein",bn:"চিকেন চাউমিন",de:"Wok-tossed egg noodles with chicken, cabbage, carrot and dark soy.",db:"চিকেন, বাঁধাকপি, গাজর ও ডার্ক সয়া দিয়ে ওকে ভাজা নুডলস।"},
- {id:"soup",cat:"noodles",p:360,s:2,v:1,en:"Hot & sour soup",bn:"হট অ্যান্ড সাওয়ার স্যুপ",de:"Peppery, tangy broth with tofu, mushroom, bamboo shoot and egg ribbons.",db:"টোফু, মাশরুম, বাঁশের কোঁড় ও ডিমসহ ঝাল-টক স্যুপ।"},
- {id:"dumpling",cat:"starters",p:420,s:0,pop:1,en:"Chicken dumplings",bn:"চিকেন ডাম্পলিং",de:"Hand-folded, pan-crisped dumplings with chilli oil and black vinegar dip. 8 pieces.",db:"হাতে মোড়ানো, তাওয়ায় মুচমুচে ডাম্পলিং, চিলি অয়েল ও কালো ভিনেগার ডিপসহ। ৮ পিস।"},
- {id:"springroll",cat:"starters",p:320,s:0,v:1,en:"Vegetable spring rolls",bn:"ভেজিটেবল স্প্রিং রোল",de:"Crisp rolls filled with cabbage, carrot and glass noodles, with sweet chilli sauce. 4 pieces.",db:"বাঁধাকপি, গাজর ও গ্লাস নুডলসের পুর দেওয়া মুচমুচে রোল, সুইট চিলি সসসহ। ৪ পিস।"},
- {id:"bingsu",cat:"sweet",p:450,s:0,v:1,en:"Mango bingsu",bn:"ম্যাংগো বিংসু",de:"Snowy shaved milk ice with fresh mango and condensed milk.",db:"তুষারের মতো দুধ-বরফ, তাজা আম ও কনডেন্সড মিল্ক।"},
- {id:"bubbletea",cat:"sweet",p:320,s:0,v:1,en:"Brown sugar bubble tea",bn:"ব্রাউন সুগার বাবল টি",de:"Milk tea with brown sugar syrup and chewy tapioca pearls.",db:"ব্রাউন সুগার সিরাপ ও টাপিওকা মুক্তাসহ দুধ চা।"},
- {id:"lemontea",cat:"sweet",p:220,s:0,v:1,en:"Iced lemon tea",bn:"আইসড লেমন টি",de:"Fresh-brewed black tea with lemon and a touch of honey, over ice.",db:"তাজা লিকার চা, লেবু ও একটু মধু, বরফসহ।"}
+ {id:"bibimbap",img:"https://images.unsplash.com/photo-1741295017668-c8132acd6fc0?w=800&h=600&fit=crop&q=70&auto=format",cat:"korean",p:650,s:1,pop:1,en:"Bibimbap",bn:"বিবিমবাপ",de:"Rice bowl with seasoned beef, five vegetables, a fried egg and gochujang sauce.",db:"ভাতের ওপর মশলাদার গরুর মাংস, পাঁচ রকম সবজি, ডিম ভাজা ও গোচুজাং সস।"},
+ {id:"kfc",img:"https://images.unsplash.com/photo-1645371958635-88dd6c8e1be7?w=800&h=600&fit=crop&q=70&auto=format&crop=focalpoint&fp-x=.5&fp-y=.52&fp-z=1.25",cat:"korean",p:780,s:2,pop:1,en:"Korean fried chicken",bn:"কোরিয়ান ফ্রাইড চিকেন",de:"Twice-fried crispy chicken tossed in sweet and spicy yangnyeom glaze. 8 pieces.",db:"দুবার ভাজা মুচমুচে চিকেন, মিষ্টি-ঝাল ইয়াংনিয়ম সসে মাখানো। ৮ পিস।"},
+ {id:"bulgogi",img:"https://images.unsplash.com/photo-1612259980822-e13d828e1076?w=800&h=600&fit=crop&q=70&auto=format&crop=focalpoint&fp-x=.5&fp-y=.5&fp-z=1.7",cat:"korean",p:820,s:0,en:"Beef bulgogi",bn:"বিফ বুলগোগি",de:"Thin-sliced beef in a sweet soy and pear marinade, seared with onion. Served with rice.",db:"মিষ্টি সয়া ও নাশপাতির মেরিনেডে পাতলা গরুর মাংস, পেঁয়াজসহ ভাজা। ভাতসহ পরিবেশিত।"},
+ {id:"kimbap",img:"https://images.unsplash.com/photo-1608731002187-d3448d224d18?w=800&h=600&fit=crop&q=70&auto=format",cat:"korean",p:450,s:0,en:"Kimbap",bn:"কিমবাপ",de:"Seaweed rice roll with egg, carrot, cucumber, pickled radish and beef. 10 slices.",db:"সামুদ্রিক শৈবালে মোড়ানো ভাত, ডিম, গাজর, শসা, মুলার আচার ও মাংস। ১০ টুকরো।"},
+ {id:"kimchirice",img:"https://images.unsplash.com/photo-1600688654899-379ec76aca42?w=800&h=600&fit=crop&q=70&auto=format&crop=focalpoint&fp-x=.5&fp-y=.5&fp-z=1.2",cat:"korean",p:550,s:2,en:"Kimchi fried rice",bn:"কিমচি ফ্রাইড রাইস",de:"Rice wok-fried with aged kimchi and chicken, topped with a runny egg and seaweed.",db:"পুরোনো কিমচি ও চিকেন দিয়ে ভাজা ভাত, ওপরে ডিম পোচ ও সামুদ্রিক শৈবাল।"},
+ {id:"tteok",img:"https://images.unsplash.com/photo-1597577616046-acedbd9af8c8?w=800&h=600&fit=crop&q=70&auto=format",cat:"korean",p:480,s:3,pop:1,en:"Tteokbokki",bn:"তোকবোকি",de:"Chewy rice cakes and fish cake simmered in a sticky gochujang sauce, with boiled egg.",db:"গোচুজাং সসে রান্না নরম রাইস কেক ও ফিশ কেক, সেদ্ধ ডিমসহ।"},
+ {id:"kungpao",img:"https://images.unsplash.com/photo-1632022777952-0e4e0baf636d?w=800&h=600&fit=crop&q=70&auto=format",cat:"chinese",p:620,s:2,pop:1,en:"Kung pao chicken",bn:"কুং পাও চিকেন",de:"Chicken with roasted peanuts, dried chillies and capsicum in a glossy sweet-sour sauce.",db:"ভাজা চিনাবাদাম, শুকনো মরিচ ও ক্যাপসিকামসহ মিষ্টি-টক সসে চিকেন।"},
+ {id:"mapo",img:"https://images.unsplash.com/photo-1560435726-6480fd46446b?w=800&h=600&fit=crop&q=70&auto=format&crop=focalpoint&fp-x=.54&fp-y=.48&fp-z=1.3",cat:"chinese",p:540,s:3,en:"Mapo tofu",bn:"মাপো টোফু",de:"Silken tofu and minced beef in a fiery Sichuan chilli bean sauce with numbing pepper.",db:"সিচুয়ান মরিচ ও বিন সসে নরম টোফু ও গরুর কিমা, ঝাঁঝালো সিচুয়ান গোলমরিচসহ।"},
+ {id:"sweetsour",img:"https://images.unsplash.com/photo-1664138788119-bd4f073259d5?w=800&h=600&fit=crop&q=70&auto=format&crop=focalpoint&fp-x=.53&fp-y=.52&fp-z=1.3",cat:"chinese",p:600,s:0,en:"Sweet & sour chicken",bn:"সুইট অ্যান্ড সাওয়ার চিকেন",de:"Crispy chicken with pineapple, onion and peppers in a bright sweet and sour sauce.",db:"আনারস, পেঁয়াজ ও ক্যাপসিকামসহ টক-মিষ্টি সসে মুচমুচে চিকেন।"},
+ {id:"friedrice",img:"https://images.unsplash.com/photo-1630914441929-0d8ea69f95e6?w=800&h=600&fit=crop&q=70&auto=format",cat:"chinese",p:480,s:0,en:"Yangzhou fried rice",bn:"ইয়াংঝৌ ফ্রাইড রাইস",de:"Egg fried rice with prawns, chicken, peas, carrot and spring onion.",db:"ডিম, চিংড়ি, চিকেন, মটরশুঁটি, গাজর ও পেঁয়াজপাতা দিয়ে ভাজা ভাত।"},
+ {id:"ramyeon",img:"https://images.unsplash.com/photo-1637024698421-533d83c7b883?w=800&h=600&fit=crop&q=70&auto=format&crop=focalpoint&fp-x=.52&fp-y=.5&fp-z=1.2",cat:"noodles",p:520,s:3,pop:1,en:"Spicy ramyeon",bn:"স্পাইসি রামিয়ন",de:"Korean chilli broth with springy noodles, soft egg, spring onion and kimchi.",db:"ঝাল কোরিয়ান ঝোলে নুডলস, আধসেদ্ধ ডিম, পেঁয়াজপাতা ও কিমচি।"},
+ {id:"chowmein",img:"https://images.unsplash.com/photo-1634864572872-a01c21e388d4?w=800&h=600&fit=crop&q=70&auto=format&crop=focalpoint&fp-x=.52&fp-y=.5&fp-z=1.05",cat:"noodles",p:480,s:1,en:"Chicken chow mein",bn:"চিকেন চাউমিন",de:"Wok-tossed egg noodles with chicken, cabbage, carrot and dark soy.",db:"চিকেন, বাঁধাকপি, গাজর ও ডার্ক সয়া দিয়ে ওকে ভাজা নুডলস।"},
+ {id:"soup",img:"https://images.unsplash.com/photo-1684866907269-2248f7334a09?w=800&h=600&fit=crop&q=70&auto=format&crop=focalpoint&fp-x=.35&fp-y=.45&fp-z=1.2",cat:"noodles",p:360,s:2,v:1,en:"Hot & sour soup",bn:"হট অ্যান্ড সাওয়ার স্যুপ",de:"Peppery, tangy broth with tofu, mushroom, bamboo shoot and egg ribbons.",db:"টোফু, মাশরুম, বাঁশের কোঁড় ও ডিমসহ ঝাল-টক স্যুপ।"},
+ {id:"dumpling",img:"https://images.unsplash.com/photo-1769610712810-ec91babfccd3?w=800&h=600&fit=crop&q=70&auto=format",cat:"starters",p:420,s:0,pop:1,en:"Chicken dumplings",bn:"চিকেন ডাম্পলিং",de:"Hand-folded, pan-crisped dumplings with chilli oil and black vinegar dip. 8 pieces.",db:"হাতে মোড়ানো, তাওয়ায় মুচমুচে ডাম্পলিং, চিলি অয়েল ও কালো ভিনেগার ডিপসহ। ৮ পিস।"},
+ {id:"springroll",img:"https://images.unsplash.com/photo-1679310290259-78d9eaa32700?w=800&h=600&fit=crop&q=70&auto=format&crop=focalpoint&fp-x=.55&fp-y=.55&fp-z=1.2",cat:"starters",p:320,s:0,v:1,en:"Vegetable spring rolls",bn:"ভেজিটেবল স্প্রিং রোল",de:"Crisp rolls filled with cabbage, carrot and glass noodles, with sweet chilli sauce. 4 pieces.",db:"বাঁধাকপি, গাজর ও গ্লাস নুডলসের পুর দেওয়া মুচমুচে রোল, সুইট চিলি সসসহ। ৪ পিস।"},
+ {id:"bingsu",img:"https://images.unsplash.com/photo-1595275320712-24b6f2b0a984?w=800&h=600&fit=crop&q=70&auto=format",cat:"sweet",p:450,s:0,v:1,en:"Mango bingsu",bn:"ম্যাংগো বিংসু",de:"Snowy shaved milk ice with fresh mango and condensed milk.",db:"তুষারের মতো দুধ-বরফ, তাজা আম ও কনডেন্সড মিল্ক।"},
+ {id:"bubbletea",img:"https://images.unsplash.com/photo-1558857563-b371033873b8?w=800&h=600&fit=crop&q=70&auto=format&crop=focalpoint&fp-x=.48&fp-y=.6&fp-z=1.1",cat:"sweet",p:320,s:0,v:1,en:"Brown sugar bubble tea",bn:"ব্রাউন সুগার বাবল টি",de:"Milk tea with brown sugar syrup and chewy tapioca pearls.",db:"ব্রাউন সুগার সিরাপ ও টাপিওকা মুক্তাসহ দুধ চা।"},
+ {id:"lemontea",img:"https://images.unsplash.com/photo-1470752354724-60a1d2b1907f?w=800&h=600&fit=crop&q=70&auto=format",cat:"sweet",p:220,s:0,v:1,en:"Iced lemon tea",bn:"আইসড লেমন টি",de:"Fresh-brewed black tea with lemon and a touch of honey, over ice.",db:"তাজা লিকার চা, লেবু ও একটু মধু, বরফসহ।"}
 ];
 
 /* ingredients (4 callouts), serves, minutes, allergens. Sample details: edit to match your kitchen. */
@@ -747,7 +754,12 @@ lemontea(){return `<ellipse cx="100" cy="186" rx="44" ry="7" fill="#000" opacity
 };
 const artCache={};
 function art(id){if(!artCache[id])artCache[id]=ART[id]?ART[id]():"";return artCache[id]}
-function pic(i){return i.img?`<img src="${esc(i.img)}" alt="" loading="lazy">`:`<svg viewBox="0 0 200 200" aria-hidden="true">${art(ART[i.id]?i.id:i.art||"friedrice")}</svg>`}
+const artOf=i=>`<svg viewBox="0 0 200 200" aria-hidden="true">${art(ART[i.id]?i.id:i.art||"friedrice")}</svg>`;
+const sized=(u,w)=>u.replace("w=800&h=600",`w=${w}&h=${w*.75}`);
+/* photo if the dish has one (sizes = how wide it is shown), drawing if not or if the photo can't load */
+function pic(i,sizes="80px"){if(!i.img)return artOf(i);const set=i.img.startsWith("https://images.unsplash.com/")?` srcset="${[120,240,480,800].map(w=>esc(sized(i.img,w))+" "+w+"w").join(", ")}" sizes="${sizes}"`:"";
+ return `<img class="ph" src="${esc(i.img)}"${set} alt="" loading="lazy" decoding="async" data-pid="${esc(i.id)}">`}
+document.addEventListener("error",e=>{const el=e.target;if(el.tagName==="IMG"&&el.dataset.pid)el.outerHTML=artOf(byId(el.dataset.pid)||{id:el.dataset.pid})},true);
 
 /* logo mark */
 $("#logomark").innerHTML=`<circle cx="24" cy="24" r="23" fill="#D92D20"/><path d="M9 25h30a15 13 0 0 1-30 0z" fill="#FFF4E0"/><rect x="16" y="35" width="16" height="3" rx="1.5" fill="#FFF4E0"/><path d="M27 6l9 17M33 5l5 18" stroke="#FFC233" stroke-width="2.6" stroke-linecap="round"/><path d="M14 22q4-6 8 0q4-6 8 0" stroke="#FFF4E0" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
@@ -804,25 +816,25 @@ const chili=`<svg viewBox="0 0 16 16"><path d="M3 13c6 1 10-3 10-8l-2-1c-1 4-4 7
 const leaf=`<svg viewBox="0 0 16 16"><path d="M3 13C3 6 7 3 14 2c0 7-4 11-11 11z" fill="#3f9a3c"/></svg>`;
 function tags(i){let s="";if(i.s)s+=`<span class="tag hot">${chili.repeat(i.s)}</span>`;if(i.v)s+=`<span class="tag">${leaf}${t("veg")}</span>`;if(i.pop)s+=`<span class="tag">${t("popular")}</span>`;return s}
 function ctl(i){if(i.off)return `<span class="soldout">${t("soldOut")}</span>`;const q=qtyOf(i.id);return q?`<div class="step"><button data-dec="${i.id}" aria-label="−">−</button><span>${num(q)}</span><button data-inc="${i.id}" aria-label="+">+</button></div>`:`<button class="add" data-inc="${i.id}">+ ${t("add")}</button>`}
-function card(i){return `<article class="item"><button class="pic" data-open="${i.id}" aria-label="${esc(nm(i))}">${pic(i)}</button><div class="tx"><div class="tags">${tags(i)}</div><h4>${esc(nm(i))}</h4><p class="d">${esc(lang==="bn"?i.db:i.de)}</p><div class="foot"><span class="price">${tk(i.p)}</span><span id="c-${i.id}">${ctl(i)}</span></div></div></article>`}
-function renderCats(){$("#cats").innerHTML=[{id:"all",en:T.en.all,bn:T.bn.all,art:"friedrice"},...CATS].map(c=>`<button class="pill" data-cat="${c.id}" aria-pressed="${cat===c.id}"><i><svg viewBox="0 0 200 200">${art(c.art)}</svg></i>${esc(nm(c))}</button>`).join("")}
+function card(i){return `<article class="item"><button class="pic" data-open="${i.id}" aria-label="${esc(nm(i))}">${pic(i,"(max-width:640px) 220px, 400px")}</button><div class="tx"><div class="tags">${tags(i)}</div><h4>${esc(nm(i))}</h4><p class="d">${esc(lang==="bn"?i.db:i.de)}</p><div class="foot"><span class="price">${tk(i.p)}</span><span id="c-${i.id}">${ctl(i)}</span></div></div></article>`}
+function renderCats(){$("#cats").innerHTML=[{id:"all",en:T.en.all,bn:T.bn.all,art:"friedrice"},...CATS].map(c=>`<button class="pill" data-cat="${c.id}" aria-pressed="${cat===c.id}"><i>${pic(BASE.find(m=>m.id===c.art)||{id:c.art},"46px")}</i>${esc(nm(c))}</button>`).join("")}
 function renderList(){const q=query.trim().toLowerCase();const match=i=>!q||[i.en,i.bn,i.de,i.db].some(x=>x.toLowerCase().includes(q));
  const cs=CATS.filter(c=>cat==="all"||c.id===cat);let html="";
  cs.forEach(c=>{const items=MENU.filter(i=>i.cat===c.id&&match(i));if(items.length)html+=`<div class="sec"><h3>${esc(nm(c))} <small>${num(items.length)}</small></h3><div class="grid">${items.map(card).join("")}</div></div>`});
  $("#list").innerHTML=html||`<p class="empty sec">${t("noRes")}</p>`}
-function renderSig(){$("#track").innerHTML=MENU.filter(i=>i.pop).map(i=>`<div class="scard"><button class="art" data-open="${i.id}" aria-label="${esc(nm(i))}" style="width:100%;padding:0">${pic(i)}</button><h3>${esc(nm(i))}</h3><p>${tk(i.p)}</p><button class="btn" data-inc="${i.id}">+ ${t("add")}</button></div>`).join("")}
-function renderKit(){$("#krows").innerHTML=KIT.map(k=>`<button class="krow" data-cat="${k[0]}"><span class="kimg">${pic(byId(k[1]))}</span><span class="kln"></span><span class="kt"><h3>${esc(lang==="bn"?k[3]:k[2])}</h3><p>${esc(lang==="bn"?k[5]:k[4])}</p><span>${t("seeDishes")} →</span></span></button>`).join("")}
+function renderSig(){$("#track").innerHTML=MENU.filter(i=>i.pop).map(i=>`<div class="scard"><button class="art" data-open="${i.id}" aria-label="${esc(nm(i))}" style="width:100%;padding:0">${pic(i,"480px")}</button><h3>${esc(nm(i))}</h3><p>${tk(i.p)}</p><button class="btn" data-inc="${i.id}">+ ${t("add")}</button></div>`).join("")}
+function renderKit(){$("#krows").innerHTML=KIT.map(k=>`<button class="krow" data-cat="${k[0]}"><span class="kimg">${pic(byId(k[1])||{id:k[1]},"260px")}</span><span class="kln"></span><span class="kt"><h3>${esc(lang==="bn"?k[3]:k[2])}</h3><p>${esc(lang==="bn"?k[5]:k[4])}</p><span>${t("seeDishes")} →</span></span></button>`).join("")}
 const addOf=(i,id)=>(ADD[i.cat]||[]).find(a=>a[0]===id);
 const unit=l=>{const i=byId(l.id);return i.p+(l.ad||[]).reduce((a,x)=>a+((addOf(i,x)||[])[3]||0),0)};
 let dcur=null;
 function openDish(id){const i=byId(id);dcur={id,q:1,sp:"regular",n:"",ad:[]};lastFocus=document.activeElement;renderDish();$("#dlg").classList.add("on");$("#scrim").classList.add("on");$("#cbar").classList.remove("on");setTimeout(()=>{const x=$("#dclose");if(x)x.focus()},60)}
 function closeDish(){dcur=null;$("#dlg").classList.remove("on");$("#scrim").classList.remove("on");updateCounts();if(lastFocus)lastFocus.focus()}
 function renderDish(){if(!dcur)return;const i=byId(dcur.id),d=DET[i.id]||DET_NEW,L=lang==="bn"?1:0;const ad=ADD[i.cat]||[];
- const pts=[[24,12,38,36],[76,12,62,36],[24,88,38,64],[76,88,62,64]];
+ const pts=i.img?[[24,12,31,28],[76,12,69,28],[24,88,31,72],[76,88,69,72]]:[[24,12,38,36],[76,12,62,36],[24,88,38,64],[76,88,62,64]];
  const pairs=MENU.filter(m=>m.cat!==i.cat&&m.pop).slice(0,2).concat(MENU.filter(m=>m.cat==="sweet"&&m.id!==i.id).slice(0,1));
  const each=unit({id:i.id,ad:dcur.ad});
  $("#dbox").innerHTML=`<div class="stage"><div class="sq"><svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none">${pts.map(p=>`<path d="M${p[0]} ${p[1]}L${p[2]} ${p[3]}" stroke="#1E1411" stroke-width="1" stroke-opacity=".6" vector-effect="non-scaling-stroke"/><circle cx="${p[2]}" cy="${p[3]}" r="1" fill="#D92D20"/>`).join("")}</svg>
- <div class="pimg">${pic(i)}</div>${["tl","tr","bl","br"].map((c,k)=>`<div class="co ${c}"><i></i>${esc(d[k][L])}</div>`).join("")}</div></div>
+ <div class="pimg">${pic(i,"480px")}</div>${["tl","tr","bl","br"].map((c,k)=>`<div class="co ${c}"><i></i>${esc(d[k][L])}</div>`).join("")}</div></div>
  <div class="dinfo"><button class="x dx" id="dclose" aria-label="Close">&#10005;</button><div class="dscroll">
  <div class="tags">${tags(i)}</div><h2 id="dName">${esc(nm(i))}</h2><div class="dprice">${tk(i.p)}</div>
  <p class="desc">${esc(L?i.db:i.de)}</p>
@@ -856,7 +868,7 @@ function totals(){const s=sub(),v=Math.round(s*CONFIG.vatRate),d=form.type==="de
 function sumHtml(){const x=totals();return `<div class="sum"><span>${t("subtotal")}</span><span>${tk(x.s)}</span></div>`+(x.v?`<div class="sum"><span>${t("vat")}</span><span>${tk(x.v)}</span></div>`:"")+(x.d?`<div class="sum"><span>${t("delivery")}</span><span>${tk(x.d)}</span></div>`:"")+`<div class="sum tot"><span>${t("total")}</span><span>${tk(x.tot)}</span></div>`}
 function renderSheet(){const B=$("#shBody"),F=$("#shFoot"),H=$("#shTitle");
  if(view==="item"){const i=byId(cur.id);H.textContent=nm(i);
-  B.innerHTML=`<div class="dart">${pic(i)}</div><div class="tags">${tags(i)}</div><p style="font-size:17px">${esc(lang==="bn"?i.db:i.de)}</p>`+
+  B.innerHTML=`<div class="dart">${pic(i,"480px")}</div><div class="tags">${tags(i)}</div><p style="font-size:17px">${esc(lang==="bn"?i.db:i.de)}</p>`+
   (i.s?`<div class="fld"><label>${t("spice")}</label><div class="seg">${["mild","regular","xhot"].map(s=>`<button data-sp="${s}" aria-pressed="${cur.sp===s}">${spLabel(s)}</button>`).join("")}</div></div>`:"")+
   `<div class="fld"><label for="inote">${t("note")}</label><textarea id="inote" placeholder="${esc(t("notePh"))}">${esc(cur.n)}</textarea></div>`+
   `<div class="fld"><label>${t("qty")}</label><div><div class="step"><button data-iq="-1" aria-label="−">−</button><span>${num(cur.q)}</span><button data-iq="1" aria-label="+">+</button></div></div></div>`;
@@ -911,13 +923,13 @@ let SITE=null;const BASE=MENU.map(m=>({...m}));const DFIELDS=["p","off","en","bn
 function typeOn(k){return !SITE||SITE.types[k]!==false}
 async function loadLiveMenu(){try{const r=await fetch("/api/menu");if(!r.ok)return;const j=await r.json();if(!j.live)return;try{localStorage.setItem("ws-live",JSON.stringify(j))}catch(e){}applyLive(j)}catch(e){}}
 function applyLive(j,quiet){const ov=j.ovr||{};
- const next=[];BASE.forEach(b=>{const o=ov[b.id]||{};if(o.hide)return;const m={...b};DFIELDS.forEach(k=>{if(o[k]!==undefined&&o[k]!=="")m[k]=o[k]});next.push(m)});
+ const next=[];BASE.forEach(b=>{const o=ov[b.id]||{};if(o.hide)return;const m={...b};DFIELDS.forEach(k=>{if(o[k]!==undefined&&(o[k]!==""||k==="img"))m[k]=o[k]});next.push(m)});
  (j.extra||[]).forEach(x=>{if(x.hide||!x.id||!x.en)return;const c=CATS.find(c=>c.id===x.cat);if(!c)return;next.push({s:0,v:0,pop:0,de:"",db:"",...x,bn:x.bn||x.en,art:c.art})});
  MENU.splice(0,MENU.length,...next);
  SITE=j.site||null;applySite();
  const ok=new Set(MENU.filter(m=>!m.off).map(m=>m.id));const n0=cart.length;cart=cart.filter(l=>ok.has(l.id));if(cart.length!==n0)save();
  if(dcur&&!MENU.find(m=>m.id===dcur.id)){dcur=null}
- if(quiet)return;renderList();updateCounts();if(typeof renderSig==="function")renderSig();if(sheetOpen)renderSheet()}
+ if(quiet)return;renderList();renderKit();updateCounts();if(typeof renderSig==="function")renderSig();if(sheetOpen)renderSheet()}
 function applySite(){if(!SITE)return;const S2=SITE;
  if(S2.whatsapp)CONFIG.whatsapp=S2.whatsapp;if(S2.phone)CONFIG.phoneShown=S2.phone;
  ["en","bn"].forEach(l=>{if(S2.address[l])T[l].addr=S2.address[l];if(S2.hours[l])T[l].hours=S2.hours[l]});
